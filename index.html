@@ -136,6 +136,9 @@ body.desliza-arrastando{cursor:grabbing}
 .badge{display:inline-block;background:var(--blue-deep);color:#EAF7FF;border:1px solid var(--blue-btn);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700}
 .badge.plain{background:rgba(31,31,31,.85);border-color:rgba(255,255,255,.18);color:#fff}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.date-row{display:flex;gap:8px;align-items:stretch}
+.date-row input{flex:1;min-width:0}
+.btn.hoje{flex:none;padding:8px 14px;font-size:13px}
 .cands{margin-top:12px;display:flex;flex-direction:column;gap:8px}
 .cand{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;color:var(--ink);width:100%}
 .cand img{width:40px;height:60px;object-fit:cover;border-radius:8px;background:var(--card2)}
@@ -290,7 +293,8 @@ body.desliza-arrastando{cursor:grabbing}
   <div class="row2">
     <div><label for="add-status">Lista</label>
       <select id="add-status"><option value="watched">Assistidos</option><option value="watchlist">Quero ver</option></select></div>
-    <div><label for="add-group">Ano em que assistiu</label><input id="add-group" type="number" inputmode="numeric"></div>
+    <div id="add-quando-wrap"><label for="add-quando">Quando assistiu (opcional)</label>
+      <div class="date-row"><input id="add-quando" type="date"><button class="btn ghost hoje" id="add-hoje" type="button">Hoje</button></div></div>
   </div>
   <label for="add-poster">Endereço do pôster (preenche sozinho na busca)</label>
   <input id="add-poster" placeholder="https://…" autocomplete="off">
@@ -774,7 +778,7 @@ function openDetail(id){
     '<div class="row2"><div><label>Ano de lançamento</label><input id="d-year" type="number" inputmode="numeric" value="'+(t.release_year||"")+'"></div>'+
     '<div><label>Ano em que assistiu</label><input id="d-group" type="number" inputmode="numeric" value="'+(t.group_year||"")+'"></div></div>'+
     '<div class="row2"><div><label>Nota</label><select id="d-rating">'+ratingOpts+'</select></div>'+
-    '<div><label>Data em que assistiu</label><input id="d-date" type="date" value="'+esc(t.watched_date||"")+'"></div></div>'+
+    '<div><label>Quando assistiu (opcional)</label><div class="date-row"><input id="d-date" type="date" value="'+esc(t.watched_date||"")+'"><button class="btn ghost hoje" id="d-hoje" type="button">Hoje</button></div></div></div>'+
     '<label>Observação</label><textarea id="d-note" rows="2">'+esc(t.note||"")+'</textarea>'+
     '<label>Endereço do pôster</label><input id="d-poster" value="'+esc(t.poster_url||"")+'">'+
     '<label>Listas</label><div class="dlists" id="d-lists">'+
@@ -790,13 +794,14 @@ function openDetail(id){
   openSheet("sheet-detail");
   carregarDetalheExtras(t);
   $("#d-close").addEventListener("click",closeSheets);
+  $("#d-hoje").addEventListener("click",()=>{ $("#d-date").value = new Date().toLocaleDateString("en-CA"); });
   $("#d-save").addEventListener("click",()=>{
     t.title = $("#d-title").value.trim() || t.title;
     t.alt_title = $("#d-alt").value.trim() || null;
     t.release_year = +$("#d-year").value || null;
-    t.group_year = +$("#d-group").value || null;
-    t.rating = +$("#d-rating").value || null;
     t.watched_date = $("#d-date").value || null;
+    t.group_year = t.watched_date ? +t.watched_date.slice(0,4) : (+$("#d-group").value || null);
+    t.rating = +$("#d-rating").value || null;
     t.note = $("#d-note").value.trim() || null;
     t.poster_url = $("#d-poster").value.trim() || null;
     save(); render(); closeSheets(); toast("Salvo");
@@ -804,8 +809,8 @@ function openDetail(id){
   const mw = $("#d-watched");
   if(mw) mw.addEventListener("click",()=>{
     t.status="watched";
-    t.group_year = t.group_year || new Date().getFullYear();
-    t.watched_date = t.watched_date || new Date().toISOString().slice(0,10);
+    t.watched_date = $("#d-date").value || null;
+    t.group_year = t.watched_date ? +t.watched_date.slice(0,4) : (+$("#d-group").value || null);
     save(); tab="watched"; render(); closeSheets(); toast("Marcado como assistido");
   });
   document.querySelectorAll("#d-lists .chip").forEach(c=>c.addEventListener("click",()=>{
@@ -1108,8 +1113,13 @@ function updatePrev(){
 $("#add-search").addEventListener("click",doAddSearch);
 $("#add-q").addEventListener("keydown",e=>{ if(e.key==="Enter") doAddSearch(); });
 $("#add-poster").addEventListener("input",updatePrev);
+function syncAddQuando(){
+  $("#add-quando-wrap").style.display = $("#add-status").value==="watched" ? "" : "none";
+}
+$("#add-status").addEventListener("change",syncAddQuando);
+$("#add-hoje").addEventListener("click",()=>{ $("#add-quando").value = new Date().toLocaleDateString("en-CA"); });
 $("#btn-add").addEventListener("click",()=>{
-  $("#add-group").value = new Date().getFullYear();
+  syncAddQuando();
   openSheet("sheet-add");
   setTimeout(()=>$("#add-q").focus(),60);
 });
@@ -1124,14 +1134,14 @@ $("#add-save").addEventListener("click",()=>{
     kind: $("#add-kind").value,
     status,
     release_year: +$("#add-year").value || null,
-    group_year: status==="watched" ? (+$("#add-group").value || new Date().getFullYear()) : null,
-    watched_date: status==="watched" ? new Date().toISOString().slice(0,10) : null,
+    watched_date: status==="watched" ? ($("#add-quando").value || null) : null,
+    group_year: status==="watched" && $("#add-quando").value ? +$("#add-quando").value.slice(0,4) : null,
     rating: null, note: null,
     poster_url: $("#add-poster").value.trim() || null
   };
   titles.unshift(t);
   save(); tab=status; render(); closeSheets(); toast("Adicionado: "+title);
-  ["add-q","add-title","add-alt","add-year","add-poster"].forEach(id=>$("#"+id).value="");
+  ["add-q","add-title","add-alt","add-year","add-poster","add-quando"].forEach(id=>$("#"+id).value="");
   $("#add-cands").innerHTML=""; updatePrev();
 });
 
