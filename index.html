@@ -172,12 +172,28 @@ body.desliza-arrastando{cursor:grabbing}
 .listbar .btn{padding:7px 13px;font-size:13px}
 .listbar .lname{font-weight:800;color:#fff}
 .dlists{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
-.apkdl{display:flex;align-items:center;justify-content:center;gap:9px;margin:12px auto 0;max-width:420px;background:linear-gradient(120deg,var(--blue-deep),var(--blue-btn));color:#fff;text-decoration:none;font-weight:800;font-size:14.5px;border:1px solid var(--blue-btn);border-radius:999px;padding:12px 18px;box-shadow:0 8px 22px rgba(47,168,240,.28);animation:rise .5s .03s cubic-bezier(.22,1,.36,1) both,apkPulse 2.6s ease-in-out 1s infinite}
-.apkdl svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:apkBob 1.6s ease-in-out infinite}
-.apkdl small{font-weight:600;opacity:.85;font-size:12px}
-.apkdl:active{transform:scale(.97)}
-@keyframes apkPulse{0%,100%{box-shadow:0 8px 22px rgba(47,168,240,.24)}50%{box-shadow:0 8px 30px rgba(47,168,240,.5)}}
-@keyframes apkBob{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5px)}}
+/* chips bem pequenos e rolaveis no topo: baixar o aplicativo (so no site) + Apoie o projeto */
+.toprow{display:flex;align-items:center;gap:7px;margin:8px -14px 0;padding:2px 14px 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;animation:rise .5s .03s cubic-bezier(.22,1,.36,1) both}
+.toprow::-webkit-scrollbar{display:none}
+.mini-pill{flex:none;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-size:11px;font-weight:600;line-height:1.5;cursor:pointer;opacity:.92;text-decoration:none;white-space:nowrap}
+.mini-pill svg{width:11px;height:11px;flex-shrink:0}
+.mini-pill:active{transform:scale(.97)}
+.mini-pill{touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:transform .14s ease,opacity .14s ease,background .14s ease,color .14s ease}
+.toprow.arrastando{cursor:grabbing}
+.toprow.arrastando .mini-pill{opacity:.6}
+.toprow.arrastando .mini-pill.alvo{opacity:1;transform:scale(1.1);background:var(--blue-deep);color:#fff;outline:2px solid var(--blue);outline-offset:1px}
+.mini-pill:focus-visible{outline:2px solid var(--blue-btn);outline-offset:2px}
+.apkdl svg{stroke:var(--blue);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:apkBob 1.6s ease-in-out infinite}
+.apoie-btn svg{color:var(--blue);fill:currentColor}
+@keyframes apkBob{0%,100%{transform:translateY(0)}50%{transform:translateY(1.5px)}}
+/* Apoie o projeto (mesma apresentacao do Utilie, cores azul/preto) */
+.apoie-card{text-align:center}
+.apoie-card .hint{max-width:340px;margin:6px auto 14px}
+.apoie-qr{background:#fff;border-radius:16px;padding:12px;width:216px;height:216px;margin:0 auto 12px;display:block}
+.apoie-nome{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--muted);margin:0 0 12px}
+.apoie-chave{display:block;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);background:#101010;color:#fff;font-size:13px;font-weight:600;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;margin-bottom:12px}
+.apoie-acoes{display:flex;gap:8px}
+.apoie-acoes .btn{flex:1;padding:11px 6px;font-size:13.5px}
 .suglist{display:flex;flex-direction:column;gap:12px;margin-top:14px}
 .sug{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;animation:rise .45s cubic-bezier(.22,1,.36,1) backwards}
 .sug img{width:86px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;background:var(--card2);flex:none}
@@ -218,7 +234,10 @@ body.desliza-arrastando{cursor:grabbing}
       <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
     </button>
   </header>
-  <a class="apkdl" id="apk-download" href="filmes-e-series.apk" download><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>Baixar o app (Android) <small>grátis</small></a>
+  <div class="toprow">
+    <a class="mini-pill apkdl" id="apk-download" href="filmes-e-series.apk" download><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>Baixar o aplicativo</a>
+    <button class="mini-pill apoie-btn" id="btn-apoie" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Apoie o projeto</button>
+  </div>
   <div class="loginbar" id="loginbar"><span id="login-status">Sem login: dados só neste aparelho.</span><button class="btn" id="btn-login">Entrar</button></div>
   <div class="toggle" id="chips" role="tablist" aria-label="Filtrar por tipo">
     <button class="on" data-kind="todos">Todos</button>
@@ -320,6 +339,20 @@ body.desliza-arrastando{cursor:grabbing}
   <input id="imp-file" type="file" accept=".json,.csv,application/json,text/csv">
   <p class="hint" id="imp-msg"></p>
   <button class="btn block danger" id="btn-reset">Restaurar biblioteca original</button>
+</section>
+
+
+<section class="sheet apoie-card" id="sheet-apoie" aria-label="Apoie o projeto">
+  <button class="close" data-close aria-label="Fechar">✕</button>
+  <h2 style="margin-right:0">Apoie o projeto</h2>
+  <p class="hint">O Filmes e Séries é gratuito. Se ele te ajuda, qualquer valor via Pix ajuda a manter o projeto no ar. Informe o valor quando for pagar.</p>
+  <img class="apoie-qr" src="data:image/png;base64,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" alt="QR Code Pix do Banco Inter para apoiar o projeto" width="216" height="216">
+  <p class="apoie-nome">JEAN DE SOUZA SACRAMENTO GRACILIANO · Banco Inter</p>
+  <span class="apoie-chave">jeansacramentograciliano@gmail.com</span>
+  <div class="apoie-acoes">
+    <button class="btn" id="apoie-copiar-chave" type="button">Copiar chave</button>
+    <button class="btn ghost" id="apoie-copiar-codigo" type="button">Copiar código Pix</button>
+  </div>
 </section>
 
 <div class="toast" id="toast"></div>
@@ -1172,6 +1205,26 @@ function importList(list){
   return {added,updated};
 }
 $("#btn-dados").addEventListener("click",()=>openSheet("sheet-dados"));
+/* Apoie o projeto: Pix Banco Inter do Jean (mesma chave/codigo do Utilie) */
+const PIX_CHAVE = "jeansacramentograciliano@gmail.com";
+const PIX_CODIGO = "00020101021126560014br.gov.bcb.pix0134jeansacramentograciliano@gmail.com5204000053039865802BR5922JEAN DE S S GRACILIANO6008CANDEIAS62070503***6304F4E9";
+function copiarTexto(text, btn, label){
+  const done = ok => { btn.textContent = ok ? "Copiado ✓" : "Não deu — copie acima";
+    setTimeout(()=>{ btn.textContent = label; }, 2200); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(()=>done(true), ()=>fallback());
+  } else fallback();
+  function fallback(){
+    try { const ta=document.createElement("textarea"); ta.value=text;
+      ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta);
+      ta.focus(); ta.select(); const ok=document.execCommand("copy");
+      document.body.removeChild(ta); done(ok);
+    } catch(e){ done(false); }
+  }
+}
+$("#btn-apoie").addEventListener("click",()=>openSheet("sheet-apoie"));
+$("#apoie-copiar-chave").addEventListener("click",e=>copiarTexto(PIX_CHAVE,e.currentTarget,"Copiar chave"));
+$("#apoie-copiar-codigo").addEventListener("click",e=>copiarTexto(PIX_CODIGO,e.currentTarget,"Copiar código Pix"));
 $("#btn-add-nav").addEventListener("click",()=>$("#btn-add").click());
 $("#exp-json").addEventListener("click",()=>download("filmes-e-series.json",JSON.stringify({titles,lists},null,1),"application/json"));
 $("#exp-csv").addEventListener("click",()=>download("filmes-e-series.csv",toCsv(),"text/csv"));
@@ -1482,6 +1535,64 @@ if (FB_OK && AUTH.refreshToken) {
 
 // Botao de baixar o APK: so no site, escondido dentro do APK.
 if (window.AndroidBridge || location.protocol === "file:") { const b=$("#apk-download"); if(b) b.remove(); }
+
+/* Chips do topo deslizaveis (padrao deck do Utilie): arrastar o dedo
+   de lado sobre os chips destaca o chip sob o dedo e, ao soltar,
+   ele abre (Apoie o projeto / Baixar o aplicativo). Toque simples
+   continua funcionando e a rolagem vertical nao e afetada. */
+(function(){
+  const row = document.querySelector(".toprow");
+  if(!row) return;
+  let arrasto = null, suprimirCliqueAte = 0;
+  function marcarAlvo(chip){
+    row.querySelectorAll(".mini-pill.alvo").forEach(el=>{ if(el!==chip) el.classList.remove("alvo"); });
+    if(chip) chip.classList.add("alvo");
+  }
+  function chipSobDedo(e){
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const chip = el && el.closest ? el.closest(".mini-pill") : null;
+    return chip && row.contains(chip) ? chip : null;
+  }
+  row.addEventListener("click", e=>{
+    if(Date.now() < suprimirCliqueAte){ e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  row.addEventListener("pointerdown", e=>{
+    if(e.button !== undefined && e.button !== 0) return;
+    const chip = e.target.closest ? e.target.closest(".mini-pill") : null;
+    if(!chip) return;
+    arrasto = {id:e.pointerId, x0:e.clientX, y0:e.clientY, ativo:false,
+               mouse:e.pointerType==="mouse", alvo:chip};
+  });
+  row.addEventListener("pointermove", e=>{
+    if(!arrasto || e.pointerId !== arrasto.id) return;
+    const dx = e.clientX - arrasto.x0, dy = e.clientY - arrasto.y0;
+    if(!arrasto.ativo){
+      const pegou = arrasto.mouse
+        ? Math.sqrt(dx*dx + dy*dy) >= 8
+        : Math.abs(dx) >= 8 && Math.abs(dx) > Math.abs(dy) * 1.15;
+      if(!pegou) return;
+      arrasto.ativo = true;
+      row.classList.add("arrastando");
+      try{ row.setPointerCapture(e.pointerId); }catch(err){}
+      marcarAlvo(arrasto.alvo);
+    }
+    e.preventDefault();
+    const chip = chipSobDedo(e);
+    if(chip && chip !== arrasto.alvo){ arrasto.alvo = chip; marcarAlvo(chip); }
+  });
+  function soltar(e, cancelado){
+    if(!arrasto || e.pointerId !== arrasto.id) return;
+    const era = arrasto.ativo, alvo = arrasto.alvo;
+    arrasto = null;
+    if(!era) return;
+    row.classList.remove("arrastando");
+    marcarAlvo(null);
+    suprimirCliqueAte = Date.now() + 350;
+    if(!cancelado && alvo) alvo.click();
+  }
+  row.addEventListener("pointerup", e=>soltar(e,false));
+  row.addEventListener("pointercancel", e=>soltar(e,true));
+})();
 render();
 </script>
 </body>
