@@ -19,13 +19,14 @@
   --danger:#FF7A7A; --radius:14px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:104px}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 button{font:inherit;cursor:pointer}
 input,select,textarea{font:inherit;color:var(--ink);background:#101010;border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--blue-btn);outline-offset:1px}
 label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
-.wrap{max-width:760px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 0;position:relative;z-index:1}
+.wrap{max-width:760px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 0;position:relative;z-index:1}
 /* Layout estilo referencia: cabecalho em pilula escura,
    alternancia Filmes/Series em pilula, hero grande com poster,
    grade arredondada de posters, trilho horizontal, navegacao
@@ -46,7 +47,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
 .iconbtn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center}
 .iconbtn svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* alternancia em pilula */
-.toggle{display:flex;gap:4px;background:#0B0B0B;border:1px solid var(--line);border-radius:999px;padding:4px;margin:14px auto 0;max-width:420px}
+.toggle{display:flex;gap:4px;background:#0B0B0B;border:1px solid var(--line);border-radius:999px;padding:4px;margin:10px auto 0;max-width:420px}
 .toggle button{flex:1;border:0;border-radius:999px;padding:10px 6px;background:transparent;color:var(--muted);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;transition:background .18s ease,color .18s ease,transform .12s ease}
 .toggle button:active{transform:scale(.96)}
 .toggle button.on{background:var(--blue-deep);color:#fff;box-shadow:inset 0 0 0 1px var(--blue-btn)}
@@ -66,20 +67,21 @@ label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
 .chip.year{padding:6px 13px;font-size:13px}
 .chip.on{background:var(--blue-btn);border-color:var(--blue-btn);color:var(--blue-ink)}
 /* hero grande */
-.hero{position:relative;display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:24px;overflow:hidden;padding:0;margin-top:10px;color:#fff;touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.herowrap{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -14px;padding:0 14px;-webkit-overflow-scrolling:touch}
+.hero{position:relative;display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:24px;overflow:hidden;padding:0;margin-top:10px;color:#fff;touch-action:pan-x pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.hero *{pointer-events:none}
+.herowrap{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -14px;padding:0 14px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
 .herowrap::-webkit-scrollbar{display:none}
-.herowrap .hero{flex:0 0 100%;scroll-snap-align:start;margin-top:10px}
+.herowrap .hero{flex:0 0 calc(100% - 22px);scroll-snap-align:start;margin-top:10px}
 .herodots{display:flex;gap:6px;justify-content:center;margin-top:10px}
 .herodots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}
 .herodots i.on{background:var(--blue)}
-.hero img.bg{width:100%;height:min(62dvh,520px);aspect-ratio:2/3;object-fit:cover;object-position:center 24%;display:block;background:var(--card2);-webkit-user-drag:none}
+.hero img.bg{width:100%;height:min(50dvh,430px);aspect-ratio:2/3;object-fit:cover;object-position:center 24%;display:block;background:var(--card2);-webkit-user-drag:none}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34),transparent 34%,transparent 52%,rgba(0,0,0,.88))}
 .hero .topbadges{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:8px}
 .hbadge{background:rgba(11,11,11,.82);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .hbadge.blue{background:var(--blue-deep);border-color:var(--blue-btn)}
 .hero .hinfo{position:absolute;left:18px;right:18px;bottom:16px}
-.hero .ht{font-size:30px;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.hero .ht{font-size:26px;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.65)}
 .hero .halt{color:#D8F2FF;font-size:16px;font-weight:600;margin-top:4px;text-shadow:0 1px 10px rgba(0,0,0,.7)}
 .hero .hchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .hchip{background:rgba(31,31,31,.82);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700}
@@ -124,7 +126,7 @@ body.desliza-arrastando{cursor:grabbing}
 .stars{color:var(--blue);letter-spacing:1px}
 .empty{color:var(--muted);text-align:center;padding:48px 20px;font-size:15px}
 /* navegacao inferior em pilula escura flutuante */
-.bottomnav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;justify-content:center;pointer-events:none}
+.bottomnav{position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;justify-content:center;pointer-events:none}
 .bottomnav .inner{pointer-events:auto;display:flex;gap:4px;width:100%;max-width:520px;background:#0B0B0B;border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 8px 22px rgba(0,0,0,.5)}
 .bottomnav button{flex:1;min-width:0;border:0;border-radius:999px;padding:7px 2px 6px;background:transparent;color:var(--muted);font-weight:700;font-size:9.5px;letter-spacing:.01em;white-space:nowrap;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:2px}
 .bottomnav button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -229,7 +231,7 @@ body.desliza-arrastando{cursor:grabbing}
 .admin-sub .quem{flex:1;min-width:0}
 .admin-sub .quem b{display:block;overflow-wrap:anywhere;font-size:13.5px}
 .admin-sub .quem span{color:var(--muted);font-size:12px}
-.accountbar{display:flex;align-items:center;gap:10px;margin-top:10px;background:#0B0B0B;border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 16px}
+.accountbar{display:flex;align-items:center;gap:10px;margin-top:8px;background:#0B0B0B;border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 16px}
 .accountbar #account-status{flex:1;min-width:0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .accountbar #account-status b{color:#fff;font-weight:700}
 .accountbar .account-btn{flex:none;padding:10px 22px;font-size:14.5px}
@@ -726,12 +728,48 @@ function definirHero(html){
   if(html === ultimoHeroHtml) return;
   ultimoHeroHtml = html;
   wrap.innerHTML = html;
-  wrap.querySelectorAll(".hero").forEach(el=>el.addEventListener("click",()=>openDetail(+el.dataset.id)));
   const hw = $("#herowrap"), dots = $("#herodots");
+  let suprimirCliqueAte = 0;
+  wrap.querySelectorAll(".hero").forEach(el=>el.addEventListener("click",()=>{
+    if(Date.now() < suprimirCliqueAte) return;
+    openDetail(+el.dataset.id);
+  }));
+  if(hw){
+    /* toque: rolagem nativa (touch-action pan-x pan-y no slide).
+       mouse: arrastar para o lado rola o carrossel. */
+    let drag = null;
+    hw.addEventListener("pointerdown", e=>{
+      if(e.pointerType !== "mouse" || e.button !== 0) return;
+      drag = {id:e.pointerId, x0:e.clientX, sl0:hw.scrollLeft, moveu:false};
+    });
+    hw.addEventListener("pointermove", e=>{
+      if(!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x0;
+      if(Math.abs(dx) > 6){ drag.moveu = true; hw.style.scrollSnapType = "none"; }
+      if(drag.moveu){ hw.scrollLeft = drag.sl0 - dx; e.preventDefault(); }
+    });
+    const fimDrag = e=>{
+      if(!drag || e.pointerId !== drag.id) return;
+      if(drag.moveu) suprimirCliqueAte = Date.now() + 350;
+      drag = null; hw.style.scrollSnapType = "";
+    };
+    hw.addEventListener("pointerup", fimDrag);
+    hw.addEventListener("pointercancel", fimDrag);
+    /* deslize (toque ou mouse) nao pode abrir o filme ao soltar */
+    let slInicio = null;
+    hw.addEventListener("touchstart", ()=>{ slInicio = hw.scrollLeft; }, {passive:true});
+    hw.addEventListener("touchend", ()=>{
+      if(slInicio !== null && Math.abs(hw.scrollLeft - slInicio) > 8)
+        suprimirCliqueAte = Date.now() + 350;
+      slInicio = null;
+    }, {passive:true});
+  }
   if(hw && dots){ const pts=[...dots.querySelectorAll("i")]; let raf=false;
     hw.addEventListener("scroll",()=>{ if(raf) return; raf=true;
       requestAnimationFrame(()=>{ raf=false;
-        const i = Math.round(hw.scrollLeft / Math.max(1,hw.clientWidth));
+        const slide = hw.querySelector(".hero");
+        const passo = slide ? slide.offsetWidth + 12 : hw.clientWidth;
+        const i = Math.max(0, Math.min(pts.length-1, Math.round(hw.scrollLeft / Math.max(1,passo))));
         pts.forEach((d,j)=>d.classList.toggle("on",j===i)); });
     },{passive:true}); }
 }
@@ -1871,8 +1909,17 @@ function atualizarPausado(){
       : "Teu período grátis acabou. Para continuar usando o Filmes e Séries, pague R$ 5/mês via Pix e avise o Jean — ele ativa a tua conta.";
     $("#pausado-conta").textContent = "Conta: "+(AUTH.email||"")+" · código da conta: "+(AUTH.uid||"");
   }
+  const dono = !!(AUTH.refreshToken && ehEmailDono(AUTH.email));
   const chip = $("#btn-comprar");
-  if(chip) chip.style.display = ehDonoVerificado() ? "none" : "";
+  if(chip) chip.style.display = dono ? "none" : "";
+  const gratis = $("#btn-gratis");
+  if(gratis) gratis.hidden = !!AUTH.refreshToken;
+  const row = document.querySelector(".toprow");
+  if(row){
+    const visivel = [...row.children].some(el =>
+      !el.hidden && el.style.display !== "none");
+    row.style.display = visivel ? "" : "none";
+  }
 }
 async function prepararConta(){
   await consultarUsuario().catch(()=>{});
@@ -2019,6 +2066,7 @@ if (FB_OK && AUTH.refreshToken) {
 
 // Botao de baixar o APK: so no site, escondido dentro do APK.
 if (window.AndroidBridge || location.protocol === "file:") { const b=$("#apk-download"); if(b) b.remove(); }
+atualizarPausado(); /* reavalia chips/fileira ja sem o botao de baixar */
 
 /* Chips do topo deslizaveis (padrao deck do Utilie): arrastar o dedo
    de lado sobre os chips destaca o chip sob o dedo e, ao soltar,
