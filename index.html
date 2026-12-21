@@ -699,7 +699,7 @@ label{color:#A7A7AD;font-size:11px;text-transform:uppercase;letter-spacing:.08em
 .stars{color:#35B6F2}
 @media(max-width:380px){.capsule-title{font-size:18px}.capsule .headbtn{padding:0 14px;font-size:13.5px}.capsule .add-btn{width:46px;height:46px}.play-circle{width:40px;height:40px}.toggle .filter{font-size:13px}}
 
-/* ===== Ozkari 3.6: visual igualzinho ao salve isso (referencia dele) =====
+/* ===== Ozkari 3.6/3.7: visual igualzinho ao salve isso (referencia dele) =====
    Paleta, bordas, sombras, raios, animacoes e hierarquia copiados do
    salve isso 1.7; conteudo/funcoes sao de filmes e series. */
 :root{
@@ -1035,24 +1035,177 @@ footer.rodape .frase{font-size:12px;font-weight:700;text-transform:uppercase;let
 
 html[data-tema="escuro"] .capa .noimg{color:var(--tinta)}
 html[data-tema="escuro"] .detail-hero h2,html[data-tema="escuro"] .detail-hero .sub{color:var(--tinta)!important}
+
+/* ===== Ozkari 3.7: mescla salve isso + dashboard claro + cartaz =====
+   Referencias do Jean (so estilo/formato/paleta, sem marca nem texto):
+   barra preta arredondada, limao/lavanda, cards brancos de borda preta,
+   titulo gigante condensado, vermelho de acento, cards ingresso
+   terracota/teal, painel teal e painel amarelo de tabela. */
+:root{
+ --limao-vivo:#cdea6b;--lavanda:#c9b8f5;--vermelho:#d93a2b;
+ --terracota:#d96f4e;--teal-painel:#4f7a7c;--amarelo-painel:#f7d774;
+ --preto-barra:#141210;
+}
+html[data-tema="escuro"]{
+ --limao-vivo:#a8c256;--lavanda:#9a86d6;--vermelho:#e0574a;
+ --terracota:#c96a4a;--teal-painel:#3d6264;--amarelo-painel:#8a6d2a;
+ --preto-barra:#000000;
+}
+/* fundo escuro nas bordas, folha creme de cantos bem arredondados */
+body{background:#141210!important;padding:calc(10px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left))!important}
+html[data-tema="escuro"] body{background:#000!important}
+.wrap{background:var(--papel)!important;border:2.5px solid var(--linha);border-radius:28px;
+ padding:14px 12px 22px!important;box-shadow:6px 6px 0 rgba(0,0,0,.55)}
+/* barra superior preta arredondada */
+.barra-preta{display:flex;align-items:center;gap:9px;background:var(--preto-barra);color:#f6f1e7;
+ border:2.5px solid var(--linha);border-radius:20px;padding:8px 10px;box-shadow:4px 4px 0 var(--sombra-cor);
+ position:relative;z-index:2}
+.barra-preta img.icone{width:36px;height:36px;border-radius:10px;border:2px solid #f6f1e7;
+ object-fit:cover;flex:none;animation:flutuaIcone 4.5s ease-in-out infinite}
+.marca-barra{font-family:Anton,"Arial Black",Archivo,system-ui,sans-serif;font-size:19px;
+ font-weight:900;text-transform:lowercase;letter-spacing:.01em}
+.barra-aba{background:var(--limao-vivo);color:#16130e;border:2px solid #f6f1e7;border-radius:999px;
+ padding:2px 10px;font-size:11.5px;font-weight:900;white-space:nowrap}
+.barra-espaco{flex:1}
+.barra-preta .bolinhas{display:none}
+.barra-preta .topo-btn{background:#f6f1e7;color:#16130e;border-color:#f6f1e7;box-shadow:none}
+.barra-preta #temaBtn{width:44px}
+@media(min-width:560px){.barra-preta .bolinhas{display:flex}}
+/* cartaz: titulo gigante + barra vermelha de progresso */
+.cartaz{margin-top:16px;position:relative}
+.cartaz-topo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cartaz-eyebrow{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--vermelho)}
+.cartaz .sub{display:inline-block;font-size:11.5px;font-weight:900;color:#1c1a15;background:var(--limao);
+ border:2px solid var(--linha);border-radius:999px;padding:1px 10px;line-height:1.5;white-space:nowrap;
+ box-shadow:2px 2px 0 var(--sombra-cor)}
+.titulo-gigante{margin:6px 0 0;font-family:Anton,"Arial Black",Archivo,system-ui,sans-serif;
+ font-size:clamp(44px,13.5vw,84px);font-weight:900;line-height:.95;letter-spacing:-.01em;
+ text-transform:uppercase;color:var(--tinta)}
+.titulo-gigante .bloco{display:inline-block;padding:0 10px;border-radius:12px;box-shadow:5px 5px 0 var(--sombra-cor)}
+.titulo-gigante .bloco-amarelo{background:var(--amarelo);color:#16130e}
+.titulo-gigante .bloco-roxo{background:var(--lavanda);color:#16130e}
+.progresso{height:12px;border:2.5px solid var(--linha);border-radius:999px;background:var(--superficie);
+ margin-top:14px;overflow:hidden;box-shadow:3px 3px 0 var(--sombra-cor)}
+.progresso span{display:block;height:100%;width:0;background:var(--vermelho);border-radius:999px;
+ transition:width .7s cubic-bezier(.2,1.2,.4,1)}
+.progresso-rotulo{margin-top:6px;font-size:11.5px;font-weight:800;letter-spacing:.06em;
+ text-transform:uppercase;color:var(--tinta2)}
+/* chips de estatistica */
+.counts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0!important}
+.stat-chip{border:2.5px solid var(--linha);border-radius:16px;padding:8px 8px 7px;min-width:0;
+ box-shadow:3px 3px 0 var(--sombra-cor);color:#16130e;text-align:left}
+.stat-chip b{color:#16130e!important;display:block;font-family:Anton,"Arial Black",Archivo,system-ui,sans-serif;
+ font-size:21px;font-weight:900;line-height:1;white-space:nowrap}
+.stat-chip small{display:block;margin-top:3px;font-size:9.5px;font-weight:900;
+ letter-spacing:.07em;text-transform:uppercase;line-height:1.25}
+.stat-limao{background:var(--limao-vivo)}.stat-lavanda{background:var(--lavanda)}
+.stat-amarelo{background:var(--amarelo)}.stat-teal{background:var(--teal)}
+@media(max-width:380px){.stat-chip b{font-size:18px}.counts{gap:6px}}
+/* card grande de destaque (continue) */
+.destaque-card{display:flex;align-items:stretch;gap:12px;width:100%;text-align:left;margin-top:18px;
+ background:var(--limao-vivo);color:#16130e;border:2.5px solid var(--linha);border-radius:22px;
+ box-shadow:5px 5px 0 var(--sombra-cor);padding:12px;cursor:pointer;font:inherit;
+ animation:cascata .4s cubic-bezier(.2,1.3,.4,1) both;position:relative;overflow:hidden}
+.destaque-card:active{transform:scale(.985)}
+.destaque-poster{flex:none;width:74px;aspect-ratio:2/3;border:2.5px solid var(--linha);
+ border-radius:14px;overflow:hidden;background:var(--superficie);display:block}
+.destaque-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.destaque-semposter{display:flex;height:100%;align-items:center;justify-content:center;text-align:center;
+ padding:8px;font-family:Anton,"Arial Black",Archivo,system-ui,sans-serif;text-transform:uppercase;font-size:13px}
+.destaque-corpo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.destaque-corpo small{font-size:10.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+.destaque-corpo strong{font-family:Anton,"Arial Black",Archivo,system-ui,sans-serif;font-size:24px;
+ font-weight:900;text-transform:uppercase;line-height:1.02;overflow-wrap:anywhere}
+.destaque-alt{font-size:12.5px;font-weight:800}
+.destaque-meta{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.destaque-barra{display:block;height:9px;border:2px solid var(--linha);border-radius:999px;
+ background:#fffdf8;overflow:hidden;margin-top:6px}
+.destaque-barra i{display:block;height:100%;background:var(--vermelho)}
+.destaque-pct{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.destaque-abrir{align-self:flex-end;flex:none;background:#141210;color:#f6f1e7;border:2px solid var(--linha);
+ border-radius:999px;padding:7px 16px;font-weight:900;font-size:13px}
+/* paineis teal + amarelo */
+.paineis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.painel-teal,.painel-amarelo{border:2.5px solid var(--linha);border-radius:20px;
+ box-shadow:4px 4px 0 var(--sombra-cor);padding:12px;min-width:0}
+.painel-teal{background:var(--teal-painel);color:#fff;transform:rotate(-1deg)}
+.painel-amarelo{background:var(--amarelo-painel);color:#16130e;transform:rotate(.6deg)}
+html[data-tema="escuro"] .painel-amarelo{color:#f2ead9}
+.painel-teal small,.painel-amarelo small{display:block;font-size:10px;font-weight:900;
+ letter-spacing:.09em;text-transform:uppercase}
+.painel-numero{font-family:Anton,"Arial Black",Archivo,system-ui,sans-serif;font-size:42px;
+ font-weight:900;line-height:1;margin-top:6px}
+.painel-numero span{font-size:20px;opacity:.85}
+.painel-sub{font-size:11.5px;font-weight:800;margin-top:4px}
+.painel-30{margin-top:10px;background:rgba(255,255,255,.16);border:2px dashed rgba(255,255,255,.65);
+ border-radius:12px;padding:6px 8px;font-size:11.5px;font-weight:700}
+.tabela-linha{display:flex;justify-content:space-between;gap:8px;padding:6px 0;
+ border-bottom:2px dashed rgba(22,19,14,.35);font-size:12px;font-weight:700}
+html[data-tema="escuro"] .tabela-linha{border-bottom-color:rgba(242,234,217,.4)}
+.tabela-linha:last-child{border-bottom:0}
+.tabela-linha b{font-family:Anton,"Arial Black",Archivo,system-ui,sans-serif;font-size:15px}
+/* banner lavanda do catalogo */
+.banner-catalogo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:14px;
+ background:linear-gradient(120deg,#7c5cbf,#9b7ede);color:#fff;border:2.5px solid var(--linha);
+ border-radius:22px;box-shadow:5px 5px 0 var(--sombra-cor);padding:14px;cursor:pointer;font:inherit}
+html[data-tema="escuro"] .banner-catalogo{background:linear-gradient(120deg,#5b4396,#7a63b8)}
+.banner-catalogo:active{transform:scale(.985)}
+.banner-texto{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.banner-texto strong{font-family:Anton,"Arial Black",Archivo,system-ui,sans-serif;font-size:19px;
+ font-weight:900;text-transform:uppercase;line-height:1.05}
+.banner-texto small{font-size:12px;font-weight:700;opacity:.95}
+.banner-botao{flex:none;background:#fff;color:#16130e;border:2px solid var(--linha);border-radius:999px;
+ padding:8px 14px;font-weight:900;font-size:12.5px;box-shadow:2px 2px 0 var(--sombra-cor)}
+.accountbar{flex-wrap:nowrap!important}.accountbar .status-text{flex:1 1 0;min-width:0;flex-wrap:wrap}.accountbar #account-status{flex:none!important;overflow:visible!important;text-overflow:clip!important}
+.accountbar .account-btn{flex:none}
+.destaque-semposter{overflow:hidden;overflow-wrap:anywhere;font-size:11px}
+/* painel de busca, chips e secoes na mescla */
+.salvar-painel{border-radius:22px}
+.aba-num{background:var(--limao-vivo)}
+.salvar-titulo{font-size:19px}
+#cat-adicionar-btn{background:var(--vermelho);color:#fff}
+.toggle .filter.on{background:var(--lavanda)!important}
+.chip.on,.chip.ativo{background:var(--limao-vivo)!important}
+.yearhead h2,.section-head h2{font-size:20px!important}
+.yearhead,.section-head{border-bottom:3px solid var(--vermelho);padding-bottom:4px}
+/* cards ingresso */
+.item{border-radius:20px}
+.capa{border-radius:17px 17px 0 0;border-bottom:2.5px dashed var(--linha)}
+.card-rodape{border-radius:0 0 17px 17px;border-top:2.5px dashed var(--linha)}
+.cat-acoes .cat-quero{background:var(--limao-vivo)}
+.cat-mais button{background:var(--vermelho);color:#fff}
+/* navegacao inferior preta, ativa limao */
+.bottomnav .inner{background:var(--preto-barra);border-radius:22px}
+.bottomnav button{color:#cfc7b4}
+.bottomnav button.on{background:var(--limao-vivo);color:#16130e}
+#btn-add{background:var(--vermelho);color:#fff}
+.sheet{border-radius:26px 26px 0 0}
+footer.rodape{border-top-color:var(--vermelho)}
+@media(max-width:380px){
+ .titulo-gigante{font-size:42px}
+ .destaque-corpo strong{font-size:20px}
+ .painel-numero{font-size:34px}
+ .barra-aba{display:none}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="topo">
+  <header class="barra-preta">
    <img class="icone" src="icon-192.png" alt="">
-   <div class="slogan">
-    <h1><span class="bloco bloco-amarelo">Filmes</span>e<br><span class="bloco bloco-roxo">séries</span></h1>
-   </div>
-   <div class="topo-direita">
-    <div class="topo-linha">
-     <div class="bolinhas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-     <button class="topo-btn" id="temaBtn" aria-label="Alternar modo noturno"><svg viewBox="0 0 24 24"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></button>
-    </div>
-    <button class="topo-btn" id="btn-dados" aria-label="Dados: conta, importar e exportar">Dados</button>
-   </div>
+   <span class="marca-barra">ozkari</span>
+   <span class="barra-aba">filmes e séries</span>
+   <span class="barra-espaco"></span>
+   <div class="bolinhas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+   <button class="topo-btn" id="temaBtn" aria-label="Alternar modo noturno"><svg viewBox="0 0 24 24"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></button>
+   <button class="topo-btn" id="btn-dados" aria-label="Dados: conta, importar e exportar">Dados</button>
   </header>
-  <div class="linha-selo"><span class="sub">ozkari · tracker de filmes e séries</span></div>
+  <div class="cartaz">
+   <div class="cartaz-topo"><span class="cartaz-eyebrow">tracker · catálogo · listas</span><span class="sub">ozkari · tracker de filmes e séries</span></div>
+   <h1 class="titulo-gigante"><span class="bloco bloco-amarelo">Filmes</span> e <span class="bloco bloco-roxo">séries</span></h1>
+   <div class="progresso" aria-hidden="true"><span id="progresso-fill"></span></div>
+   <div class="progresso-rotulo" id="progresso-rotulo"></div>
+  </div>
   <div class="counts" id="counts"></div>
   <div class="accountbar" id="accountbar">
     <span class="status-text"><span id="account-status">Sem login</span><span class="status-sub" id="account-sub">7 dias grátis, depois R$ 5/mês.</span></span><span class="status-count" id="status-arrow" aria-hidden="true" hidden></span>
@@ -1077,7 +1230,7 @@ html[data-tema="escuro"] .detail-hero h2,html[data-tema="escuro"] .detail-hero .
    <div class="salvar-titulo">Busca um filme ou série</div>
    <p class="salvar-redes">Catálogo real de filmes e séries: busca pelo nome em português ou inglês, ou navega pelas fileiras e gêneros — o pôster vem sozinho.</p>
    <div class="salvar-linha">
-    <input id="cat-q" type="search" name="busca-catalogo" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"
+    <input id="cat-q" type="search" name="ozk7a" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" enterkeyhint="search" inputmode="search"
       placeholder="Ex.: A Chegada ou Arrival" aria-label="Buscar filme ou série no catálogo">
     <button id="cat-buscar-btn" aria-label="Buscar no catálogo" title="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
    </div>
@@ -1092,7 +1245,7 @@ html[data-tema="escuro"] .detail-hero h2,html[data-tema="escuro"] .detail-hero .
   <div class="toolbar" id="search-toolbar">
     <div class="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="search" name="busca-filme" type="search" placeholder="Pesquisar na tua biblioteca…" aria-label="Buscar filme ou série em inglês ou português" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search">
+      <input id="search" name="ozk7b" type="search" placeholder="Pesquisar na tua biblioteca…" aria-label="Buscar filme ou série em inglês ou português" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" inputmode="search" enterkeyhint="search">
       <button class="search-clear" id="search-clear" type="button" aria-label="Limpar busca">✕</button>
     </div>
   </div>
@@ -1122,7 +1275,7 @@ html[data-tema="escuro"] .detail-hero h2,html[data-tema="escuro"] .detail-hero .
   <p class="hint">Busque pelo nome em inglês ou português: o pôster aparece automaticamente. Se a busca não achar, cole o endereço de uma imagem no campo do pôster.</p>
   <label for="add-q">Nome para buscar</label>
   <div style="display:flex;gap:8px">
-    <input id="add-q" name="busca-titulo" type="search" placeholder="Ex.: A Chegada ou Arrival" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search">
+    <input id="add-q" name="ozk7c" type="search" placeholder="Ex.: A Chegada ou Arrival" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" inputmode="search" enterkeyhint="search">
     <button class="btn" id="add-search" style="flex:none">Buscar</button>
   </div>
   <div class="cands" id="add-cands"></div>
@@ -1157,7 +1310,7 @@ html[data-tema="escuro"] .detail-hero h2,html[data-tema="escuro"] .detail-hero .
   <h2 id="listadd-title">Adicionar à lista</h2>
   <p class="hint">Toca num título para pôr ou tirar desta lista. Um título pode estar em várias listas.</p>
   <label for="listadd-q">Buscar na biblioteca</label>
-  <input id="listadd-q" name="busca-na-biblioteca" type="search" placeholder="Nome em inglês ou português" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search">
+  <input id="listadd-q" name="ozk7d" type="search" placeholder="Nome em inglês ou português" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" inputmode="search" enterkeyhint="search">
   <div class="cands" id="listadd-results"></div>
 </section>
 
@@ -1307,7 +1460,7 @@ function visible(){
     (kindFilter==="todos" || t.kind===kindFilter) &&
     (!query || chaveBusca(t).includes(query)));
 }
-const CORES_CARD = ["var(--amarelo)","var(--roxo)","var(--limao)","var(--teal)","var(--coral)","var(--ceu)","var(--lilas)","var(--pessego)"];
+const CORES_CARD = ["var(--limao-vivo)","var(--lavanda)","var(--amarelo)","var(--teal)","var(--terracota)","var(--ceu)","var(--lilas)","var(--pessego)"];
 function itemHtml(t,i){
   const alt = displayAlt(t);
   const n = typeof i==="number" ? i : 0;
@@ -1658,12 +1811,93 @@ function ehContaDoJean(){
   return !!(typeof AUTH!=="undefined" && AUTH.refreshToken && AUTH.email &&
     String(AUTH.email).trim().toLowerCase()==="jeansacramentograciliano@gmail.com");
 }
+
+/* Dashboard 3.7 (mescla dos layouts que o Jean mandou): card de
+   destaque, painel teal de resumo, painel amarelo de tabela e banner
+   lavanda do catalogo — tudo com numeros reais da conta, sem inventar. */
+function dashboardHtml(){
+  if(query || activeListId || (tab!=="watched" && tab!=="watchlist")) return "";
+  const assistidos = titles.filter(t=>t.status==="watched");
+  const queroVer = titles.filter(t=>t.status==="watchlist");
+  const total = titles.length;
+  const pct = total ? Math.round(assistidos.length/total*100) : 0;
+  const agora = Date.now();
+  const ultimos30 = assistidos.filter(t=>t.watched_date &&
+    (agora - new Date(t.watched_date+"T12:00:00").getTime()) <= 30*864e5 &&
+    (agora - new Date(t.watched_date+"T12:00:00").getTime()) >= 0).length;
+  const porData = [...assistidos].filter(t=>t.watched_date)
+    .sort((a,b)=>String(b.watched_date).localeCompare(String(a.watched_date)));
+  const destaque = tab==="watchlist" ? (queroVer[0]||porData[0]||assistidos[0])
+    : (porData[0]||assistidos[0]||queroVer[0]);
+  let html = "";
+  if(destaque){
+    const altD = displayAlt(destaque);
+    const rotuloD = tab==="watchlist" ? "Da tua lista · quero ver" : "Último assistido";
+    html += '<button class="destaque-card" data-abrir="'+destaque.id+'" aria-label="Abrir '+esc(destaque.title)+'">'+
+      '<span class="destaque-poster">'+(destaque.poster_url
+        ? '<img src="'+esc(posterPequeno(destaque.poster_url))+'" alt="Pôster de '+esc(destaque.title)+'" loading="eager" decoding="async" onerror="this.outerHTML=\'<span class=destaque-semposter>'+esc(destaque.title)+'</span>\'">'
+        : '<span class="destaque-semposter">'+esc(destaque.title)+'</span>')+'</span>'+
+      '<span class="destaque-corpo"><small>'+rotuloD+'</small>'+
+      '<strong>'+esc(destaque.title)+'</strong>'+
+      (altD?'<span class="destaque-alt">'+esc(altD)+'</span>':"")+
+      '<span class="destaque-meta">'+[destaque.release_year,(destaque.kind==="serie"?"Série":"Filme"),(destaque.rating?"★ "+destaque.rating.toFixed(1).replace(".",","):"")].filter(Boolean).join(" · ")+'</span>'+
+      '<span class="destaque-barra"><i style="width:'+pct+'%"></i></span>'+
+      '<span class="destaque-pct">'+pct+'% da biblioteca assistida</span></span>'+
+      '<span class="destaque-abrir">Abrir</span></button>';
+  }
+  let linhas;
+  if(ehContaDoJean()){
+    const anos = new Map();
+    for(const t of assistidos){
+      const y = t.group_year || (t.watched_date ? +String(t.watched_date).slice(0,4) : null);
+      if(y) anos.set(y,(anos.get(y)||0)+1);
+    }
+    linhas = [...anos.entries()].sort((a,b)=>b[0]-a[0]).slice(0,5)
+      .map(([y,n])=>["Assistidos em "+y,n]);
+    if(!linhas.length) linhas = [["Assistidos",assistidos.length],["Quero ver",queroVer.length]];
+  } else {
+    linhas = [
+      ["Filmes assistidos", assistidos.filter(t=>t.kind==="filme").length],
+      ["Séries assistidas", assistidos.filter(t=>t.kind==="serie").length],
+      ["Filmes p/ ver", queroVer.filter(t=>t.kind==="filme").length],
+      ["Séries p/ ver", queroVer.filter(t=>t.kind==="serie").length]
+    ];
+  }
+  html += '<div class="paineis">'+
+    '<section class="painel-teal" aria-label="Resumo da biblioteca">'+
+      '<small>resumo da biblioteca</small>'+
+      '<div class="painel-numero">'+assistidos.length+'<span>/'+total+'</span></div>'+
+      '<div class="painel-sub">'+pct+'% assistido · '+queroVer.length+' na fila</div>'+
+      '<div class="painel-30"><b>'+ultimos30+'</b> assistidos nos últimos 30 dias</div>'+
+    '</section>'+
+    '<section class="painel-amarelo" aria-label="Tabela da biblioteca">'+
+      '<small>tua biblioteca em números</small>'+
+      linhas.map(([rot,n])=>'<div class="tabela-linha"><span>'+esc(String(rot))+'</span><b>'+n+'</b></div>').join("")+
+    '</section></div>';
+  html += '<button class="banner-catalogo" data-acao="catalogo">'+
+    '<span class="banner-texto"><strong>Catálogo de filmes e séries</strong>'+
+    '<small>busca em português ou inglês e adiciona direto pra tua lista</small></span>'+
+    '<span class="banner-botao">Abrir catálogo</span></button>';
+  return html;
+}
+
 function render(){
   const w = titles.filter(t=>t.status==="watched").length;
   const q = titles.filter(t=>t.status==="watchlist").length;
   const seriesVistas = titles.filter(t=>t.status==="watched"&&t.kind==="serie").length;
-  const countsHtml = '<span class="estrela-contagem">★</span> <span class="sublinhado">'+w+' assistidos</span> · '+q+' por ver · '+seriesVistas+' séries vistas';
+  const notas = titles.filter(t=>t.rating).map(t=>t.rating);
+  const notaMedia = notas.length ? (notas.reduce((a,b)=>a+b,0)/notas.length).toFixed(1).replace(".",",") : "—";
+  const countsHtml =
+    '<span class="stat-chip stat-limao"><b>'+w+'</b><small>assistidos</small></span>'+
+    '<span class="stat-chip stat-lavanda"><b>'+q+'</b><small>quero ver</small></span>'+
+    '<span class="stat-chip stat-amarelo"><b>'+seriesVistas+'</b><small>séries vistas</small></span>'+
+    '<span class="stat-chip stat-teal"><b>★ '+notaMedia+'</b><small>nota média</small></span>';
   if($("#counts").dataset.html!==countsHtml){ $("#counts").dataset.html=countsHtml; $("#counts").innerHTML=countsHtml; }
+  const totalBib = w+q, pctBib = totalBib ? Math.round(w/totalBib*100) : 0;
+  const pf = $("#progresso-fill"), pr = $("#progresso-rotulo");
+  if(pf && pf.dataset.pct!==String(pctBib)){ pf.dataset.pct=String(pctBib); pf.style.width=pctBib+"%"; }
+  if(pr){ const rot = totalBib ? w+" de "+totalBib+" assistidos · "+pctBib+"%" : "biblioteca vazia · começa pelo catálogo";
+    if(pr.textContent!==rot) pr.textContent=rot; }
   const baseContagem = listaAtiva() ? titles.filter(t=>listaAtiva().titleIds.includes(t.id))
     : titles.filter(t=>t.status===(tab==="watchlist"?"watchlist":"watched"));
   document.querySelectorAll("[data-fc]").forEach(el=>{
@@ -1704,7 +1938,7 @@ function render(){
   const yc = $("#yearchips");
   if(!list.length){ yc.style.display="none"; definirHero("");
     const la0 = listaAtiva();
-    definirMain((la0?'<div class="yearhead"><h2>'+esc(la0.name)+'</h2><span class="n">0</span></div>':"")+
+    definirMain((la0?'<div class="yearhead"><h2>'+esc(la0.name)+'</h2><span class="n">0</span></div>':dashboardHtml())+
       '<div class="empty">'+(query?'Nenhum título com essa busca.<br><br><button class="btn" id="empty-clear-search">Limpar busca</button>'
         : la0?'Esta lista ainda está vazia. Toca em “Adicionar títulos” acima.':'Nenhum título aqui ainda.')+'</div>');
     const bc=$("#empty-clear-search"); if(bc) bc.addEventListener("click",limparBusca);
@@ -1758,15 +1992,17 @@ function render(){
       return '<div class="yearhead" id="ano-'+k+'"><h2>'+label+'</h2><span class="n">'+items.length+'</span></div><div class="grid">'+items.map(itemHtml).join("")+"</div>";
     }).join("");
   }
-  definirMain(rail + sections); /* clique via delegacao (1 listener, nao 267) */
+  definirMain(dashboardHtml() + rail + sections); /* clique via delegacao (1 listener, nao 267) */
 }
 
 /* Toque simples abre o titulo (sem gesto deck). */
 let suprimirCliqueRailAte = 0;
 $("#main").addEventListener("click", e=>{
   if(Date.now() < suprimirCliqueRailAte) return;
-  const card = e.target.closest ? e.target.closest(".item") : null;
-  if(card && card.dataset.id) openDetail(+card.dataset.id);
+  if(e.target.closest && e.target.closest('[data-acao="catalogo"]')){ abrirCatalogo(); return; }
+  const card = e.target.closest ? e.target.closest(".item,[data-abrir]") : null;
+  const idCard = card && (card.dataset.id || card.dataset.abrir);
+  if(idCard) openDetail(+idCard);
 });
 /* Deslize horizontal FORCADO nos trilhos (Da tua lista, hero, chips,
    lista aberta): no WebView do Android o gesto de lado era roubado
@@ -2482,7 +2718,7 @@ $("#imp-file").addEventListener("change",async e=>{
    - Busca de título (PT/EN): lookup() que o app já usa (IMDb no APK,
      TVMaze, Wikidata PT, iTunes BR).
    Nenhum título inventado; sem poster da fonte, cartão de reserva. */
-const CAT_CORES = ["var(--amarelo)","var(--roxo)","var(--limao)","var(--teal)","var(--coral)","var(--ceu)","var(--lilas)","var(--pessego)"];
+const CAT_CORES = ["var(--limao-vivo)","var(--lavanda)","var(--amarelo)","var(--teal)","var(--terracota)","var(--ceu)","var(--lilas)","var(--pessego)"];
 const CAT_GENEROS_FILME = [
   [4401,"Ação e aventura"],[4404,"Comédia"],[4406,"Drama"],[4408,"Terror"],
   [4412,"Romance"],[4413,"Ficção científica"],[4416,"Suspense"],[4410,"Infantil e família"],
@@ -2686,13 +2922,14 @@ $("#tab-watchlist").addEventListener("click",()=>irParaAba("watchlist"));
 $("#tab-sugestoes").addEventListener("click",()=>{irParaAba("sugestoes");if(!sugestoes)carregarSugestoes();});
 $("#tab-listas").addEventListener("click",()=>irParaAba("listas"));
 $("#tab-catalogo").addEventListener("click",()=>abrirCatalogo());
-const catBuscar=()=>{ const q=$("#cat-q").value.trim(); if(q) abrirCatalogo(q); else abrirCatalogo(); };
+const catBuscar=()=>{ const el=$("#cat-q"); const q=el.value.trim(); if(q && !(ehLinkColado(q) && !el.dataset.digitado)) abrirCatalogo(q); else { if(q) el.value=""; abrirCatalogo(); } };
 $("#cat-buscar-btn").addEventListener("click",catBuscar);
 $("#cat-q").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); catBuscar(); } });
 $("#cat-adicionar-btn").addEventListener("click",()=>{
-  const q=$("#cat-q").value.trim();
+  const el=$("#cat-q"); const q=el.value.trim();
   abrirAdicionar();
-  if(q){ $("#add-q").value=q; doAddSearch(); }
+  if(q && !(ehLinkColado(q) && !el.dataset.digitado)){ $("#add-q").value=q; $("#add-q").dataset.digitado="1"; doAddSearch(); }
+  else if(q) el.value="";
 });
 function syncFiltros(){
   const atual = kindFilter!=="todos" ? kindFilter : "tudo";
@@ -2714,6 +2951,11 @@ if(btnBusca) btnBusca.addEventListener("click",()=>{
 let buscaTimer = null;
 const campoBusca = $("#search");
 campoBusca.addEventListener("input",e=>{
+  if(ehLinkColado(e.target.value) && !e.target.dataset.digitado){
+    e.target.value=""; query="";
+    e.target.closest(".search").classList.remove("tem-texto");
+    clearTimeout(buscaTimer); buscaTimer=setTimeout(render,70); return;
+  }
   query=norm(e.target.value);
   e.target.closest(".search").classList.toggle("tem-texto", !!e.target.value);
   clearTimeout(buscaTimer); buscaTimer=setTimeout(render,70);
@@ -2724,6 +2966,67 @@ campoBusca.addEventListener("keydown",e=>{
   if(e.key==="Escape" && campoBusca.value){ e.preventDefault(); limparBusca(); }
 });
 $("#search-clear").addEventListener("click",()=>{ limparBusca(); campoBusca.focus(); });
+
+/* ===== 3.7: busca sempre abre vazia (bug do Jean, 2026-12-21) =====
+   Nao ha leitura de area de transferencia no app; o link aparecia por
+   restauracao de formulario/autofill do Chrome Android/WebView. A
+   guarda limpa os 4 campos de busca ao abrir, no pageshow (bfcache) e
+   numa janela curta apos abrir — sem apagar o que o usuario digitar ou
+   colar de proposito (keydown/beforeinput/paste marcam o campo). */
+function ehLinkColado(v){
+  const s = String(v||"").trim();
+  return /^(https?:\/\/|www\.)\S+$/i.test(s) || /^\S+\.(com|com\.br|net|org|io|app|tv|me|co|br)(\/\S*)?$/i.test(s);
+}
+(function guardaBuscaVazia(){
+  const ids = ["cat-q","search","add-q","listadd-q"];
+  const campos = ids.map(id=>document.getElementById(id)).filter(Boolean);
+  function limparCampo(el){
+    if(!el.value) return false;
+    el.value = "";
+    delete el.dataset.digitado;
+    if(el.id==="search"){
+      query = "";
+      const wrap = el.closest(".search");
+      if(wrap) wrap.classList.remove("tem-texto");
+    }
+    return true;
+  }
+  function limparTudo(){
+    let mudou = false;
+    campos.forEach(el=>{ if(limparCampo(el)) mudou = true; });
+    if(mudou && typeof render==="function") render();
+  }
+  campos.forEach(el=>{
+    el.addEventListener("keydown", e=>{
+      if(e.key && e.key.length===1) el.dataset.digitado = "1";
+    }, true);
+    el.addEventListener("beforeinput", e=>{
+      if(e.inputType==="insertText" || e.inputType==="insertFromPaste" ||
+         e.inputType==="insertCompositionText") el.dataset.digitado = "1";
+    }, true);
+    el.addEventListener("paste", ()=>{ el.dataset.digitado = "1"; }, true);
+    el.addEventListener("input", ()=>{
+      if(!el.value) delete el.dataset.digitado;
+    });
+    el.addEventListener("focus", ()=>{
+      /* link que o autofill/restauracao pos sem o usuario digitar sai */
+      if(el.value && ehLinkColado(el.value) && !el.dataset.digitado) limparCampo(el);
+      setTimeout(()=>{
+        if(el.value && ehLinkColado(el.value) && !el.dataset.digitado) limparCampo(el);
+      }, 120);
+    });
+  });
+  limparTudo();
+  [60, 350, 1000].forEach(ms=>setTimeout(()=>{
+    let mudou = false;
+    campos.forEach(el=>{
+      if(el.value && !el.dataset.digitado && limparCampo(el)) mudou = true;
+    });
+    if(mudou && typeof render==="function") render();
+  }, ms));
+  window.addEventListener("pageshow", ()=>{ limparTudo(); });
+})();
+
 
 
 
