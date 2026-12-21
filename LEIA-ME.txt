@@ -1,7 +1,10 @@
-Ozkari · tracker de filmes e séries — site igual ao APK (3.8)
-Visual mescla do salve isso com os layouts que o Jean mandou: barra
-preta arredondada, título gigante, limão/lavanda, vermelho de acento,
-cards ingresso numerados, painel teal/amarelo, modo noturno discreto.
+Ozkari · tracker de filmes e séries — site igual ao APK (3.9)
+Visual mescla do salve isso com os layouts que o Jean mandou: fundo
+oliva com halftone, folha creme, título serifado com destaque amarelo,
+círculos amarelo/menta, pílulas inclinadas, barra segmentada,
+cards numerados de borda preta, modo noturno discreto.
+Ao tocar num filme/série abre a folha de opções: Assistir, Ver
+listas, Alterar Pôster, Amar, Salvar e Detalhes.
 Busca sempre abre vazia: link ou data:image/base64 de pôster que a
 restauração do navegador jogue na busca é removido na hora (3.8).
 Catálogo real: séries do TVMaze com paginação longa, filmes em alta

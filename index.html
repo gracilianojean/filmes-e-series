@@ -1187,6 +1187,138 @@ footer.rodape{border-top-color:var(--vermelho)}
  .painel-numero{font-size:34px}
  .barra-aba{display:none}
 }
+
+/* ===== Ozkari 3.9: mescla oliva/serifada + halftone/amarelo =====
+   Referencias do Jean (so estilo, sem marca/texto): fundo oliva,
+   creme, serifada italica, numero gigante, barra segmentada
+   terracota/creme/salvia, lista numerada com circulo; halftone,
+   manchete com destaque amarelo, circulos grandes amarelo/menta,
+   pilulas inclinadas, cards de borda preta. Base salve isso mantida. */
+:root{--oliva:#5a6b45;--oliva-escuro:#43512f;--salvia:#9db08c;--menta:#bfe3d0;
+ --amarelo-vivo:#f7c948;--terracota2:#c96f4a;--serif:Georgia,"Times New Roman",serif}
+html[data-tema="escuro"]{--oliva:#39452a;--oliva-escuro:#2b3520;--salvia:#7d8f6c;--menta:#5f8570}
+body{background-color:var(--oliva)!important;
+ background-image:radial-gradient(rgba(20,18,16,.16) 1px,transparent 1.4px)!important;
+ background-size:9px 9px!important}
+html[data-tema="escuro"] body{background-color:#232b1a!important}
+.wrap{position:relative;overflow:hidden}
+.wrap>*{position:relative;z-index:1}
+.wrap::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+ background:var(--amarelo-vivo);opacity:.55;top:-150px;right:-130px;z-index:0;pointer-events:none}
+.wrap::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+ background:var(--menta);opacity:.5;bottom:120px;left:-160px;z-index:0;pointer-events:none}
+html[data-tema="escuro"] .wrap::before{opacity:.28}
+html[data-tema="escuro"] .wrap::after{opacity:.22}
+.barra-preta{background:var(--oliva-escuro)}
+.cartaz-eyebrow{color:var(--oliva-escuro);font-family:var(--serif);font-style:italic;
+ text-transform:none;letter-spacing:.02em;font-size:14px}
+html[data-tema="escuro"] .cartaz-eyebrow{color:var(--salvia)}
+.cartaz .sub{background:var(--menta);font-family:var(--serif);font-style:italic}
+.titulo-gigante{font-family:var(--serif);font-weight:700;text-transform:none;letter-spacing:0}
+.titulo-gigante .bloco-amarelo{background:transparent;box-shadow:none;padding:0;border-radius:0}
+.titulo-gigante .bloco-roxo{background:var(--amarelo-vivo);color:#16130e;font-style:italic;
+ border:2.5px solid var(--linha);border-radius:4px;box-shadow:4px 4px 0 var(--linha);padding:0 12px}
+.progresso{height:14px;border-radius:4px;box-shadow:none;
+ background:linear-gradient(90deg,var(--terracota2) 0 24%,transparent 24% 25.5%,#eadfc4 25.5% 49%,transparent 49% 50.5%,var(--salvia) 50.5% 74%,transparent 74% 75.5%,#c9c9bd 75.5% 100%)}
+.progresso span{background:rgba(67,81,47,.88);border-radius:2px}
+.progresso-rotulo{font-family:var(--serif);font-style:italic;text-transform:none;font-size:13.5px;letter-spacing:0}
+.stat-chip{border-radius:14px}
+.stat-chip b{font-family:var(--serif);font-size:25px}
+html[data-tema="escuro"] .titulo-gigante{color:#f2ead9}
+html[data-tema="escuro"] .wrap::before{opacity:.16}
+.stat-limao{background:var(--menta)}.stat-lavanda{background:#eadfc4}
+.stat-amarelo{background:var(--amarelo-vivo)}.stat-teal{background:var(--salvia)}
+.mini-pill{border:2.5px solid var(--linha);box-shadow:3px 3px 0 var(--linha);background:var(--superficie)}
+.toprow .mini-pill:nth-child(odd){transform:rotate(-1.6deg)}
+.toprow .mini-pill:nth-child(even){transform:rotate(1.2deg)}
+.mini-pill.gratis{background:var(--amarelo-vivo);color:#16130e}
+#btn-comprar{background:var(--menta);color:#16130e}
+.salvar-painel{border:2.5px solid var(--linha)}
+.salvar-titulo{font-family:var(--serif);font-size:24px;text-transform:none}
+.salvar-redes{font-family:var(--serif);font-style:italic;font-size:14px}
+.aba-num{background:var(--amarelo-vivo)}
+#cat-adicionar-btn{background:var(--oliva-escuro)}
+.toggle .filter.on{background:var(--amarelo-vivo)!important}
+.chip.on,.chip.ativo{background:var(--salvia)!important}
+.yearhead,.section-head{border-bottom:2px solid var(--oliva)}
+.yearhead h2,.section-head h2{font-family:var(--serif);text-transform:none}
+.item{border:2.5px solid var(--linha)}
+.card-num{border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.card-titulo{font-family:var(--serif);font-size:15px}
+.card-autor{font-family:var(--serif);font-style:italic}
+.destaque-card{background:#f3ecd9}
+html[data-tema="escuro"] .destaque-card{background:#2e3626;color:#f2ead9}
+.destaque-corpo strong{font-family:var(--serif);text-transform:none}
+.destaque-alt{font-family:var(--serif);font-style:italic}
+.destaque-barra{border-radius:3px;background:linear-gradient(90deg,var(--terracota2) 0 24%,#eadfc4 25.5% 49%,var(--salvia) 50.5% 74%,#c9c9bd 75.5% 100%)}
+.destaque-barra i{background:rgba(67,81,47,.9)}
+.painel-teal{background:var(--oliva-escuro);transform:rotate(-1.2deg)}
+.painel-amarelo{background:var(--amarelo-vivo)}
+.painel-numero{font-family:var(--serif)}
+.banner-catalogo{background:var(--menta);color:#16130e;transform:rotate(-.6deg)}
+html[data-tema="escuro"] .banner-catalogo{background:#3d5a48;color:#f2ead9}
+.banner-texto strong{font-family:var(--serif);text-transform:none;font-size:22px}
+.banner-botao{background:var(--amarelo-vivo)}
+.bottomnav .inner{background:var(--oliva-escuro)}
+.bottomnav button.on{background:var(--amarelo-vivo);color:#16130e}
+#btn-add{background:var(--terracota2);color:#fff}
+.cat-acoes .cat-quero{background:var(--amarelo-vivo)}
+.cat-mais button{background:var(--oliva-escuro)}
+footer.rodape{border-top-color:var(--oliva);font-family:var(--serif);font-style:italic}
+/* folha de opcoes ao tocar no titulo (3.9, captura do Jean) */
+#sheet-opcoes{padding:8px 18px calc(24px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0}
+.op-topo{display:flex;gap:14px;align-items:flex-start;margin-top:6px}
+.op-poster{flex:none;width:74px;aspect-ratio:2/3;object-fit:cover;border:2.5px solid var(--linha);
+ border-radius:14px;background:var(--superficie);box-shadow:3px 3px 0 var(--sombra-cor)}
+.op-semposter{flex:none;width:74px;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:8px;border:2.5px dashed var(--linha);border-radius:14px;
+ font-family:var(--serif);font-style:italic;font-size:13px;background:var(--superficie)}
+.op-titulos{flex:1;min-width:0;padding-top:4px}
+.op-titulo{font-family:var(--serif);font-size:25px;font-weight:700;line-height:1.12;overflow-wrap:anywhere}
+.op-ano{margin-top:5px;color:var(--tinta2);font-weight:700;font-size:14px}
+.op-assistir{flex:none;display:inline-flex;align-items:center;gap:7px;border:2.5px solid var(--linha);
+ background:var(--amarelo-vivo);color:#16130e;border-radius:999px;padding:10px 16px;
+ font-weight:900;font-size:14px;box-shadow:3px 3px 0 var(--sombra-cor);min-height:44px}
+.op-assistir svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.op-assistir.feito{background:var(--salvia)}
+.op-grade{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.op-btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:64px;
+ border:2.5px solid var(--linha);border-radius:18px;background:var(--superficie);color:var(--tinta);
+ font-weight:800;font-size:15.5px;box-shadow:3px 3px 0 var(--sombra-cor);padding:10px}
+.op-btn svg{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.op-btn:active{transform:scale(.97)}
+.op-btn.ativo{background:var(--menta);color:#16130e}
+.op-btn.ativo svg{fill:#c1271b;stroke:#c1271b}
+.op-btn.salvo svg{fill:var(--oliva-escuro);stroke:var(--oliva-escuro)}
+.op-detalhes{width:100%;margin-top:14px;min-height:52px;border:2.5px dashed var(--linha);
+ border-radius:18px;background:transparent;color:var(--tinta);font-weight:800;font-size:15px}
+.op-sub{margin-top:16px}
+.op-sub h3{font-family:var(--serif);font-size:21px;margin:0 0 8px}
+.op-voltar{margin-top:14px}
+.heart-badge{position:absolute;top:10px;right:10px;z-index:2;width:28px;height:28px;border-radius:50%;
+ background:#fffdf8;border:2px solid var(--linha);display:flex;align-items:center;justify-content:center}
+.heart-badge svg{width:15px;height:15px;fill:#c1271b;stroke:#c1271b;stroke-width:2}
+@media(max-width:380px){.op-titulo{font-size:21px}.op-btn{font-size:14px;min-height:58px}.stat-chip b{font-size:24px}}
+/* 3.9 qualidade: contraste noturno + folha sempre solida.
+   O span "Filmes" tinha cor escura propria e nao herdava o creme do
+   titulo no escuro; a folha subia com opacity .4 e parecia translucida
+   (fundo e navegacao vazando) durante a animacao. */
+html[data-tema="escuro"] .titulo-gigante,
+html[data-tema="escuro"] .titulo-gigante .bloco-amarelo{color:#f2ead9}
+html[data-tema="escuro"] .cartaz-eyebrow{color:#c3d2ae}
+html[data-tema="escuro"] .progresso-rotulo{color:#d8cbb2}
+@keyframes sheetUp{from{transform:translateY(46px);opacity:1}to{transform:translateY(0);opacity:1}}
+@keyframes sheetDown{from{transform:translateY(0);opacity:1}to{transform:translateY(56px);opacity:1}}
+.sheet{opacity:1}
+#sheet-opcoes{z-index:60;background:var(--superficie)!important;color:var(--tinta)!important;
+ opacity:1;max-height:92dvh;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+#sheet-opcoes .op-btn{background:var(--superficie)}
+#sheet-opcoes .op-detalhes{background:var(--superficie)}
+html[data-tema="escuro"] #sheet-opcoes{background:#23201b!important;color:#f2ead9!important}
+html[data-tema="escuro"] #sheet-opcoes .op-btn,
+html[data-tema="escuro"] #sheet-opcoes .op-detalhes{background:#2b2822;color:#f2ead9}
+html[data-tema="escuro"] #sheet-opcoes .op-ano{color:#d8cbb2}
+
 </style>
 </head>
 <body>
@@ -1268,6 +1400,7 @@ footer.rodape{border-top-color:var(--vermelho)}
 <div class="sheet-back" id="back"></div>
 
 <section class="sheet" id="sheet-detail" aria-label="Detalhe do título"></section>
+<section class="sheet" id="sheet-opcoes" aria-label="Opções do título"></section>
 
 <section class="sheet" id="sheet-add" aria-label="Adicionar título">
   <button class="close" data-close aria-label="Fechar">✕</button>
@@ -1472,6 +1605,7 @@ function itemHtml(t,i){
   return '<button class="item" style="--i:'+(n%12)+'" data-id="'+t.id+'" aria-label="'+esc(t.title)+(alt?" / "+esc(alt):"")+'">'+
     '<span class="card-num" style="background:'+CORES_CARD[n%CORES_CARD.length]+'">'+String(n+1).padStart(2,"0")+'</span>'+
     (t.rating?'<span class="badge-top">★ '+t.rating.toFixed(1)+'</span>':"")+
+    (t.loved?'<span class="heart-badge" aria-label="Amado"><svg viewBox="0 0 24 24"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.6 3.5 7 5.5 5 8 5c1.7 0 3.2.9 4 2.3C12.8 5.9 14.3 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.6-3.5 6.9-8.5 10.9z"/></svg></span>':"")+
     '<span class="capa">'+poster+'</span>'+
     '<span class="card-corpo"><span class="card-rede">'+(t.kind==="serie"?"Série":"Filme")+(t.status==="watched"?" · assistido":" · quero ver")+'</span>'+
     '<span class="card-titulo">'+esc(t.title)+'</span>'+
@@ -1651,7 +1785,7 @@ function renderSugestoes(){
       (kindFilter==="todos"||c.kind===kindFilter) &&
       (!query || norm(c.title).includes(query) || norm(c.alt_title).includes(query)));
     const mudouMain = definirMain(cabeca + (lista.length ? '<div class="suglist">'+lista.map((c,i)=>
-      '<article class="sug">'+
+      '<article class="sug" data-sug-i="'+i+'">'+
       '<img src="'+esc(posterPequeno(c.poster_url))+'" alt="Pôster de '+esc(c.title)+'" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">'+
       '<div class="sinfo"><div class="st">'+esc(c.title)+'</div>'+
       (c.alt_title?'<div class="salt">'+esc(c.alt_title)+'</div>':"")+
@@ -1784,7 +1918,7 @@ function definirHero(html){
   let suprimirCliqueAte = 0;
   wrap.querySelectorAll(".hero").forEach(el=>el.addEventListener("click",()=>{
     if(Date.now() < suprimirCliqueAte) return;
-    openDetail(+el.dataset.id);
+    abrirOpcoesBiblioteca(+el.dataset.id);
   }));
   if(hw){
     /* rolagem horizontal nativa; deslizar nao abre ao soltar */
@@ -2000,9 +2134,15 @@ let suprimirCliqueRailAte = 0;
 $("#main").addEventListener("click", e=>{
   if(Date.now() < suprimirCliqueRailAte) return;
   if(e.target.closest && e.target.closest('[data-acao="catalogo"]')){ abrirCatalogo(); return; }
+  if(e.target.closest && e.target.closest("[data-cat-add],[data-cat-modo],.sug-add,#cat-mais,#cat-retry")) return;
+  const catCard = e.target.closest ? e.target.closest("[data-cat-i]") : null;
+  if(catCard){ const c = cat.itens[+catCard.dataset.catI]; if(c) abrirOpcoesCatalogo(c); return; }
+  const sugCard = e.target.closest ? e.target.closest("[data-sug-i]") : null;
+  if(sugCard && sugestoes){ const c = sugestoes[+sugCard.dataset.sugI];
+    if(c) abrirOpcoesCatalogo({title:c.title,alt:c.alt_title||null,year:c.release_year||null,kind:c.kind,poster:c.poster_url||null}); return; }
   const card = e.target.closest ? e.target.closest(".item,[data-abrir]") : null;
   const idCard = card && (card.dataset.id || card.dataset.abrir);
-  if(idCard) openDetail(+idCard);
+  if(idCard) abrirOpcoesBiblioteca(+idCard);
 });
 /* Deslize horizontal FORCADO nos trilhos (Da tua lista, hero, chips,
    lista aberta): no WebView do Android o gesto de lado era roubado
@@ -2152,6 +2292,182 @@ document.querySelectorAll(".sheet").forEach(sh=>{
 });
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeSheets()));
 
+/* ===== 3.9: folha de opcoes ao tocar no titulo (captura do Jean) ===== */
+const OP_ICONES = {
+ olho:'<svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>',
+ listas:'<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5v2M3 6h2M4 11v2M3 12h2M4 17v2M3 18h2"/></svg>',
+ poster:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-3 5 5"/></svg>',
+ coracao:'<svg viewBox="0 0 24 24"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.6 3.5 7 5.5 5 8 5c1.7 0 3.2.9 4 2.3C12.8 5.9 14.3 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.6-3.5 6.9-8.5 10.9z"/></svg>',
+ salvar:'<svg viewBox="0 0 24 24"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg>'
+};
+let opRef = null; /* {t: titulo da biblioteca} ou {c: item do catalogo} */
+function opTituloAtual(){
+  if(!opRef) return null;
+  if(opRef.t) return opRef.t;
+  return catNaBiblioteca(opRef.c) || null;
+}
+function opGarantir(status){
+  let t = opTituloAtual();
+  if(t) return t;
+  const c = opRef.c, hoje = new Date().toLocaleDateString("en-CA");
+  t = { id:Date.now()+Math.floor(Math.random()*1000), title:c.title,
+    alt_title:c.alt||null, kind:c.kind||"filme", status:status||"watchlist",
+    release_year:c.year||null,
+    group_year:status==="watched"?+hoje.slice(0,4):null,
+    watched_date:status==="watched"?hoje:null,
+    rating:null, note:null, poster_url:c.poster||null, loved:false };
+  titles.unshift(t); opRef = {t};
+  return t;
+}
+function abrirOpcoesBiblioteca(id){
+  const t = titles.find(x=>x.id===id); if(!t) return;
+  opRef = {t}; desenharOpcoes(); openSheet("sheet-opcoes");
+}
+function abrirOpcoesCatalogo(c){
+  if(!c || !c.title) return;
+  const ja = catNaBiblioteca(c);
+  opRef = ja ? {t:ja} : {c};
+  desenharOpcoes(); openSheet("sheet-opcoes");
+}
+function desenharOpcoes(){
+  const t = opTituloAtual();
+  const c = opRef.c || {};
+  const titulo = t ? (displayAlt(t)||t.title) : (c.alt||c.title);
+  const ano = t ? t.release_year : c.year;
+  const poster = t ? t.poster_url : c.poster;
+  const assistido = !!(t && t.status==="watched");
+  const salvo = !!t;
+  const amado = !!(t && t.loved);
+  $("#sheet-opcoes").innerHTML =
+    '<div class="op-topo">'+
+      (poster?'<img class="op-poster" src="'+esc(posterPequeno(poster))+'" alt="Pôster de '+esc(titulo)+'">'
+             :'<span class="op-semposter">'+esc(titulo)+'</span>')+
+      '<div class="op-titulos"><div class="op-titulo">'+esc(titulo)+'</div>'+
+      (ano?'<div class="op-ano">'+ano+'</div>':"")+'</div>'+
+      '<button class="op-assistir'+(assistido?" feito":"")+'" id="op-assistir" type="button">'+
+        OP_ICONES.olho+(assistido?"✓ Assistido":"Assistir")+'</button>'+
+    '</div>'+
+    '<div class="op-grade">'+
+      '<button class="op-btn" id="op-listas" type="button">'+OP_ICONES.listas+'Ver listas</button>'+
+      '<button class="op-btn" id="op-poster" type="button">'+OP_ICONES.poster+'Alterar Pôster</button>'+
+      '<button class="op-btn'+(amado?" ativo":"")+'" id="op-amar" type="button" aria-pressed="'+amado+'">'+OP_ICONES.coracao+(amado?"Amado":"Amar")+'</button>'+
+      '<button class="op-btn'+(salvo?" salvo":"")+'" id="op-salvar" type="button" aria-pressed="'+salvo+'">'+OP_ICONES.salvar+(assistido?"Na biblioteca":salvo?"Salvo":"Salvar")+'</button>'+
+    '</div>'+
+    '<button class="op-detalhes" id="op-detalhes" type="button">Detalhes — nota, quando assistiu, onde assistir…</button>'+
+    '<div id="op-sub"></div>';
+  $("#op-assistir").addEventListener("click",()=>{
+    const ja = opTituloAtual();
+    if(ja && ja.status==="watched"){ toast("Já está em Assistidos — data e nota ficam como estão"); return; }
+    const tt = opGarantir("watched");
+    const hoje = new Date().toLocaleDateString("en-CA");
+    tt.status = "watched";
+    if(!tt.watched_date) tt.watched_date = hoje;
+    if(!tt.group_year) tt.group_year = +tt.watched_date.slice(0,4);
+    save(); render(); desenharOpcoes();
+    toast("“"+(displayAlt(tt)||tt.title)+"” marcado como assistido hoje");
+  });
+  $("#op-salvar").addEventListener("click",()=>{
+    const ja = opTituloAtual();
+    if(ja){
+      if(ja.status==="watched"){ toast("Já está na tua biblioteca, em Assistidos"); return; }
+      titles = titles.filter(x=>x.id!==ja.id);
+      lists.forEach(l=>l.titleIds=l.titleIds.filter(i=>i!==ja.id));
+      opRef = {c:{title:ja.title,alt:ja.alt_title,year:ja.release_year,kind:ja.kind,poster:ja.poster_url}};
+      save(); render(); desenharOpcoes(); toast("Tirado do Quero ver");
+      return;
+    }
+    const tt = opGarantir("watchlist");
+    save(); render(); desenharOpcoes();
+    toast("“"+(displayAlt(tt)||tt.title)+"” salvo em Quero ver");
+  });
+  $("#op-amar").addEventListener("click",()=>{
+    const tt = opGarantir("watchlist");
+    tt.loved = !tt.loved;
+    save(); render(); desenharOpcoes();
+    toast(tt.loved ? "Amado ♡" : "Desamado");
+  });
+  $("#op-listas").addEventListener("click",()=>{
+    const tt = opGarantir("watchlist"); save(); render();
+    const sub = $("#op-sub");
+    sub.innerHTML = '<div class="op-sub"><h3>Listas</h3>'+
+      (lists.length ? '<div class="dlists">'+lists.map(l=>
+        '<button class="chip'+(l.titleIds.includes(tt.id)?" on":"")+'" data-op-list="'+l.id+'">'+esc(l.name)+'</button>').join("")+'</div>'
+        : '<p class="hint">Ainda não criaste listas. Cria em “+ Nova lista”, na tela inicial.</p>')+
+      '<button class="btn ghost op-voltar" id="op-voltar" type="button">Voltar</button></div>';
+    sub.querySelectorAll("[data-op-list]").forEach(ch=>ch.addEventListener("click",()=>{
+      const l = lists.find(x=>x.id===ch.dataset.opList); if(!l) return;
+      if(l.titleIds.includes(tt.id)){ l.titleIds=l.titleIds.filter(i=>i!==tt.id); ch.classList.remove("on"); }
+      else { l.titleIds.push(tt.id); ch.classList.add("on"); }
+      save(); render();
+    }));
+    $("#op-voltar").addEventListener("click",desenharOpcoes);
+    sub.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+  $("#op-poster").addEventListener("click",()=>{
+    const tt = opGarantir("watchlist"); save(); render();
+    let posterNovo = null; /* data URL fica so aqui, nunca em campo */
+    const sub = $("#op-sub");
+    sub.innerHTML = '<div class="op-sub"><h3>Alterar pôster</h3>'+
+      '<button class="btn block" id="op-poster-auto" type="button">Buscar pôster automático</button>'+
+      '<label for="op-poster-url">Ou cola o endereço da imagem</label>'+
+      '<input id="op-poster-url" name="ozk9p" placeholder="https://…" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other">'+
+      '<div style="display:flex;gap:8px;align-items:center;margin-top:10px">'+
+      '<button class="btn ghost" id="op-poster-file-btn" type="button">Escolher imagem do aparelho</button>'+
+      '<span class="hint" id="op-poster-msg"></span></div>'+
+      '<input id="op-poster-file" type="file" accept="image/*" hidden>'+
+      (tt.poster_url?'<img class="poster-prev" id="op-prev" style="display:block" src="'+esc(tt.poster_url)+'" alt="Prévia do pôster">'
+                    :'<img class="poster-prev" id="op-prev" alt="Prévia do pôster">')+
+      '<button class="btn block" id="op-poster-salvar" type="button">Salvar pôster</button>'+
+      '<button class="btn ghost op-voltar" id="op-voltar" type="button">Voltar</button></div>';
+    const mostrar = u=>{ const img=$("#op-prev"); if(u){img.src=u;img.style.display="block";} };
+    $("#op-poster-auto").addEventListener("click",async()=>{
+      const msg=$("#op-poster-msg"); msg.textContent="Buscando…";
+      try{
+        const cands = await lookup(tt.title, 8);
+        const comPoster = cands.find(x=>x.poster && norm(x.title)===norm(tt.title)) || cands.find(x=>x.poster);
+        if(comPoster){ posterNovo = comPoster.poster; mostrar(posterNovo); msg.textContent="Pôster achado — toca em Salvar pôster"; }
+        else msg.textContent="Não achei pôster automático pra esse título.";
+      }catch(e){ msg.textContent="Não consegui buscar agora (internet?)."; }
+    });
+    $("#op-poster-url").addEventListener("input",e=>{
+      const u=e.target.value.trim();
+      if(/^https?:\/\//i.test(u)){ posterNovo=u; mostrar(u); }
+    });
+    $("#op-poster-file-btn").addEventListener("click",()=>$("#op-poster-file").click());
+    $("#op-poster-file").addEventListener("change",e=>{
+      const f=e.target.files&&e.target.files[0]; if(!f) return;
+      const msg=$("#op-poster-msg"); msg.textContent="Preparando imagem…";
+      const url=URL.createObjectURL(f), img=new Image();
+      img.onload=()=>{
+        try{
+          const maxW=400, escala=Math.min(1,maxW/img.naturalWidth);
+          const cv=document.createElement("canvas");
+          cv.width=Math.max(1,Math.round(img.naturalWidth*escala));
+          cv.height=Math.max(1,Math.round(img.naturalHeight*escala));
+          cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+          posterNovo=cv.toDataURL("image/jpeg",0.82);
+          mostrar(posterNovo);
+          msg.textContent="Imagem pronta — toca em Salvar pôster";
+        }catch(err){ msg.textContent="Não consegui usar essa imagem."; }
+        URL.revokeObjectURL(url); e.target.value="";
+      };
+      img.onerror=()=>{ msg.textContent="Não consegui abrir essa imagem."; URL.revokeObjectURL(url); };
+      img.src=url;
+    });
+    $("#op-poster-salvar").addEventListener("click",()=>{
+      if(!posterNovo){ toast("Busca, cola um endereço ou escolhe uma imagem primeiro"); return; }
+      tt.poster_url = posterNovo;
+      save(); render(); desenharOpcoes(); toast("Pôster atualizado");
+    });
+    $("#op-voltar").addEventListener("click",desenharOpcoes);
+    sub.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+  $("#op-detalhes").addEventListener("click",()=>{
+    const tt = opGarantir("watchlist"); save();
+    openDetail(tt.id);
+  });
+}
+
 function openDetail(id){
   const t = titles.find(x=>x.id===id); if(!t) return;
   const alt = displayAlt(t);
@@ -2182,7 +2498,7 @@ function openDetail(id){
     '<div class="row2"><div><label>Nota</label><select id="d-rating">'+ratingOpts+'</select></div>'+
     '<div><label>Quando assistiu (opcional)</label><div class="date-row"><input id="d-date" type="date" value="'+esc(t.watched_date||"")+'"><button class="btn ghost hoje" id="d-hoje" type="button">Hoje</button></div></div></div>'+
     '<label>Observação</label><textarea id="d-note" rows="2">'+esc(t.note||"")+'</textarea>'+
-    '<label>Pôster (endereço ou imagem do aparelho)</label><input id="d-poster" name="ozk8q" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" value="'+esc(t.poster_url||"")+'">'+
+    '<label>Pôster (endereço ou imagem do aparelho)</label><input id="d-poster" name="ozk8q" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="'+(t.poster_url&&String(t.poster_url).startsWith("data:")?"imagem do aparelho guardada — cola um endereço pra trocar":"https://…")+'" value="'+esc(t.poster_url&&!String(t.poster_url).startsWith("data:")?t.poster_url:"")+'">'+
     '<div style="display:flex;gap:8px;align-items:center;margin-top:8px"><button class="btn ghost" id="d-poster-file-btn" type="button" style="padding:9px 14px;font-size:13px">Escolher imagem do aparelho</button><span class="hint" id="d-poster-file-msg"></span></div>'+
     '<input id="d-poster-file" type="file" accept="image/*" hidden>'+
     (t.poster_url?'<img class="poster-prev" id="d-prev" style="display:block" src="'+esc(t.poster_url)+'" alt="Prévia do pôster">':'<img class="poster-prev" id="d-prev" alt="Prévia do pôster">')+
@@ -2210,7 +2526,7 @@ function openDetail(id){
     t.group_year = t.watched_date ? +t.watched_date.slice(0,4) : (+$("#d-group").value || null);
     t.rating = +$("#d-rating").value || null;
     t.note = $("#d-note").value.trim() || null;
-    t.poster_url = $("#d-poster").value.trim() || null;
+    const novoPoster = $("#d-poster").value.trim(); t.poster_url = novoPoster || (t.poster_url && String(t.poster_url).startsWith("data:") ? t.poster_url : null);
     save(); render(); closeSheets(); toast("Salvo");
   });
   const mw = $("#d-watched");
@@ -2745,7 +3061,7 @@ function catCardHtml(c,i){
     ? '<div class="cat-acoes"><button class="cat-ja" disabled>✓ Já na tua lista · '+(ja.status==="watched"?"assistido":"quero ver")+'</button></div>'
     : '<div class="cat-acoes"><button class="cat-quero" data-cat-add="watchlist" data-i="'+i+'">+ Quero ver</button>'+
       '<button class="cat-assistido" data-cat-add="watched" data-i="'+i+'">✓ Assistido</button></div>';
-  return '<article class="item cat-card" style="--i:'+(i%12)+'">'+
+  return '<article class="item cat-card" data-cat-i="'+i+'" style="--i:'+(i%12)+'">'+
     '<span class="card-num" style="background:'+CAT_CORES[i%CAT_CORES.length]+'">'+String(i+1).padStart(2,"0")+'</span>'+
     '<span class="capa">'+poster+'</span>'+
     '<span class="card-corpo"><span class="card-rede">'+(c.kind==="serie"?"Série":"Filme")+(c.fonte?" · "+esc(c.fonte):"")+'</span>'+
