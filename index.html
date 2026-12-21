@@ -434,6 +434,87 @@ html,body{overflow-x:hidden}
 .herowrap{margin:0;padding:2px 0 4px}
 .bottomnav{left:11px;right:11px;width:auto;max-width:554px;margin:0 auto;transform:none}
 .quick-name{line-height:1.12;padding-top:2px}
+
+/* ===== 3.4: diff estrito contra a previa aprovada ===== */
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme="dark"] body::after{opacity:.25}
+.topbar{gap:10px;min-height:39px}
+.theme-btn{height:34px;padding:0 8px}
+.headbtn{min-height:34px;height:34px;padding:0 11px}
+@media(max-width:430px){.theme-btn span{display:inline}.theme-btn{padding:0 7px}}
+.add-btn{width:35px;height:35px;flex:none;background:var(--red);color:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:24px;line-height:1;padding:0}
+.eyebrow{margin:23px 0 4px}
+.brand-sub{margin:8px 0 14px}
+/* hero: card unico largura total, meta-strip separada abaixo */
+.herowrap{gap:0;margin:0;padding:0;overflow-x:auto}
+.hero-slide{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.hero{width:100%;padding:13px 13px 12px}
+.hero .topbadges{margin-right:13px}
+.hero .hbottom{padding-bottom:0;margin-right:14px}
+.hero .halt{display:none}
+.meta-strip{margin:8px 0 0;border:1px solid var(--line)}
+.herodots{display:none}
+/* status band exata */
+.accountbar{min-height:47px;padding:8px 11px;gap:9px;cursor:pointer}
+.status-text{min-width:0;flex:1}
+.accountbar #account-status{display:block;font-size:15px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status-sub{display:block;margin-top:3px;font-size:8px;font-weight:700;color:#E8E1D4;letter-spacing:.02em;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status-count{font-family:var(--display);font-weight:950;font-size:18px;line-height:1;color:var(--butter);white-space:nowrap}
+.accountbar .account-btn{min-height:34px;height:34px;padding:0 14px;font-size:9px}
+/* precos/download como chips da previa, so p/ quem nao e dono */
+.toprow{margin:8px -18px 0;padding:2px 18px 4px;gap:6px}
+.mini-pill{min-height:27px;padding:5px 9px;font-size:8px;font-weight:950;letter-spacing:.08em}
+.mini-pill.gratis{background:var(--red);border-color:var(--red);color:#fff}
+/* secao cartazes + filtros + busca da previa */
+.section-head{display:flex;align-items:baseline;gap:8px;margin:20px 0 8px}
+.section-head h2{margin:0;font-family:var(--display);font-weight:950;font-size:19px;line-height:1;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.section-head .section-count{margin-left:auto;color:var(--muted);font-size:8px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.section-head button{border:0;background:transparent;color:var(--red);font-size:8px;font-weight:950;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding:4px 0 4px 8px;cursor:pointer}
+.filters{display:flex;gap:6px;margin:0 -18px 8px;padding:2px 18px 4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-y;overscroll-behavior-x:contain}
+.filters::-webkit-scrollbar{display:none}
+.filter{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);min-height:27px;padding:5px 9px;font-size:8px;font-weight:950;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;touch-action:pan-y}
+.filter.on{background:var(--red);border-color:var(--red);color:#fff}
+.toolbar{margin:9px 0 0;padding:0;position:static;border-bottom:0;background:transparent}
+.toolbar[hidden]{display:none}
+.search input{min-height:35px;height:35px;padding:0 44px 0 9px;font-size:16px}
+.search svg{display:none}
+.search-clear{right:0;top:0;transform:none;width:35px;height:35px;background:var(--butter);border:1px solid var(--line);font-size:13px}
+.chips{gap:6px;margin:0 -18px 8px;padding:2px 18px 4px}
+.chip{min-height:27px;padding:5px 9px;font-size:8px;font-weight:950;letter-spacing:.08em}
+.chip.year{font-size:10px}
+.hint-line{display:none}
+/* trilho e cards 96px da previa */
+.railhead{margin:8px 0 8px}
+.rail{gap:9px;padding:2px 18px 10px}
+.rail .item{flex:0 0 96px}
+.rail-list .item{flex-basis:96px}
+.grid{gap:12px 9px}
+.item .info{padding:5px 0 0;gap:0}
+.item .t{font-size:9px;font-weight:900;line-height:1.25}
+.item .alt{font-size:8px;font-weight:700}
+.item .meta{font-size:8px;font-weight:700;margin-top:1px}
+.item .badge-top{font-size:6px;padding:3px 5px}
+.rail-hint{display:none}
+.yearhead{margin:20px 0 8px}
+.yearhead h2{font-size:19px;letter-spacing:-.02em}
+.yearhead::after{display:none}
+.bottom-note{font-size:8px;line-height:1.4;color:var(--muted);margin:18px 0 0}
+/* nav inferior tamanho exato da previa */
+.bottomnav{left:11px;right:11px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.bottomnav .inner{gap:3px;padding:4px;box-shadow:0 5px 16px rgba(20,18,16,.13)}
+.bottomnav button{min-height:50px;height:50px;padding:0 1px;font-size:7px;font-weight:950;letter-spacing:.08em;gap:2px;justify-content:center}
+.bottomnav button svg{width:16px;height:16px;stroke-width:1.8}
+/* folhas da previa */
+.sheet{max-height:88dvh;padding:19px 16px calc(19px + env(safe-area-inset-bottom,0px))}
+.sheet h2{font-size:25px;line-height:.95;letter-spacing:-.02em;margin:2px 40px 5px 0}
+.sheet .sub{font-size:11px;line-height:1.45;color:var(--muted)}
+.sheet-grip{display:none}
+.close{top:10px;right:10px;width:34px;height:34px}
+.sheet label{margin:10px 0 5px;font-size:8px;letter-spacing:.1em}
+.sheet input,.sheet select{height:38px;padding:0 9px;font-size:16px}
+.detail-hero{padding:0;gap:12px}
+.detail-hero h2{font-size:25px}
+@media(max-width:360px){.wrap{padding-left:13px;padding-right:13px}.filters,.rail,.chips,.toprow{margin-left:-13px;margin-right:-13px;padding-left:13px;padding-right:13px}.quick-actions{gap:4px}.quick{padding:6px}.quick-name{font-size:9px}.brand{font-size:34px}.hero .ht{font-size:23px}}
 </style>
 </head>
 <body>
@@ -444,6 +525,7 @@ html,body{overflow-x:hidden}
       <span class="spacer"></span>
       <button class="theme-btn" id="theme-btn" type="button" aria-label="Alternar para modo escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.6 8.6 0 0 1 8.7 3.8a8.7 8.7 0 1 0 11.5 11.5Z"/></svg><span>Modo escuro</span></button>
       <button class="headbtn" id="btn-dados" aria-label="Dados: conta, importar e exportar">Dados</button>
+      <button class="add-btn" id="btn-add-top" type="button" aria-label="Adicionar filme ou série">+</button>
     </div>
     <div class="eyebrow">Teu acervo, em um só lugar</div>
     <h1 class="brand">Diário de filmes</h1>
@@ -457,7 +539,7 @@ html,body{overflow-x:hidden}
     <button class="quick" data-quick="serie" type="button"><span class="quick-top">04 <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span><span class="quick-name">Séries</span><span class="quick-caption">Explorar títulos</span></span></button>
   </div>
   <div class="accountbar" id="accountbar">
-    <span class="status-mark" aria-hidden="true">O</span><span id="account-status">Sem login</span>
+    <span class="status-mark" aria-hidden="true">O</span><span class="status-text"><span id="account-status">Sem login</span><span class="status-sub" id="account-sub">7 dias grátis, depois R$ 5/mês.</span></span><span class="status-count" id="status-arrow" aria-hidden="true" hidden>↗</span>
     <button class="btn account-btn" id="btn-account" type="button">Entrar</button>
   </div>
   <div class="counts" id="counts"></div>
@@ -475,23 +557,25 @@ html,body{overflow-x:hidden}
     <button class="mini-pill" id="btn-comprar" type="button">Comprar agora · R$ 5/mês</button>
     <a class="mini-pill apkdl" id="apk-download" href="filmes-e-series.apk" download><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>Baixar o aplicativo</a>
   </div>
-  <div class="toggle" id="chips" role="tablist" aria-label="Filtrar por tipo">
-    <button class="on" data-kind="todos">Todos <span class="fcount" data-fc="todos"></span></button>
-    <button data-kind="filme">Filmes <span class="fcount" data-fc="filme"></span></button>
-    <button data-kind="serie">Séries <span class="fcount" data-fc="serie"></span></button>
-  </div>
-  <div class="toolbar">
+  <div class="section-head"><h2>Cartazes da biblioteca</h2><button id="toggle-search" type="button">Buscar</button></div>
+  <div class="toolbar" id="search-toolbar" hidden>
     <div class="search">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="search" name="busca-filme" type="search" placeholder="Buscar filme ou série" aria-label="Buscar filme ou série em inglês ou português" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search">
+      <input id="search" name="busca-filme" type="search" placeholder="Buscar na biblioteca" aria-label="Buscar filme ou série em inglês ou português" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search">
       <button class="search-clear" id="search-clear" type="button" aria-label="Limpar busca">✕</button>
     </div>
+  </div>
+  <div class="filters" id="chips" role="tablist" aria-label="Filtrar biblioteca">
+    <button class="filter on" data-filter="tudo" role="tab">Tudo</button>
+    <button class="filter" data-filter="filme" role="tab">Filmes</button>
+    <button class="filter" data-filter="serie" role="tab">Séries</button>
+    <button class="filter" data-filter="watched" role="tab">Assistidos</button>
+    <button class="filter" data-filter="watchlist" role="tab">Quero ver</button>
   </div>
   <div class="chips" id="listchips" aria-label="Minhas listas"></div>
   <div class="listbar" id="listbar" hidden></div>
   <div class="chips" id="yearchips" aria-label="Ir para o ano"></div>
-  <p class="hint-line">Toca num pôster para abrir. Nos trilhos, desliza de lado para ver os outros filmes.</p>
   <main id="main"></main>
+  <p class="bottom-note">Toca num pôster para abrir. Nos trilhos, desliza de lado para ver os outros filmes.</p>
 </div>
 <nav class="bottomnav"><div class="inner">
   <button id="tab-watched" class="on"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>Assistidos</button>
@@ -707,7 +791,7 @@ function heroHtml(t, rotulo, idx){
   const alt = displayAlt(t);
   const tipo = t.kind==="serie"?"Série":"Filme";
   const nota = t.rating ? String(t.rating).replace(".",",")+" / 5" : "—";
-  return '<button class="hero item-hero" data-id="'+t.id+'" aria-label="'+esc(t.title)+(alt?" / "+esc(alt):"")+'">'+
+  return '<div class="hero-slide"><button class="hero item-hero" data-id="'+t.id+'" aria-label="'+esc(t.title)+(alt?" / "+esc(alt):"")+'">'+
     '<span class="topbadges"><span class="hbadge"><i></i>'+esc((rotulo||"Destaque").replace("▶ ",""))+'</span><span class="hindex">0'+((idx||0)+1)+'</span></span>'+
     '<span class="hinfo"><span class="htype">'+tipo+(t.release_year?" · "+t.release_year:"")+'</span>'+
     '<span class="ht">'+esc(t.title)+'</span>'+
@@ -715,9 +799,10 @@ function heroHtml(t, rotulo, idx){
     '<span class="hbottom"><span><span class="hrating">'+(t.rating?stars(t.rating)+" "+nota:"Sem nota")+'</span>'+
     '<span class="haction">Abrir registro do diário</span></span>'+
     '<span class="arrow-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></svg></span></span></span>'+
+    '</button>'+
     '<span class="meta-strip"><span class="meta-cell"><span class="meta-label">Tipo</span><span class="meta-value">'+tipo+'</span></span>'+
     '<span class="meta-cell"><span class="meta-label">Ano</span><span class="meta-value">'+(t.release_year||"—")+'</span></span>'+
-    '<span class="meta-cell"><span class="meta-label">Nota</span><span class="meta-value">'+nota+'</span></span></span></button>';
+    '<span class="meta-cell"><span class="meta-label">Nota</span><span class="meta-value">'+nota+'</span></span></span></div>';
 }
 /* ---------- sugestoes baseadas no que assistiu ----------
    Fonte real, sem chave: Wikidata (diretor/genero dos assistidos
@@ -975,7 +1060,7 @@ function render(){
   $("#tab-watchlist").classList.toggle("on", tab==="watchlist" && !activeListId);
   const ts=$("#tab-sugestoes"); if(ts) ts.classList.toggle("on", tab==="sugestoes");
   const tl=$("#tab-listas"); if(tl) tl.classList.toggle("on", tab==="listas");
-  renderListChips();
+  renderListChips(); if(typeof syncFiltros==="function") syncFiltros();
   if(tab==="sugestoes"){ definirHero(""); renderSugestoes(); return; }
   if(tab==="listas" && !activeListId && query){
     definirHero(""); $("#yearchips").style.display="none";
@@ -1015,14 +1100,15 @@ function render(){
       .slice().sort((a,b)=>String(b.watched_date||"").localeCompare(String(a.watched_date||"")));
     const ultimaSerie = recentes.find(t=>t.kind==="serie");
     const slides = [];
-    if(ultimaSerie) slides.push({t:ultimaSerie, rotulo:"▶ Última série vista"});
-    for(const t of recentes){ if(slides.length>=5) break; if(!slides.some(x=>x.t.id===t.id)) slides.push({t, rotulo:"▶ Destaque"}); }
+    if(ultimaSerie) slides.push({t:ultimaSerie, rotulo:"Último registro"});
+    for(const t of recentes){ if(slides.length>=5) break; if(!slides.some(x=>x.t.id===t.id)) slides.push({t, rotulo:"Último registro"}); }
     definirHero('<div class="herowrap" id="herowrap">'+slides.map((x,i)=>heroHtml(x.t,x.rotulo,i)).join("")+'</div>'+
       '<div class="herodots" id="herodots">'+slides.map((_,i)=>'<i'+(i===0?' class="on"':'')+'></i>').join("")+'</div>');
   } else definirHero("");
-  const railSource = titles.filter(t=>t.status!==tab && (kindFilter==="todos"||t.kind===kindFilter) && t.poster_url).slice(0,12);
+  const railSource = list.slice(0,12);
+  const railTitulo = kindFilter==="filme" ? "Filmes" : kindFilter==="serie" ? "Séries" : tab==="watchlist" ? "Quero ver" : "Títulos em destaque";
   const rail = railSource.length && !activeListId && !query
-    ? '<div class="railhead"><h2>'+(tab==="watched"?"Da tua lista":"Já assistidos")+'</h2><span class="n">'+railSource.length+'</span></div><p class="rail-hint">Desliza de lado para ver os outros filmes →</p><div class="rail" aria-label="Da tua lista, desliza de lado">'+railSource.map(itemHtml).join("")+"</div>"
+    ? '<div class="section-head" style="margin-top:8px"><h2>'+railTitulo+'</h2><span class="section-count">'+list.length+' títulos</span></div><div class="rail" aria-label="Títulos em destaque, desliza de lado">'+railSource.map(itemHtml).join("")+"</div>"
     : "";
   let sections = "";
   const la = listaAtiva();
@@ -1628,11 +1714,13 @@ function syncAddQuando(){
 }
 $("#add-status").addEventListener("change",syncAddQuando);
 $("#add-hoje").addEventListener("click",()=>{ $("#add-quando").value = new Date().toLocaleDateString("en-CA"); });
-$("#btn-add").addEventListener("click",()=>{
+const abrirAdicionar=()=>{
   syncAddQuando();
   openSheet("sheet-add");
   setTimeout(()=>$("#add-q").focus(),60);
-});
+};
+$("#btn-add").addEventListener("click",abrirAdicionar);
+const btnAddTop=$("#btn-add-top"); if(btnAddTop) btnAddTop.addEventListener("click",abrirAdicionar);
 $("#add-save").addEventListener("click",()=>{
   const title = $("#add-title").value.trim() || $("#add-q").value.trim();
   if(!title){ toast("Escreva o nome do filme ou série"); return; }
@@ -1759,11 +1847,23 @@ $("#tab-watched").addEventListener("click",()=>irParaAba("watched"));
 $("#tab-watchlist").addEventListener("click",()=>irParaAba("watchlist"));
 $("#tab-sugestoes").addEventListener("click",()=>{irParaAba("sugestoes");if(!sugestoes)carregarSugestoes();});
 $("#tab-listas").addEventListener("click",()=>irParaAba("listas"));
+function syncFiltros(){
+  const atual = kindFilter!=="todos" ? kindFilter : (tab==="watchlist" ? "watchlist" : "tudo");
+  document.querySelectorAll("#chips .filter").forEach(x=>x.classList.toggle("on",x.dataset.filter===atual));
+}
 $("#chips").querySelectorAll("button").forEach(c=>c.addEventListener("click",()=>{
-  kindFilter=c.dataset.kind;
-  $("#chips").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===c));
-  animarProximoRender=true; render();
+  const f=c.dataset.filter;
+  if(f==="tudo"){ kindFilter="todos"; if(tab!=="watched"&&tab!=="watchlist") tab="watched"; activeListId=null; }
+  else if(f==="filme"||f==="serie"){ kindFilter=f; if(tab==="listas"||tab==="sugestoes") tab="watched"; }
+  else { tab=f; activeListId=null; }
+  syncFiltros(); animarProximoRender=true; render();
 }));
+const btnBusca=$("#toggle-search");
+if(btnBusca) btnBusca.addEventListener("click",()=>{
+  const tb=$("#search-toolbar"); tb.hidden=!tb.hidden;
+  if(!tb.hidden) setTimeout(()=>$("#search").focus(),40);
+  else if(query) limparBusca();
+});
 let buscaTimer = null;
 const campoBusca = $("#search");
 campoBusca.addEventListener("input",e=>{
@@ -2198,10 +2298,14 @@ function atualizarLoginUI(){
              : "Sem login: entra ou cria conta — 7 dias grátis, depois R$ 5/mês.";
   $("#btn-login").textContent = logado ? "Conta" : "Entrar";
   const ab = $("#account-status"), acb = $("#btn-account");
-  if(ab) ab.innerHTML = !FB_OK ? "Login em preparação"
-    : logado ? "Conta ligada"+((AUTH.emailVerifiedKnown && !AUTH.emailVerified)?" · confirma o e-mail":"")
-             : "Sem login · 7 dias grátis";
-  if(acb) acb.textContent = logado ? "Conta" : "Entrar";
+  const sub=$("#account-sub"), seta=$("#status-arrow");
+  if(ab) ab.textContent = !FB_OK ? "Login em preparação"
+    : logado ? "Acervo organizado" : "Sem login";
+  if(sub) sub.textContent = !FB_OK ? "Dados só neste aparelho."
+    : logado ? ((AUTH.emailVerifiedKnown && !AUTH.emailVerified) ? "Conta ligada · confirma o e-mail" : "O que já viu, no mesmo lugar.")
+             : "7 dias grátis, depois R$ 5/mês.";
+  if(seta) seta.hidden = !logado;
+  if(acb){ acb.textContent = "Entrar"; acb.hidden = logado; }
   const bg = $("#btn-gratis"); if(bg) bg.hidden = logado;
   const vn = $("#verify-notice");
   if(vn){
@@ -2222,7 +2326,8 @@ function atualizarLoginUI(){
 }
 function loginMsg(m){ $("#login-msg").textContent = m; }
 $("#btn-login").addEventListener("click", ()=>{ atualizarLoginUI(); openSheet("sheet-login"); });
-$("#btn-account").addEventListener("click", ()=>{ atualizarLoginUI(); openSheet("sheet-login"); });
+$("#btn-account").addEventListener("click", e=>{ e.stopPropagation(); atualizarLoginUI(); openSheet("sheet-login"); });
+$("#accountbar").addEventListener("click", ()=>{ atualizarLoginUI(); openSheet("sheet-login"); });
 function comecarGratis(){
   atualizarLoginUI(); openSheet("sheet-login");
   loginMsg("Cria a tua conta para começar os 7 dias grátis — sem cartão. Depois, R$ 5/mês via Pix.");
@@ -2410,7 +2515,7 @@ render();
       var q=b.dataset.quick;
       if(q==="watched") document.getElementById("tab-watched").click();
       else if(q==="watchlist") document.getElementById("tab-watchlist").click();
-      else { var f=document.querySelector('[data-kind="'+q+'"]'); if(f) f.click(); }
+      else { var f=document.querySelector('[data-filter="'+q+'"]'); if(f) f.click(); }
       window.scrollTo(0,0);
     });
   });
