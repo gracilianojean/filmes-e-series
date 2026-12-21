@@ -1,9 +1,9 @@
 {
- "name": "Filmes e Séries",
- "short_name": "Filmes e Séries",
+ "name": "Ozkari · tracker de filmes e séries",
+ "short_name": "Ozkari",
  "start_url": ".",
  "display": "standalone",
- "background_color": "#141414",
+ "background_color": "#F3EDE2",
  "theme_color": "#141414",
  "icons": [
   {

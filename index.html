@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141414">
-<title>Filmes e Séries</title>
+<title>Ozkari · tracker de filmes e séries</title>
+<meta name="description" content="Ozkari — tracker de filmes e séries: assistidos, quero ver, listas e indicações. 7 dias grátis, depois R$ 5/mês.">
+<meta name="application-name" content="Ozkari">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -22,7 +24,7 @@ button{font:inherit;cursor:pointer}
 input,select,textarea{font:inherit;color:var(--ink);background:#101010;border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--blue-btn);outline-offset:1px}
 label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
-.wrap{max-width:760px;margin:0 auto;padding:12px 14px 0;position:relative;z-index:1}
+.wrap{max-width:760px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 0;position:relative;z-index:1}
 /* Layout estilo referencia: cabecalho em pilula escura,
    alternancia Filmes/Series em pilula, hero grande com poster,
    grade arredondada de posters, trilho horizontal, navegacao
@@ -35,7 +37,8 @@ label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
 .pillhead .headtext{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .pillhead .brand{font-weight:800;font-size:17px;line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
 .pillhead .brand span{color:var(--blue)}
-.pillhead .counts{color:var(--muted);font-size:11px;line-height:1.3;font-weight:600}
+.pillhead .counts{color:var(--muted);font-size:10.5px;line-height:1.3;font-weight:600;white-space:nowrap;letter-spacing:-.01em}
+@media(max-width:380px){.pillhead .counts{font-size:10px}.pillhead{gap:8px;padding-left:11px}.headbtn{padding:8px 10px}}
 .headbtn{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13px}
 .headbtn.plus{width:38px;height:38px;padding:0;border-radius:50%;font-size:20px;line-height:1}
 .pillhead .counts b{color:var(--blue)}
@@ -188,6 +191,7 @@ body.desliza-arrastando{cursor:grabbing}
 .toprow.arrastando .mini-pill{opacity:.6}
 .toprow.arrastando .mini-pill.alvo{opacity:1;transform:scale(1.1);background:var(--blue-deep);color:#fff;outline:2px solid var(--blue);outline-offset:1px}
 .mini-pill:focus-visible{outline:2px solid var(--blue-btn);outline-offset:2px}
+.mini-pill.gratis{background:var(--blue-btn);border-color:var(--blue-btn);color:#fff;font-weight:800}
 .apkdl svg{stroke:var(--blue);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
 .apkdl:active svg{transform:translateY(1.5px)}
 .suglist{display:flex;flex-direction:column;gap:12px;margin-top:14px}
@@ -215,7 +219,7 @@ body.desliza-arrastando{cursor:grabbing}
 .listcard .n{color:var(--blue);font-weight:700}
 .comprar-qr{background:#fff;border-radius:16px;padding:12px;width:216px;height:216px;margin:12px auto;display:block}
 .comprar-qr svg{width:100%;height:100%;display:block}
-.pausado{position:fixed;inset:0;z-index:40;background:rgba(10,10,10,.97);display:none;overflow-y:auto;padding:28px 18px calc(28px + env(safe-area-inset-bottom))}
+.pausado{position:fixed;inset:0;z-index:40;background:rgba(10,10,10,.97);display:none;overflow-y:auto;padding:calc(28px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom))}
 .pausado.open{display:block}
 .pausado .caixa{max-width:440px;margin:0 auto;text-align:center}
 .pausado h2{font-size:26px;margin:6px 0}
@@ -224,6 +228,15 @@ body.desliza-arrastando{cursor:grabbing}
 .admin-sub .quem{flex:1;min-width:0}
 .admin-sub .quem b{display:block;overflow-wrap:anywhere;font-size:13.5px}
 .admin-sub .quem span{color:var(--muted);font-size:12px}
+.accountbar{display:flex;align-items:center;gap:10px;margin-top:10px;background:#0B0B0B;border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 16px}
+.accountbar #account-status{flex:1;min-width:0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.accountbar #account-status b{color:#fff;font-weight:700}
+.accountbar .account-btn{flex:none;padding:10px 22px;font-size:14.5px}
+.verify-notice{margin-top:10px;background:#12283D;border:1px solid var(--blue-btn);border-radius:18px;padding:16px}
+.verify-notice strong{display:block;font-size:16.5px;line-height:1.3}
+.verify-notice p{color:#D8F2FF;font-size:13.5px;line-height:1.5;margin:7px 0 0;overflow-wrap:anywhere}
+.verify-notice .vrow{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.verify-notice .vrow .btn{flex:1;padding:12px 10px;font-size:13.5px}
 .loginbar{display:flex;align-items:center;gap:8px;margin:10px 2px 0;font-size:13px;color:#9fb6c9}
 .loginbar b{color:#fff;font-weight:600}
 .loginbar .btn{margin-left:auto;padding:7px 14px;font-size:13px}
@@ -245,7 +258,21 @@ body.desliza-arrastando{cursor:grabbing}
     <button class="headbtn" id="btn-dados" aria-label="Dados: conta, importar e exportar">Dados</button>
     <button class="headbtn plus" id="btn-add" aria-label="Adicionar filme ou série">+</button>
   </header>
+  <div class="accountbar" id="accountbar">
+    <span id="account-status">Sem login</span>
+    <button class="btn account-btn" id="btn-account" type="button">Entrar</button>
+  </div>
+  <div class="verify-notice" id="verify-notice" hidden>
+    <strong>Confirma teu e-mail pra tua biblioteca aparecer</strong>
+    <p>Enviámos um link de confirmação para <b id="verify-email"></b>. Abre o link no teu e-mail e depois toca em “Já confirmei”. Sem confirmar, a tua biblioteca não baixa da conta e aparece vazia aqui.</p>
+    <div class="vrow">
+      <button class="btn" id="verify-resend" type="button">Reenviar e-mail de confirmação</button>
+      <button class="btn ghost" id="verify-check" type="button">Já confirmei</button>
+    </div>
+    <p id="verify-msg" role="status"></p>
+  </div>
   <div class="toprow">
+    <button class="mini-pill gratis" id="btn-gratis" type="button">Começar 7 dias grátis</button>
     <button class="mini-pill" id="btn-comprar" type="button">Comprar agora · R$ 5/mês</button>
     <a class="mini-pill apkdl" id="apk-download" href="filmes-e-series.apk" download><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>Baixar o aplicativo</a>
   </div>
@@ -327,7 +354,8 @@ body.desliza-arrastando{cursor:grabbing}
     <input id="login-email" type="email" autocomplete="email" placeholder="teu@email.com">
     <label for="login-pass">Senha</label>
     <input id="login-pass" type="password" autocomplete="current-password">
-    <button class="btn block" id="login-enter">Entrar</button>
+    <button class="btn block" id="login-gratis" type="button">Começar 7 dias grátis</button>
+    <button class="btn block ghost" id="login-enter">Entrar</button>
     <button class="btn block ghost" id="login-create">Criar conta</button>
     <button class="btn block ghost" id="login-forgot">Esqueci a senha</button>
     <button class="btn block" id="login-comprar">Comprar agora · R$ 5/mês</button>
@@ -366,7 +394,7 @@ body.desliza-arrastando{cursor:grabbing}
 <section class="sheet" id="sheet-comprar" aria-label="Comprar agora">
   <button class="close" data-close aria-label="Fechar">✕</button>
   <h2>Comprar agora</h2>
-  <p class="hint" id="comprar-texto">Filmes e Séries por <b>R$ 5/mês</b>, com 7 dias grátis para conta nova. Pague o Pix abaixo e avise o Jean — ele ativa a tua conta e os 30 dias somam depois dos dias grátis que restarem.</p>
+  <p class="hint" id="comprar-texto">Ozkari por <b>R$ 5/mês</b>, com 7 dias grátis para conta nova. Pague o Pix abaixo e avise o Jean — ele ativa a tua conta e os 30 dias somam depois dos dias grátis que restarem.</p>
   <div class="comprar-qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 47 47" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h47v47H0z"/><path stroke="#000000" d="M1 1.5h7m2 0h1m5 0h1m3 0h1m1 0h5m1 0h1m1 0h3m1 0h1m2 0h1m1 0h7M1 2.5h1m5 0h1m4 0h2m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m3 0h1m5 0h1m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m2 0h2m1 0h2m4 0h1m2 0h1m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h2m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m1 0h12m2 0h3m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m1 0h1m4 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h2m5 0h6m3 0h1m2 0h1m2 0h1m2 0h1m2 0h1M1 9.5h1m1 0h5m4 0h3m1 0h2m1 0h11m1 0h1m1 0h1m1 0h1m1 0h1m1 0h5M1 10.5h2m2 0h1m3 0h1m3 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m2 0h3m4 0h2M1 11.5h2m1 0h2m1 0h3m3 0h1m1 0h2m5 0h1m2 0h1m2 0h1m2 0h2m4 0h1m4 0h1M2 12.5h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h3m1 0h2m1 0h2m6 0h1m2 0h4m1 0h2m2 0h1M4 13.5h2m1 0h1m1 0h2m1 0h8m1 0h3m1 0h3m2 0h1m1 0h1m2 0h2m1 0h6M1 14.5h2m2 0h2m1 0h3m1 0h2m1 0h2m1 0h1m1 0h3m1 0h2m2 0h1m3 0h3m1 0h2m2 0h1m2 0h1M1 15.5h2m1 0h2m1 0h8m1 0h1m4 0h2m3 0h2m5 0h1m1 0h2m2 0h4M2 16.5h2m1 0h1m11 0h1m1 0h1m2 0h1m1 0h2m3 0h1m1 0h5m1 0h3m1 0h1m1 0h2M1 17.5h1m3 0h1m1 0h4m2 0h5m2 0h1m1 0h1m1 0h2m3 0h2m2 0h2m1 0h2m1 0h1m1 0h1M9 18.5h1m1 0h2m4 0h1m1 0h5m1 0h1m2 0h1m2 0h5m1 0h3M1 19.5h1m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m2 0h2m2 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m4 0h2M1 20.5h1m2 0h2m3 0h3m1 0h1m1 0h1m2 0h3m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m2 0h2M2 21.5h1m1 0h7m1 0h2m1 0h2m2 0h7m4 0h1m1 0h3m2 0h7M2 22.5h2m1 0h1m3 0h1m4 0h3m2 0h3m3 0h3m1 0h3m1 0h2m2 0h1m3 0h1m1 0h1M5 23.5h1m1 0h1m1 0h4m3 0h1m1 0h1m2 0h1m1 0h1m1 0h4m2 0h1m1 0h2m2 0h1m1 0h1m1 0h2M1 24.5h1m3 0h1m3 0h3m1 0h4m3 0h2m3 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h3M2 25.5h1m1 0h7m1 0h5m1 0h1m2 0h7m2 0h1m2 0h1m3 0h5m3 0h1M1 26.5h1m3 0h1m3 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h2m2 0h2m3 0h1m1 0h1m4 0h2M1 27.5h3m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m2 0h2m2 0h1m2 0h1m1 0h1m4 0h1m3 0h1m1 0h2m2 0h1M3 28.5h4m1 0h4m1 0h2m1 0h1m3 0h1m6 0h3m2 0h1m1 0h8m2 0h2M2 29.5h3m2 0h1m2 0h5m2 0h3m4 0h8m3 0h4m3 0h2M2 30.5h1m3 0h1m1 0h1m1 0h4m1 0h2m6 0h1m1 0h2m1 0h1m2 0h5m1 0h5m1 0h1M1 31.5h7m1 0h2m2 0h1m1 0h1m11 0h1m5 0h1m2 0h2m5 0h1M3 32.5h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m2 0h1m1 0h3m4 0h1m1 0h3m1 0h3m1 0h3m1 0h1m1 0h1M1 33.5h3m1 0h3m3 0h2m2 0h3m1 0h1m5 0h1m2 0h3m1 0h1m3 0h1m2 0h3m1 0h3M1 34.5h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h10m3 0h1M5 35.5h1m1 0h1m1 0h5m4 0h3m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2m2 0h2m1 0h1m4 0h1M2 36.5h4m3 0h2m1 0h1m1 0h8m1 0h3m3 0h1m6 0h4m1 0h1m1 0h1m1 0h1M1 37.5h1m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h8m1 0h1m2 0h1m5 0h6m1 0h1M9 38.5h1m1 0h1m1 0h2m1 0h2m1 0h3m3 0h1m3 0h1m1 0h1m1 0h2m1 0h2m3 0h4M1 39.5h7m2 0h3m2 0h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M1 40.5h1m5 0h1m1 0h1m2 0h3m1 0h4m1 0h1m3 0h1m5 0h1m2 0h1m2 0h1m3 0h1m1 0h3M1 41.5h1m1 0h3m1 0h1m1 0h3m2 0h5m2 0h6m1 0h1m1 0h2m3 0h1m1 0h5m1 0h1M1 42.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h4m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1M1 43.5h1m1 0h3m1 0h1m1 0h5m4 0h1m3 0h1m1 0h1m3 0h2m1 0h1m1 0h1m1 0h3m2 0h3M1 44.5h1m5 0h1m2 0h1m1 0h3m1 0h5m1 0h1m2 0h1m1 0h5m2 0h1m2 0h1m2 0h2m1 0h2M1 45.5h7m1 0h1m1 0h1m1 0h1m2 0h5m2 0h1m1 0h4m1 0h2m3 0h2m1 0h3m2 0h1"/></svg></div>
   <p class="hint" style="text-align:center">Pix de R$ 5,00 · JEAN GRACILIANO · Banco Inter</p>
   <span class="pix-chave">jeansacramentograciliano@gmail.com</span>
@@ -1470,7 +1498,7 @@ function juntarListasImportadas(listasImp, titulosImp, silencioso){
 /* ---------- login + sincronização (Firebase Auth + Firestore, REST) ---------- */
 const FB = { apiKey: "AIzaSyCd46Y089pFeztD747HfHt7BchY-tQDqBM", projectId: "filmes-e-series-db168" };
 const FB_OK = FB.apiKey && !FB.apiKey.startsWith("__");
-const AUTH = { uid:null, email:null, emailVerified:false, idToken:null, refreshToken:null, tokenExp:0, trialUntil:null, paidUntil:null, disabled:false, subExists:false, planKnown:false, trialBlocked:false };
+const AUTH = { uid:null, email:null, emailVerified:false, emailVerifiedKnown:false, idToken:null, refreshToken:null, tokenExp:0, trialUntil:null, paidUntil:null, disabled:false, subExists:false, planKnown:false, trialBlocked:false };
 try { const s0 = JSON.parse(localStorage.getItem("filmes-series-session")||"null");
   if (s0) { AUTH.refreshToken=s0.refreshToken; AUTH.uid=s0.uid; AUTH.email=s0.email; } } catch(e){}
 let syncTimer = null, syncing = false, syncPendente = false;
@@ -1575,7 +1603,7 @@ async function consultarUsuario(){
   await garantirToken();
   const d = await postJson(authUrl("lookup"), { idToken:AUTH.idToken });
   const u = (d.users||[])[0] || {};
-  AUTH.email = u.email || AUTH.email; AUTH.emailVerified = !!u.emailVerified;
+  AUTH.email = u.email || AUTH.email; AUTH.emailVerified = !!u.emailVerified; AUTH.emailVerifiedKnown = true;
 }
 
 /* ---------- assinatura: R$ 5/mes, 7 dias gratis, anti-abuso por aparelho ----------
@@ -1588,6 +1616,8 @@ const DIA_MS = 864e5;
 const ehDonoVerificado = () => ehEmailDono(AUTH.email) && AUTH.emailVerified;
 function acesso(){
   if(ehDonoVerificado()) return {ok:true,tipo:"dono",dias:0};
+  if(AUTH.refreshToken && ehEmailDono(AUTH.email) && AUTH.emailVerifiedKnown && !AUTH.emailVerified)
+    return {ok:false,tipo:"confirmar",dias:0};
   const agora = Date.now();
   if(AUTH.disabled) return {ok:false,tipo:"pausado",dias:0};
   if(AUTH.trialUntil && AUTH.trialUntil>agora)
@@ -1741,11 +1771,11 @@ function copiarPix(texto, btn, label){
 }
 function atualizarPausado(){
   const el = $("#pausado"); if(!el) return;
-  const mostrar = !!(AUTH.refreshToken && AUTH.planKnown && !acesso().ok);
+  const mostrar = !!(AUTH.refreshToken && AUTH.planKnown && !acesso().ok && acesso().tipo!=="confirmar");
   el.classList.toggle("open", mostrar);
   if(mostrar){
     $("#pausado-texto").textContent = acesso().tipo==="aparelho"
-      ? "Este aparelho já usou os 7 dias grátis em outra conta. Para usar o Filmes e Séries nesta conta, pague R$ 5/mês via Pix e avise o Jean — ele ativa a tua conta."
+      ? "Este aparelho já usou os 7 dias grátis em outra conta. Para usar o Ozkari nesta conta, pague R$ 5/mês via Pix e avise o Jean — ele ativa a tua conta."
       : "Teu período grátis acabou. Para continuar usando o Filmes e Séries, pague R$ 5/mês via Pix e avise o Jean — ele ativa a tua conta.";
     $("#pausado-conta").textContent = "Conta: "+(AUTH.email||"")+" · código da conta: "+(AUTH.uid||"");
   }
@@ -1754,7 +1784,7 @@ function atualizarPausado(){
 }
 async function prepararConta(){
   await consultarUsuario().catch(()=>{});
-  if(ehDonoVerificado()){ AUTH.planKnown=true; atualizarLoginUI(); atualizarPausado(); return true; }
+  if(ehEmailDono(AUTH.email)){ AUTH.planKnown=true; atualizarLoginUI(); atualizarPausado(); return ehDonoVerificado(); }
   await conferirAssinatura();
   if(!AUTH.subExists) await garantirTeste();
   atualizarLoginUI(); atualizarPausado();
@@ -1763,25 +1793,75 @@ async function prepararConta(){
 function atualizarLoginUI(){
   const logado = !!AUTH.refreshToken;
   const ac = acesso();
-  const chaveUI = [FB_OK, logado, AUTH.email||"", AUTH.emailVerified, ac.tipo, ac.dias].join("|");
+  const chaveUI = [FB_OK, logado, AUTH.email||"", AUTH.emailVerified, AUTH.emailVerifiedKnown, ac.tipo, ac.dias].join("|");
   if(atualizarLoginUI._chave === chaveUI) return;
   atualizarLoginUI._chave = chaveUI;
   $("#login-status").innerHTML = !FB_OK
     ? "Login em preparação — por enquanto, dados só neste aparelho."
-    : logado ? "Conta: <b>"+esc(AUTH.email||"")+"</b>"+(AUTH.emailVerified?"":" · confirma o e-mail")
+    : logado ? "Conta: <b>"+esc(AUTH.email||"")+"</b>"+((AUTH.emailVerifiedKnown && !AUTH.emailVerified)?" · confirma o e-mail":"")
              : "Sem login: entra ou cria conta — 7 dias grátis, depois R$ 5/mês.";
   $("#btn-login").textContent = logado ? "Conta" : "Entrar";
+  const ab = $("#account-status"), acb = $("#btn-account");
+  if(ab) ab.innerHTML = !FB_OK ? "Login em preparação"
+    : logado ? "Conta: <b>"+esc(AUTH.email||"")+"</b>"+((AUTH.emailVerifiedKnown && !AUTH.emailVerified)?" · confirma o e-mail":"")
+             : "Sem login · 7 dias grátis";
+  if(acb) acb.textContent = logado ? "Conta" : "Entrar";
+  const bg = $("#btn-gratis"); if(bg) bg.hidden = logado;
+  const vn = $("#verify-notice");
+  if(vn){
+    const mostrarAviso = !!(logado && ehEmailDono(AUTH.email) && AUTH.emailVerifiedKnown && !AUTH.emailVerified);
+    vn.hidden = !mostrarAviso;
+    if(mostrarAviso) $("#verify-email").textContent = AUTH.email||"";
+  }
   $("#login-form").hidden = logado;
   $("#login-logged").hidden = !logado;
   $("#login-who").innerHTML = logado
     ? "Entraste como <b>"+esc(AUTH.email||"")+"</b>."+(AUTH.emailVerified
-        ? " E-mail confirmado." : " Confirma o e-mail pelo link que enviámos — a biblioteca já sincroniza e a importação já funciona.")
+        ? " E-mail confirmado."
+        : ehEmailDono(AUTH.email)
+          ? " Confirma o e-mail pelo link que enviámos — sem confirmar, a tua biblioteca não baixa da conta."
+          : " Confirma o e-mail pelo link que enviámos.")
     : "";
   const ap = $("#admin-panel"); if(ap) ap.hidden = !ehDonoVerificado();
   atualizarPausado();
 }
 function loginMsg(m){ $("#login-msg").textContent = m; }
 $("#btn-login").addEventListener("click", ()=>{ atualizarLoginUI(); openSheet("sheet-login"); });
+$("#btn-account").addEventListener("click", ()=>{ atualizarLoginUI(); openSheet("sheet-login"); });
+function comecarGratis(){
+  atualizarLoginUI(); openSheet("sheet-login");
+  loginMsg("Cria a tua conta para começar os 7 dias grátis — sem cartão. Depois, R$ 5/mês via Pix.");
+  const em = $("#login-email"); if(em) setTimeout(()=>em.focus(), 60);
+}
+$("#btn-gratis").addEventListener("click", comecarGratis);
+$("#login-gratis").addEventListener("click", ()=>{
+  const em = $("#login-email").value.trim(), pw = $("#login-pass").value;
+  if(em && pw) entrar(true);
+  else { loginMsg("Preenche e-mail e senha e toca de novo para criar a conta e começar os 7 dias grátis."); $("#login-email").focus(); }
+});
+async function reenviarConfirmacao(msgEl){
+  try { await garantirToken();
+    await postJson(authUrl("sendOobCode"), { requestType:"VERIFY_EMAIL", idToken:AUTH.idToken });
+    if(msgEl) msgEl.textContent = "E-mail de confirmação reenviado para "+(AUTH.email||"")+". Abre o link nele.";
+    loginMsg("E-mail de confirmação reenviado.");
+  } catch(e){ if(msgEl) msgEl.textContent = e.message; loginMsg(e.message); }
+}
+$("#verify-resend").addEventListener("click", ()=>reenviarConfirmacao($("#verify-msg")));
+$("#verify-check").addEventListener("click", async ()=>{
+  const vm = $("#verify-msg"); vm.textContent = "Verificando…";
+  try {
+    await consultarUsuario();
+    if(AUTH.emailVerified){
+      const ok = await prepararConta(); atualizarLoginUI(); render();
+      if(ok) await sincronizar(false);
+      vm.textContent = "";
+      toast("E-mail confirmado: "+titles.length+" títulos na conta");
+    } else {
+      atualizarLoginUI();
+      vm.textContent = "Ainda não aparece confirmado. Abre o link do e-mail e toca em “Já confirmei” de novo.";
+    }
+  } catch(e){ vm.textContent = e.message; }
+});
 async function entrar(criar){
   if (!FB_OK) { loginMsg("O login ainda está em preparação. Os teus dados continuam guardados neste aparelho e podes importar/exportar no botão Dados."); return; }
   const email = $("#login-email").value.trim(), pass = $("#login-pass").value;
@@ -1806,6 +1886,9 @@ async function entrar(criar){
       loginMsg(ac2.tipo==="teste"
         ? "Pronto: teste grátis ativo, faltam "+ac2.dias+" dia(s). "+titles.length+" título(s) nesta conta."
         : "Pronto: "+titles.length+" títulos sincronizados nesta conta.");
+    } else if(acesso().tipo==="confirmar") {
+      loginMsg("Confirma teu e-mail pra tua biblioteca aparecer. Reenviámos o link se precisares — usa o botão no topo da tela.");
+      closeSheets(); atualizarLoginUI(); render();
     } else {
       loginMsg("Conta pausada: pague R$ 5 via Pix e avise o Jean para ativar.");
       closeSheets(); atualizarPausado();
@@ -1822,18 +1905,13 @@ $("#login-forgot").addEventListener("click", async ()=>{
     loginMsg("Enviámos um link para redefinir a senha para "+email+".");
   } catch(e){ loginMsg(e.message); }
 });
-$("#login-verify").addEventListener("click", async ()=>{
-  try { await garantirToken();
-    await postJson(authUrl("sendOobCode"), { requestType:"VERIFY_EMAIL", idToken:AUTH.idToken });
-    loginMsg("E-mail de confirmação reenviado.");
-  } catch(e){ loginMsg(e.message); }
-});
+$("#login-verify").addEventListener("click", ()=>reenviarConfirmacao(null));
 $("#login-sync").addEventListener("click", async ()=>{
   loginMsg("Sincronizando…"); await sincronizar(false);
   loginMsg("Pronto: "+titles.length+" títulos nesta conta.");
 });
 function sairDaConta(){
-  AUTH.uid = AUTH.email = AUTH.idToken = AUTH.refreshToken = null; AUTH.emailVerified = false;
+  AUTH.uid = AUTH.email = AUTH.idToken = AUTH.refreshToken = null; AUTH.emailVerified = false; AUTH.emailVerifiedKnown = false;
   AUTH.trialUntil = AUTH.paidUntil = null; AUTH.disabled = false;
   AUTH.subExists = false; AUTH.planKnown = false; AUTH.trialBlocked = false;
   contaAtual = "anon"; sessaoInicial = null; activeListId = null; carregarLocal();
@@ -1913,10 +1991,10 @@ function abrirComprar(){
   const ac = acesso();
   $("#comprar-texto").innerHTML = ac.tipo==="teste"
     ? "Estás nos <b>7 dias grátis</b> (faltam "+ac.dias+" dia(s)). Pague <b>R$ 5</b> via Pix agora e os 30 dias somam depois do teste — não perdes nenhum dia grátis."
-    : "Filmes e Séries por <b>R$ 5/mês</b>, com 7 dias grátis para conta nova. Pague o Pix abaixo e avise o Jean — ele ativa a tua conta e os 30 dias somam depois dos dias grátis que restarem.";
+    : "Ozkari por <b>R$ 5/mês</b>, com 7 dias grátis para conta nova. Pague o Pix abaixo e avise o Jean — ele ativa a tua conta e os 30 dias somam depois dos dias grátis que restarem.";
   $("#comprar-conta").textContent = AUTH.email
     ? "Conta: "+AUTH.email+" · código da conta: "+(AUTH.uid||"")
-    : "Ainda sem conta: cria a conta em Dados → Entrar para ganhar os 7 dias grátis.";
+    : "Ainda sem conta: toca em Começar 7 dias grátis para criar a conta.";
   openSheet("sheet-comprar");
 }
 $("#btn-comprar").addEventListener("click", abrirComprar);
