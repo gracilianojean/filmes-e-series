@@ -29,11 +29,12 @@ label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
    inferior em pilula escura flutuante. Cores atuais: azul + preto,
    sem gradiente verde/roxo da referencia. */
 /* cabecalho em pilula */
-.pillhead{display:flex;align-items:center;gap:10px;background:#0B0B0B;border:1px solid var(--line);border-radius:999px;padding:9px 10px 9px 14px;margin-top:2px}
-.pillhead img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
-.pillhead .brand{font-weight:800;font-size:17px;letter-spacing:-.01em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pillhead{display:flex;align-items:center;gap:10px;background:#0B0B0B;border:1px solid var(--line);border-radius:28px;padding:9px 10px 9px 14px;margin-top:2px}
+.pillhead img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
+.pillhead .headtext{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pillhead .brand{font-weight:800;font-size:17px;line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
 .pillhead .brand span{color:var(--blue)}
-.pillhead .counts{color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap}
+.pillhead .counts{color:var(--muted);font-size:11.5px;line-height:1.25;font-weight:600;white-space:nowrap}
 .pillhead .counts b{color:var(--blue)}
 .iconbtn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center}
 .iconbtn svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -154,23 +155,15 @@ body.desliza-arrastando{cursor:grabbing}
 @keyframes pop{0%{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 @keyframes sheetUp{0%{transform:translateY(46px);opacity:.4}to{transform:translateY(0);opacity:1}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes heroIn{0%{opacity:0;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
 .pillhead{animation:rise .5s cubic-bezier(.22,1,.36,1) both}
 .toggle{animation:rise .5s .06s cubic-bezier(.22,1,.36,1) both}
 .toolbar{animation:rise .5s .1s cubic-bezier(.22,1,.36,1) both}
 .chips{animation:rise .5s .14s cubic-bezier(.22,1,.36,1) both}
-#main.animar .hero{animation:heroIn .55s cubic-bezier(.22,1,.36,1) both}
-#main.animar .yearhead,#main.animar .railhead{animation:fadeIn .45s both}
 .item{transition:transform .16s ease,opacity .16s ease,outline-color .16s ease}
-#main.animar .item{animation:rise .45s cubic-bezier(.22,1,.36,1) backwards}
-.item:active{transform:scale(.97)}
-.item .poster{transition:transform .3s ease}
 .btn,.bottomnav button,.iconbtn{transition:background .15s ease,color .15s ease,transform .12s ease,opacity .15s ease}
 .btn:active,.bottomnav button:active,.iconbtn:active{transform:scale(.94)}
 .sheet.open{animation:sheetUp .34s cubic-bezier(.22,1,.36,1) both}
 .sheet-back.open{animation:fadeIn .25s both}
-.cand{animation:rise .35s both;transition:transform .12s ease,border-color .15s ease}
-.cand:active{transform:scale(.98)}
 .toast.show{animation:pop .28s cubic-bezier(.22,1.4,.36,1) both}
 .listbar{display:flex;gap:8px;align-items:center;margin:6px 2px 2px;flex-wrap:wrap}
 .listbar .btn{padding:7px 13px;font-size:13px}
@@ -200,7 +193,6 @@ body.desliza-arrastando{cursor:grabbing}
 .apoie-acoes .btn{flex:1;padding:11px 6px;font-size:13.5px}
 .suglist{display:flex;flex-direction:column;gap:12px;margin-top:14px}
 .sug{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
-#main.animar .sug{animation:rise .45s cubic-bezier(.22,1,.36,1) backwards}
 .sug img{width:86px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;background:var(--card2);flex:none}
 .sug .sinfo{flex:1;min-width:0;display:flex;flex-direction:column}
 .sug .st{font-size:17px;font-weight:800;line-height:1.2}
@@ -213,7 +205,7 @@ body.desliza-arrastando{cursor:grabbing}
 .dsec h3{margin:0 0 4px;font-size:19px;font-weight:800;letter-spacing:-.01em}
 .dsec .hint-line{margin:0 0 10px}
 .ofertas{display:flex;flex-direction:column;gap:9px}
-.oferta{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 13px;text-decoration:none;color:#fff;animation:rise .4s cubic-bezier(.22,1,.36,1) backwards}
+.oferta{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 13px;text-decoration:none;color:#fff}
 .oferta img{width:38px;height:38px;border-radius:9px;object-fit:cover;background:var(--card2);flex:none}
 .oferta .onome{font-weight:800;font-size:15px;line-height:1.2}
 .oferta .otipo{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:2px}
@@ -233,8 +225,10 @@ body.desliza-arrastando{cursor:grabbing}
 <div class="wrap">
   <header class="pillhead">
     <img src="icon-192.png" alt="">
-    <div class="brand">filmes <span>e séries</span></div>
-    <div class="counts" id="counts"></div>
+    <div class="headtext">
+      <div class="brand">filmes <span>e séries</span></div>
+      <div class="counts" id="counts"></div>
+    </div>
     <button class="iconbtn" id="btn-dados" aria-label="Dados: importar e exportar">
       <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
     </button>
@@ -413,7 +407,7 @@ function itemHtml(t,i){
     ? '<img class="poster" loading="lazy" decoding="async" draggable="false" src="'+esc(t.poster_url)+'" alt="Pôster de '+esc(t.title)+'" onerror="this.outerHTML=\'<div class=noimg>Sem pôster</div>\'">'
     : '<div class="noimg">Sem pôster</div>';
   const meta = [(t.release_year||""),(t.kind==="serie"?"Série":"Filme")].filter(Boolean).join(" · ");
-  return '<button class="item" style="animation-delay:'+Math.min((i||0)*28,420)+'ms" data-id="'+t.id+'" aria-label="'+esc(t.title)+(alt?" / "+esc(alt):"")+'">'+poster+
+  return '<button class="item" data-id="'+t.id+'" aria-label="'+esc(t.title)+(alt?" / "+esc(alt):"")+'">'+poster+
     '<span class="shade"></span>'+
     '<span class="badge-top">'+(t.status==="watched"?"Assistido":"Quero ver")+'</span>'+
     (t.rating?'<span class="badge-rate">★ '+String(t.rating).replace(".",",")+'</span>':"")+
@@ -592,7 +586,7 @@ function renderSugestoes(){
       (kindFilter==="todos"||c.kind===kindFilter) &&
       (!query || norm(c.title).includes(query) || norm(c.alt_title).includes(query)));
     const mudouMain = definirMain(cabeca + (lista.length ? '<div class="suglist">'+lista.map((c,i)=>
-      '<article class="sug" style="animation-delay:'+Math.min(i*35,420)+'ms">'+
+      '<article class="sug">'+
       '<img src="'+esc(c.poster_url)+'" alt="Pôster de '+esc(c.title)+'" loading="lazy" onerror="this.style.visibility=\'hidden\'">'+
       '<div class="sinfo"><div class="st">'+esc(c.title)+'</div>'+
       (c.alt_title?'<div class="salt">'+esc(c.alt_title)+'</div>':"")+
@@ -1001,7 +995,7 @@ function carregarDetalheExtras(t){
     const cabeca = '<h3>Onde assistir</h3><p class="hint-line">Disponibilidade no Brasil — pode mudar com o tempo.</p>';
     box.innerHTML = cabeca + (ofertas.length
       ? '<div class="ofertas">'+ofertas.map((o,i)=>
-          '<a class="oferta" style="animation-delay:'+Math.min(i*35,350)+'ms" '+
+          '<a class="oferta" '+
           (o.url?'href="'+esc(o.url)+'" target="_blank" rel="noopener"':'href="#" onclick="return false"')+'>'+
           (o.icone?'<img src="'+esc(o.icone)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':"")+
           '<span><span class="onome">'+esc(o.nome)+'</span>'+
@@ -1021,7 +1015,7 @@ function carregarDetalheExtras(t){
     const desenhar = () => {
       box.innerHTML = cabeca + (lista.length
         ? '<div class="suglist">'+lista.map((c,i)=>
-            '<article class="sug" style="animation-delay:'+Math.min(i*35,350)+'ms">'+
+            '<article class="sug">'+
             '<img src="'+esc(c.poster_url)+'" alt="Pôster de '+esc(c.title)+'" loading="lazy" onerror="this.style.visibility=\'hidden\'">'+
             '<div class="sinfo"><div class="st">'+esc(c.title)+'</div>'+
             (c.alt_title?'<div class="salt">'+esc(c.alt_title)+'</div>':"")+
