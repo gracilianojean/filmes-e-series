@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#F6F1E7">
 <title>Ozkari · tracker de filmes e séries</title>
 <meta name="description" content="Ozkari — tracker de filmes e séries: assistidos, quero ver, listas e indicações. 7 dias grátis, depois R$ 5/mês.">
@@ -24,6 +24,9 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{margin:0;padding:0}
+body.sheet-open{overflow:hidden}
+body.busca-foco .bottomnav{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
+.bottomnav{transition:transform .2s ease,opacity .2s ease}
 body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 button{font:inherit;cursor:pointer;color:inherit}
 input,select,textarea{font:inherit;color:var(--ink);background:#FFFFFF;border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
@@ -40,7 +43,7 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-tra
 .topbar .mark{display:flex;align-items:center;gap:7px;font-family:var(--display);font-weight:900;font-size:19px;letter-spacing:.02em;text-transform:uppercase}
 .topbar .mark i{width:22px;height:22px;border-radius:6px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}
 .topbar .spacer{flex:1}
-.headbtn{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 15px;font-weight:700;font-size:13px}
+.headbtn{flex:none;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 17px;font-weight:700;font-size:13.5px}
 .headbtn:active{background:var(--ink);color:var(--bg)}
 .eyebrow{margin-top:20px;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 .brand{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(58px,17vw,104px);line-height:.92;letter-spacing:-.01em;margin:2px 0 0}
@@ -62,19 +65,19 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-tra
 .accountbar{display:flex;align-items:center;gap:10px;margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 17px}
 .accountbar #account-status{flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .accountbar #account-status b{color:var(--ink);font-weight:800}
-.accountbar .account-btn{flex:none;padding:10px 24px;font-size:14.5px}
+.accountbar .account-btn{flex:none;min-height:44px;padding:10px 26px;font-size:14.5px}
 .verify-notice{margin-top:12px;background:var(--butter);border:1px solid var(--line);border-radius:18px;padding:16px}
 .verify-notice strong{display:block;font-family:var(--display);text-transform:uppercase;font-weight:900;font-size:21px;line-height:1.1}
 .verify-notice p{color:#3D362B;font-size:13.5px;line-height:1.5;margin:7px 0 0;overflow-wrap:anywhere}
 .verify-notice .vrow{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
 .verify-notice .vrow .btn{flex:1;padding:12px 10px;font-size:13.5px}
 /* fileira de pilulas do topo */
-.toprow{display:flex;align-items:center;gap:7px;margin:12px -16px 0;padding:2px 16px 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.toprow{display:flex;align-items:center;gap:7px;margin:12px -16px 0;padding:2px 16px 4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
 .toprow::-webkit-scrollbar{display:none}
 .mini-pill{flex:none;display:inline-flex;align-items:center;gap:4px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;line-height:1.4;cursor:pointer;text-decoration:none;white-space:nowrap}
 .mini-pill svg{width:12px;height:12px;flex-shrink:0}
 .mini-pill:active{transform:scale(.97)}
-.mini-pill{touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:transform .14s ease,opacity .14s ease,background .14s ease,color .14s ease}
+ .mini-pill{min-height:44px;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none;transition:transform .14s ease,opacity .14s ease,background .14s ease,color .14s ease}
 .toprow.arrastando{cursor:grabbing}
 .toprow.arrastando .mini-pill{opacity:.55}
 .toprow.arrastando .mini-pill.alvo{opacity:1;transform:scale(1.08);background:var(--ink);color:var(--bg);outline:2px solid var(--red);outline-offset:1px}
@@ -83,23 +86,26 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-tra
 .apkdl svg{stroke:var(--red);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 /* alternancia Todos / Filmes / Series */
 .toggle{display:flex;gap:4px;background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px;margin:14px 0 0}
-.toggle button{flex:1;border:0;border-radius:999px;padding:10px 6px;background:transparent;color:var(--muted);font-family:var(--display);font-weight:900;font-size:16px;letter-spacing:.06em;text-transform:uppercase;transition:background .18s ease,color .18s ease,transform .12s ease}
+.toggle button{flex:1;min-height:46px;border:0;border-radius:999px;padding:10px 6px;background:transparent;color:var(--muted);font-family:var(--display);font-weight:900;font-size:16px;letter-spacing:.06em;text-transform:uppercase;transition:background .18s ease,color .18s ease,transform .12s ease}
 .toggle button:active{transform:scale(.96)}
 .toggle button.on{background:var(--ink);color:var(--bg)}
 .toggle button .fcount{color:var(--red);margin-left:3px}
 .toggle button.on .fcount{color:var(--butter)}
-.toolbar{display:flex;gap:10px;margin:14px 0 10px}
+.toolbar{display:flex;gap:10px;margin:14px -4px 10px;padding:8px 4px;position:sticky;top:calc(env(safe-area-inset-top,0px));z-index:15;background:var(--bg);border-radius:0 0 18px 18px}
 .search{flex:1;position:relative}
-.search input{padding-left:38px;border-radius:999px;background:#FFFFFF;border:1px solid var(--line)}
+.search input{min-height:50px;padding:12px 48px 12px 40px;border-radius:999px;background:#FFFFFF;border:1px solid var(--line);font-size:16px}
+.search input::-webkit-search-cancel-button{display:none}
+.search-clear{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:var(--card2);color:var(--ink);font-size:17px;font-weight:900;line-height:1;display:none;align-items:center;justify-content:center}
+.search.tem-texto .search-clear{display:flex}
 .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--faint);fill:none;stroke-width:2}
 .btn{border:1px solid var(--red);border-radius:999px;padding:11px 18px;font-weight:800;background:var(--red);color:#fff;white-space:nowrap}
 .btn:active{opacity:.8}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.danger{background:transparent;color:var(--red);border:1px solid var(--red)}
 .btn.block{width:100%;margin-top:12px;padding:14px}
-.chips{display:flex;gap:8px;margin:2px -16px 4px;padding:2px 16px 6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips{display:flex;gap:8px;margin:2px -16px 4px;padding:2px 16px 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:700;white-space:nowrap;transition:background .15s ease,color .15s ease,transform .12s ease}
+.chip{flex:none;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;white-space:nowrap;touch-action:pan-x pan-y;transition:background .15s ease,color .15s ease,transform .12s ease}
 .chip:active{transform:scale(.94)}
 .chip.year{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:.04em;padding:6px 14px}
 .chip.on{background:var(--red);border-color:var(--red);color:#fff}
@@ -135,14 +141,17 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-tra
 .yearhead::after{content:"";flex:1;height:1px;background:var(--ink);opacity:.55}
 .yearhead .btn{flex:none}
 /* trilho horizontal */
-.rail{display:flex;gap:11px;margin:0 -16px;padding:2px 16px 8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail{display:flex;gap:11px;margin:0 -16px;padding:2px 16px 10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-snap-type:x proximity;scroll-padding-left:16px}
 .rail::-webkit-scrollbar{display:none}
-.rail .item{flex:0 0 132px}
+.rail .item{flex:0 0 132px;scroll-snap-align:start;touch-action:pan-x pan-y}
+.rail-list .item{flex-basis:min(150px,43vw)}
+.rail-hint{color:var(--muted);font-size:12.5px;font-weight:700;margin:-4px 2px 8px}
 /* grade de cards coloridos */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:.4rem}
 @media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
 .item{position:relative;display:flex;flex-direction:column;width:100%;text-align:left;font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:7px 7px 10px;background:var(--teal);color:var(--ink);content-visibility:auto;contain-intrinsic-size:auto 230px;
   touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.item *{pointer-events:none}
 .grid .item:nth-child(3n+2),.rail .item:nth-child(3n+2){background:var(--peach)}
 .grid .item:nth-child(3n),.rail .item:nth-child(3n){background:var(--butter)}
 .item .poster{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:center 28%;display:block;background:var(--card2);border-radius:12px;-webkit-user-drag:none}
@@ -165,18 +174,18 @@ body.desliza-arrastando{cursor:grabbing}
 /* navegacao inferior creme */
 .bottomnav{position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;justify-content:center;pointer-events:none}
 .bottomnav .inner{pointer-events:auto;display:flex;gap:4px;width:100%;max-width:520px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 8px 22px rgba(20,18,16,.22)}
-.bottomnav button{flex:1;min-width:0;border:0;border-radius:999px;padding:7px 2px 6px;background:transparent;color:var(--muted);font-weight:800;font-size:9.5px;letter-spacing:.02em;white-space:nowrap;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottomnav button{flex:1;min-width:0;min-height:54px;border:0;border-radius:999px;padding:8px 2px 7px;background:transparent;color:var(--muted);font-weight:800;font-size:10px;letter-spacing:.02em;white-space:nowrap;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:2px}
 .bottomnav button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bottomnav button.on{background:var(--red);color:#fff}
 /* folhas creme */
 .sheet-back{position:fixed;inset:0;background:rgba(20,18,16,.55);z-index:30;display:none}
 .sheet-back.open{display:block}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--bg);color:var(--ink);border-top:1px solid var(--line);border-radius:24px 24px 0 0;max-height:94dvh;overflow-y:auto;padding:20px 18px calc(26px + env(safe-area-inset-bottom));display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--bg);color:var(--ink);border-top:1px solid var(--line);border-radius:24px 24px 0 0;max-height:94dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:20px 18px calc(26px + env(safe-area-inset-bottom));display:none}
 .sheet.open{display:block}
 @media(min-width:640px){.sheet{left:50%;right:auto;transform:translateX(-50%);width:600px;border-radius:24px;bottom:24px;border:1px solid var(--line)}}
 .sheet h2{margin:2px 44px 4px 0;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:32px;line-height:1}
 .sheet .sub{color:var(--red);font-size:15px;font-weight:700;margin:0}
-.close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:16px;line-height:1;z-index:2}
+.close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:16px;line-height:1;z-index:2}
 /* detalhe */
 #sheet-detail{padding:0 0 calc(26px + env(safe-area-inset-bottom));overflow-x:hidden}
 .detail-hero{position:relative;margin:0;background:var(--teal)}
@@ -287,7 +296,7 @@ body.desliza-arrastando{cursor:grabbing}
   </div>
   <div class="verify-notice" id="verify-notice" hidden>
     <strong>Confirma teu e-mail pra tua biblioteca aparecer</strong>
-    <p>Enviámos um link de confirmação para <b id="verify-email"></b>. Abre o link no teu e-mail e depois toca em “Já confirmei”. Sem confirmar, a tua biblioteca não baixa da conta e aparece vazia aqui.</p>
+    <p>Enviámos um link de confirmação para o teu e-mail. Abre o link e depois toca em “Já confirmei”. Sem confirmar, a tua biblioteca não baixa da conta e aparece vazia aqui.</p>
     <div class="vrow">
       <button class="btn" id="verify-resend" type="button">Reenviar e-mail de confirmação</button>
       <button class="btn ghost" id="verify-check" type="button">Já confirmei</button>
@@ -308,13 +317,14 @@ body.desliza-arrastando{cursor:grabbing}
   <div class="toolbar">
     <div class="search">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="search" type="search" placeholder="Buscar em inglês ou português" autocomplete="off">
+      <input id="search" name="busca-filme" type="search" placeholder="Buscar filme ou série" aria-label="Buscar filme ou série em inglês ou português" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search">
+      <button class="search-clear" id="search-clear" type="button" aria-label="Limpar busca">✕</button>
     </div>
   </div>
   <div class="chips" id="listchips" aria-label="Minhas listas"></div>
   <div class="listbar" id="listbar" hidden></div>
   <div class="chips" id="yearchips" aria-label="Ir para o ano"></div>
-  <p class="hint-line">Arraste o dedo de lado sobre os pôsteres e solte no filme para abrir.</p>
+  <p class="hint-line">Toca num pôster para abrir. Nos trilhos, desliza de lado para ver mais.</p>
   <main id="main"></main>
 </div>
 <nav class="bottomnav"><div class="inner">
@@ -335,7 +345,7 @@ body.desliza-arrastando{cursor:grabbing}
   <p class="hint">Busque pelo nome em inglês ou português: o pôster aparece automaticamente. Se a busca não achar, cole o endereço de uma imagem no campo do pôster.</p>
   <label for="add-q">Nome para buscar</label>
   <div style="display:flex;gap:8px">
-    <input id="add-q" placeholder="Ex.: A Chegada ou Arrival" autocomplete="off">
+    <input id="add-q" name="busca-titulo" type="search" placeholder="Ex.: A Chegada ou Arrival" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search">
     <button class="btn" id="add-search" style="flex:none">Buscar</button>
   </div>
   <div class="cands" id="add-cands"></div>
@@ -370,7 +380,7 @@ body.desliza-arrastando{cursor:grabbing}
   <h2 id="listadd-title">Adicionar à lista</h2>
   <p class="hint">Toca num título para pôr ou tirar desta lista. Um título pode estar em várias listas.</p>
   <label for="listadd-q">Buscar na biblioteca</label>
-  <input id="listadd-q" type="search" placeholder="Nome em inglês ou português" autocomplete="off">
+  <input id="listadd-q" name="busca-na-biblioteca" type="search" placeholder="Nome em inglês ou português" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="search" enterkeyhint="search">
   <div class="cands" id="listadd-results"></div>
 </section>
 
@@ -820,6 +830,15 @@ function render(){
   const tl=$("#tab-listas"); if(tl) tl.classList.toggle("on", tab==="listas");
   renderListChips();
   if(tab==="sugestoes"){ definirHero(""); renderSugestoes(); return; }
+  if(tab==="listas" && !activeListId && query){
+    definirHero(""); $("#yearchips").style.display="none";
+    const achados = titles.filter(t=>(kindFilter==="todos"||t.kind===kindFilter) && chaveBusca(t).includes(query));
+    definirMain('<div class="yearhead"><h2>Busca</h2><span class="n">'+achados.length+'</span></div>'+
+      (achados.length?'<div class="grid">'+achados.map(itemHtml).join("")+"</div>"
+        :'<div class="empty">Nenhum título com essa busca.<br><br><button class="btn" id="empty-clear-search">Limpar busca</button></div>'));
+    const bc=$("#empty-clear-search"); if(bc) bc.addEventListener("click",limparBusca);
+    return;
+  }
   if(tab==="listas" && !activeListId){
     definirHero(""); $("#yearchips").style.display="none";
     const html = '<div class="yearhead"><h2>Listas</h2><span class="n">'+lists.length+'</span></div>'+
@@ -828,14 +847,20 @@ function render(){
                     : '<div class="empty">Ainda não tens listas. Cria a primeira com o nome que quiseres.</div>');
     if(definirMain(html)){
       const bn=$("#listas-nova"); if(bn) bn.addEventListener("click",criarLista);
-      document.querySelectorAll("[data-open-list]").forEach(el=>el.addEventListener("click",()=>{activeListId=el.dataset.openList;render();window.scrollTo(0,0);}));
+      document.querySelectorAll("[data-open-list]").forEach(el=>el.addEventListener("click",()=>{activeListId=el.dataset.openList;try{history.pushState({ozkariList:activeListId},"");}catch(e){}render();window.scrollTo(0,0);}));
     }
     return;
   }
   const list = visible();
   const main = $("#main");
   const yc = $("#yearchips");
-  if(!list.length){ yc.style.display="none"; definirHero(""); definirMain('<div class="empty">Nenhum título aqui ainda.</div>'); return; }
+  if(!list.length){ yc.style.display="none"; definirHero("");
+    const la0 = listaAtiva();
+    definirMain((la0?'<div class="yearhead"><h2>'+esc(la0.name)+'</h2><span class="n">0</span></div>':"")+
+      '<div class="empty">'+(query?'Nenhum título com essa busca.<br><br><button class="btn" id="empty-clear-search">Limpar busca</button>'
+        : la0?'Esta lista ainda está vazia. Toca em “Adicionar títulos” acima.':'Nenhum título aqui ainda.')+'</div>');
+    const bc=$("#empty-clear-search"); if(bc) bc.addEventListener("click",limparBusca);
+    return; }
   /* hero em carrossel dos assistidos recentes, como no espaco:
      primeiro a ultima serie vista */
   if(tab==="watched" && !activeListId && !query){
@@ -857,8 +882,8 @@ function render(){
   if(la){
     yc.style.display="none";
     sections = '<div class="yearhead"><h2>'+esc(la.name)+'</h2><span class="n">'+list.length+'</span></div>'+
-      (list.length ? '<div class="grid">'+list.map(itemHtml).join("")+"</div>"
-                   : '<div class="empty">Esta lista ainda está vazia. Toca em “Adicionar títulos”.</div>');
+      '<p class="rail-hint">Desliza de lado para ver os filmes da lista →</p>'+
+      '<div class="rail rail-list" aria-label="Filmes da lista, desliza de lado">'+list.map(itemHtml).join("")+"</div>";
   } else if(tab==="watchlist"){
     yc.style.display="none";
     sections = '<div class="yearhead"><h2>Quero ver</h2><span class="n">'+list.length+'</span></div><div class="grid">'+list.map(itemHtml).join("")+"</div>";
@@ -924,6 +949,7 @@ function render(){
   }, true);
   main.addEventListener("pointerdown", e=>{
     if(e.button !== undefined && e.button !== 0) return;
+    if(e.target.closest && e.target.closest(".rail,.herowrap")) return; /* trilho: deslize nativo */
     const card = e.target.closest ? e.target.closest(".item,.hero") : null;
     if(!card) return;
     arrasto = {id:e.pointerId, x0:e.clientX, y0:e.clientY, ativo:false,
@@ -972,10 +998,36 @@ function render(){
 })();
 
 /* ---------- sheets ---------- */
-function openSheet(id){ $("#back").classList.add("open"); document.querySelectorAll(".sheet").forEach(s=>s.classList.toggle("open",s.id===id)); }
-function closeSheets(){ $("#back").classList.remove("open"); document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("open")); }
-$("#back").addEventListener("click",closeSheets);
-document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",closeSheets));
+let folhaAberta = null, voltandoHistorico = false;
+function openSheet(id){
+  const jaAberta = folhaAberta === id;
+  folhaAberta = id;
+  $("#back").classList.add("open");
+  document.body.classList.add("sheet-open");
+  document.querySelectorAll(".sheet").forEach(s=>s.classList.toggle("open",s.id===id));
+  const sh = document.getElementById(id); if(sh) sh.scrollTop = 0;
+  if(!jaAberta && !voltandoHistorico){ try{ history.pushState({ozkariSheet:id},""); }catch(e){} }
+}
+function closeSheets(deHistorico){
+  const tinha = !!folhaAberta;
+  folhaAberta = null;
+  $("#back").classList.remove("open");
+  document.body.classList.remove("sheet-open");
+  document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("open"));
+  if(tinha && !deHistorico && history.state && history.state.ozkariSheet){
+    voltandoHistorico = true; history.back();
+    setTimeout(()=>{ voltandoHistorico=false; }, 60);
+  }
+}
+window.addEventListener("popstate", ()=>{
+  if(folhaAberta){ closeSheets(true); return; }
+  if(activeListId){ activeListId=null; render(); }
+});
+document.addEventListener("keydown", e=>{
+  if(e.key==="Escape" && folhaAberta) closeSheets();
+});
+$("#back").addEventListener("click",()=>closeSheets());
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeSheets()));
 
 function openDetail(id){
   const t = titles.find(x=>x.id===id); if(!t) return;
@@ -1023,7 +1075,7 @@ function openDetail(id){
     '<button class="btn block danger" id="d-remove">Remover da biblioteca</button></div>';
   openSheet("sheet-detail");
   carregarDetalheExtras(t);
-  $("#d-close").addEventListener("click",closeSheets);
+  $("#d-close").addEventListener("click",()=>closeSheets());
   $("#d-hoje").addEventListener("click",()=>{ $("#d-date").value = new Date().toLocaleDateString("en-CA"); });
   ligarUploadPoster("#d-poster-file-btn","#d-poster-file","#d-poster","#d-prev","#d-poster-file-msg");
   $("#d-poster").addEventListener("input",e=>{ const img=$("#d-prev"),u=e.target.value.trim(); if(u){img.src=u;img.style.display="block";}else img.style.display="none"; });
@@ -1532,18 +1584,43 @@ $("#imp-file").addEventListener("change",async e=>{
 });
 
 /* ---------- navegação ---------- */
-$("#tab-watched").addEventListener("click",()=>{tab="watched";activeListId=null;animarProximoRender=true;render();window.scrollTo(0,0);});
-$("#tab-watchlist").addEventListener("click",()=>{tab="watchlist";activeListId=null;animarProximoRender=true;render();window.scrollTo(0,0);});
-$("#tab-sugestoes").addEventListener("click",()=>{tab="sugestoes";activeListId=null;animarProximoRender=true;render();window.scrollTo(0,0);if(!sugestoes)carregarSugestoes();});
-$("#tab-listas").addEventListener("click",()=>{tab="listas";animarProximoRender=true;render();window.scrollTo(0,0);});
+function limparBusca(){
+  query=""; const inp=$("#search");
+  if(inp){ inp.value=""; inp.closest(".search").classList.remove("tem-texto"); }
+  render();
+}
+function irParaAba(nova){
+  tab=nova; activeListId=null; query="";
+  const inp=$("#search"); if(inp){ inp.value=""; inp.closest(".search").classList.remove("tem-texto"); }
+  animarProximoRender=true; render(); window.scrollTo(0,0);
+}
+$("#tab-watched").addEventListener("click",()=>irParaAba("watched"));
+$("#tab-watchlist").addEventListener("click",()=>irParaAba("watchlist"));
+$("#tab-sugestoes").addEventListener("click",()=>{irParaAba("sugestoes");if(!sugestoes)carregarSugestoes();});
+$("#tab-listas").addEventListener("click",()=>irParaAba("listas"));
 $("#chips").querySelectorAll("button").forEach(c=>c.addEventListener("click",()=>{
   kindFilter=c.dataset.kind;
   $("#chips").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===c));
   animarProximoRender=true; render();
 }));
 let buscaTimer = null;
-$("#search").addEventListener("input",e=>{ query=norm(e.target.value);
-  clearTimeout(buscaTimer); buscaTimer=setTimeout(render,120); });
+const campoBusca = $("#search");
+campoBusca.addEventListener("input",e=>{
+  query=norm(e.target.value);
+  e.target.closest(".search").classList.toggle("tem-texto", !!e.target.value);
+  clearTimeout(buscaTimer); buscaTimer=setTimeout(render,70);
+});
+campoBusca.addEventListener("focus",()=>{
+  document.body.classList.add("busca-foco");
+  setTimeout(()=>{ const tb=document.querySelector(".toolbar");
+    if(tb) tb.scrollIntoView({block:"start",behavior:"smooth"}); }, 260);
+});
+campoBusca.addEventListener("blur",()=>document.body.classList.remove("busca-foco"));
+campoBusca.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){ e.preventDefault(); campoBusca.blur(); }
+  if(e.key==="Escape" && campoBusca.value){ e.preventDefault(); limparBusca(); }
+});
+$("#search-clear").addEventListener("click",()=>{ limparBusca(); campoBusca.focus(); });
 
 
 
@@ -1961,12 +2038,12 @@ function atualizarLoginUI(){
   atualizarLoginUI._chave = chaveUI;
   $("#login-status").innerHTML = !FB_OK
     ? "Login em preparação — por enquanto, dados só neste aparelho."
-    : logado ? "Conta: <b>"+esc(AUTH.email||"")+"</b>"+((AUTH.emailVerifiedKnown && !AUTH.emailVerified)?" · confirma o e-mail":"")
+    : logado ? "Conta ligada"+((AUTH.emailVerifiedKnown && !AUTH.emailVerified)?" · confirma o e-mail":"")
              : "Sem login: entra ou cria conta — 7 dias grátis, depois R$ 5/mês.";
   $("#btn-login").textContent = logado ? "Conta" : "Entrar";
   const ab = $("#account-status"), acb = $("#btn-account");
   if(ab) ab.innerHTML = !FB_OK ? "Login em preparação"
-    : logado ? "Conta: <b>"+esc(AUTH.email||"")+"</b>"+((AUTH.emailVerifiedKnown && !AUTH.emailVerified)?" · confirma o e-mail":"")
+    : logado ? "Conta ligada"+((AUTH.emailVerifiedKnown && !AUTH.emailVerified)?" · confirma o e-mail":"")
              : "Sem login · 7 dias grátis";
   if(acb) acb.textContent = logado ? "Conta" : "Entrar";
   const bg = $("#btn-gratis"); if(bg) bg.hidden = logado;
@@ -1974,7 +2051,6 @@ function atualizarLoginUI(){
   if(vn){
     const mostrarAviso = !!(logado && ehEmailDono(AUTH.email) && AUTH.emailVerifiedKnown && !AUTH.emailVerified);
     vn.hidden = !mostrarAviso;
-    if(mostrarAviso) $("#verify-email").textContent = AUTH.email||"";
   }
   $("#login-form").hidden = logado;
   $("#login-logged").hidden = !logado;
@@ -2113,6 +2189,7 @@ atualizarPausado(); /* reavalia chips/fileira ja sem o botao de baixar */
     if(Date.now() < suprimirCliqueAte){ e.preventDefault(); e.stopPropagation(); }
   }, true);
   row.addEventListener("pointerdown", e=>{
+    if(e.pointerType !== "mouse") return; /* toque: rola e toca normalmente */
     if(e.button !== undefined && e.button !== 0) return;
     const chip = e.target.closest ? e.target.closest(".mini-pill") : null;
     if(!chip) return;
