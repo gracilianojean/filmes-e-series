@@ -25,9 +25,7 @@
 [hidden]{display:none!important}
 html,body{margin:0;padding:0}
 body.sheet-open{overflow:hidden}
-body.busca-foco .bottomnav{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
-.bottomnav{transition:transform .2s ease,opacity .2s ease}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 button{font:inherit;cursor:pointer;color:inherit}
 input,select,textarea{font:inherit;color:var(--ink);background:#FFFFFF;border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-offset:1px}
@@ -72,15 +70,12 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-tra
 .verify-notice .vrow{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
 .verify-notice .vrow .btn{flex:1;padding:12px 10px;font-size:13.5px}
 /* fileira de pilulas do topo */
-.toprow{display:flex;align-items:center;gap:7px;margin:12px -16px 0;padding:2px 16px 4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.toprow{display:flex;align-items:center;gap:7px;margin:12px -16px 0;padding:2px 16px 4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-y}
 .toprow::-webkit-scrollbar{display:none}
 .mini-pill{flex:none;display:inline-flex;align-items:center;gap:4px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;line-height:1.4;cursor:pointer;text-decoration:none;white-space:nowrap}
 .mini-pill svg{width:12px;height:12px;flex-shrink:0}
 .mini-pill:active{transform:scale(.97)}
- .mini-pill{min-height:44px;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none;transition:transform .14s ease,opacity .14s ease,background .14s ease,color .14s ease}
-.toprow.arrastando{cursor:grabbing}
-.toprow.arrastando .mini-pill{opacity:.55}
-.toprow.arrastando .mini-pill.alvo{opacity:1;transform:scale(1.08);background:var(--ink);color:var(--bg);outline:2px solid var(--red);outline-offset:1px}
+ .mini-pill{min-height:44px;touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:transform .14s ease,opacity .14s ease,background .14s ease,color .14s ease}
 .mini-pill:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .mini-pill.gratis{background:var(--red);border-color:var(--red);color:#fff}
 .apkdl svg{stroke:var(--red);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -91,7 +86,7 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-tra
 .toggle button.on{background:var(--ink);color:var(--bg)}
 .toggle button .fcount{color:var(--red);margin-left:3px}
 .toggle button.on .fcount{color:var(--butter)}
-.toolbar{display:flex;gap:10px;margin:14px -4px 10px;padding:8px 4px;position:sticky;top:calc(env(safe-area-inset-top,0px));z-index:15;background:var(--bg);border-radius:0 0 18px 18px}
+.toolbar{display:flex;gap:10px;margin:14px -16px 10px;padding:8px 16px;position:sticky;top:0;z-index:15;background:var(--bg);border-bottom:1px solid rgba(20,18,16,.18)}
 .search{flex:1;position:relative}
 .search input{min-height:50px;padding:12px 48px 12px 40px;border-radius:999px;background:#FFFFFF;border:1px solid var(--line);font-size:16px}
 .search input::-webkit-search-cancel-button{display:none}
@@ -103,16 +98,16 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-tra
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.danger{background:transparent;color:var(--red);border:1px solid var(--red)}
 .btn.block{width:100%;margin-top:12px;padding:14px}
-.chips{display:flex;gap:8px;margin:2px -16px 4px;padding:2px 16px 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.chips{display:flex;gap:8px;margin:2px -16px 4px;padding:2px 16px 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-y}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;white-space:nowrap;touch-action:pan-x pan-y;transition:background .15s ease,color .15s ease,transform .12s ease}
+.chip{flex:none;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;white-space:nowrap;touch-action:pan-y;transition:background .15s ease,color .15s ease,transform .12s ease}
 .chip:active{transform:scale(.94)}
 .chip.year{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:.04em;padding:6px 14px}
 .chip.on{background:var(--red);border-color:var(--red);color:#fff}
 /* destaque: card colorido, texto a esquerda, poster a direita */
-.herowrap{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:4px 16px 2px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.herowrap{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:4px 16px 2px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-y}
 .herowrap::-webkit-scrollbar{display:none}
-.hero{position:relative;display:grid;grid-template-columns:1fr 40%;width:100%;text-align:left;border:1px solid var(--line);background:var(--teal);border-radius:22px;overflow:hidden;padding:0;color:var(--ink);touch-action:pan-x pan-y;cursor:grab;-webkit-user-select:none;user-select:none;min-height:236px}
+.hero{position:relative;display:grid;grid-template-columns:1fr 40%;width:100%;text-align:left;border:1px solid var(--line);background:var(--teal);border-radius:22px;overflow:hidden;padding:0;color:var(--ink);touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;min-height:236px}
 .herowrap .hero{flex:0 0 calc(100% - 26px);scroll-snap-align:start}
 .herowrap .hero:nth-child(3n+2){background:var(--peach)}
 .herowrap .hero:nth-child(3n){background:var(--butter)}
@@ -136,21 +131,20 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-tra
 .railhead{display:flex;align-items:baseline;justify-content:space-between;margin:28px 2px 12px}
 .railhead h2{margin:0;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:27px;line-height:1}
 .railhead .n,.yearhead .n{background:var(--red);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900}
-.yearhead{display:flex;align-items:center;gap:11px;margin:30px 2px 13px;scroll-margin-top:14px}
+.yearhead{display:flex;align-items:center;gap:11px;margin:30px 2px 13px;scroll-margin-top:78px}
 .yearhead h2{margin:0;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:34px;line-height:1}
 .yearhead::after{content:"";flex:1;height:1px;background:var(--ink);opacity:.55}
 .yearhead .btn{flex:none}
 /* trilho horizontal */
-.rail{display:flex;gap:11px;margin:0 -16px;padding:2px 16px 10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-snap-type:x proximity;scroll-padding-left:16px}
+.rail{display:flex;gap:11px;margin:0 -16px;padding:2px 16px 10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-y;scroll-snap-type:x proximity;scroll-padding-left:16px}
 .rail::-webkit-scrollbar{display:none}
-.rail .item{flex:0 0 132px;scroll-snap-align:start;touch-action:pan-x pan-y}
+.rail .item{flex:0 0 132px;scroll-snap-align:start;touch-action:pan-y}
 .rail-list .item{flex-basis:min(150px,43vw)}
 .rail-hint{color:var(--muted);font-size:12.5px;font-weight:700;margin:-4px 2px 8px}
 /* grade de cards coloridos */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:.4rem}
 @media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
-.item{position:relative;display:flex;flex-direction:column;width:100%;text-align:left;font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:7px 7px 10px;background:var(--teal);color:var(--ink);content-visibility:auto;contain-intrinsic-size:auto 230px;
-  touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.item{position:relative;display:flex;flex-direction:column;width:100%;text-align:left;font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:7px 7px 10px;background:var(--teal);color:var(--ink);touch-action:pan-x pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .item *{pointer-events:none}
 .grid .item:nth-child(3n+2),.rail .item:nth-child(3n+2){background:var(--peach)}
 .grid .item:nth-child(3n),.rail .item:nth-child(3n){background:var(--butter)}
@@ -165,16 +159,12 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-tra
 .item .badge-top{position:absolute;top:13px;left:13px;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:3px 8px;font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
 .item .badge-rate{position:absolute;top:13px;right:13px;background:var(--red);border:1px solid var(--red);color:#fff;border-radius:999px;padding:3px 8px;font-size:10.5px;font-weight:900}
 .hint-line{color:var(--muted);font-size:12.5px;margin:8px 2px 0;line-height:1.45}
-#main.arrastando{cursor:grabbing}
-#main.arrastando .item{opacity:.65}
-#main.arrastando .item.alvo{opacity:1;z-index:3;transform:scale(1.04);outline:3px solid var(--red);outline-offset:2px}
-body.desliza-arrastando{cursor:grabbing}
 .stars{color:var(--red);letter-spacing:1px}
 .empty{color:var(--muted);text-align:center;padding:44px 20px;font-size:15px;border:1px dashed var(--line);border-radius:18px;background:var(--paper)}
 /* navegacao inferior creme */
-.bottomnav{position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;justify-content:center;pointer-events:none}
+.bottomnav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;justify-content:center;pointer-events:none}
 .bottomnav .inner{pointer-events:auto;display:flex;gap:4px;width:100%;max-width:520px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 8px 22px rgba(20,18,16,.22)}
-.bottomnav button{flex:1;min-width:0;min-height:54px;border:0;border-radius:999px;padding:8px 2px 7px;background:transparent;color:var(--muted);font-weight:800;font-size:10px;letter-spacing:.02em;white-space:nowrap;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottomnav button{flex:1;min-width:0;min-height:58px;border:0;border-radius:999px;padding:8px 2px 7px;background:transparent;color:var(--muted);font-weight:800;font-size:10px;letter-spacing:.02em;white-space:nowrap;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:2px}
 .bottomnav button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bottomnav button.on{background:var(--red);color:#fff}
 /* folhas creme */
@@ -185,6 +175,8 @@ body.desliza-arrastando{cursor:grabbing}
 @media(min-width:640px){.sheet{left:50%;right:auto;transform:translateX(-50%);width:600px;border-radius:24px;bottom:24px;border:1px solid var(--line)}}
 .sheet h2{margin:2px 44px 4px 0;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:32px;line-height:1}
 .sheet .sub{color:var(--red);font-size:15px;font-weight:700;margin:0}
+.sheet-grip{width:52px;height:6px;border-radius:999px;background:rgba(20,18,16,.35);margin:0 auto 14px;touch-action:none}
+#sheet-detail .sheet-grip{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;background:rgba(255,253,246,.85);border:1px solid rgba(20,18,16,.4);margin:0}
 .close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:16px;line-height:1;z-index:2}
 /* detalhe */
 #sheet-detail{padding:0 0 calc(26px + env(safe-area-inset-bottom));overflow-x:hidden}
@@ -216,10 +208,6 @@ body.desliza-arrastando{cursor:grabbing}
 @keyframes pop{0%{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 @keyframes sheetUp{0%{transform:translateY(46px);opacity:.4}to{transform:translateY(0);opacity:1}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.pillhead{animation:rise .5s cubic-bezier(.22,1,.36,1) both}
-.accountbar{animation:rise .5s .04s cubic-bezier(.22,1,.36,1) both}
-.toggle{animation:rise .5s .08s cubic-bezier(.22,1,.36,1) both}
-.toolbar{animation:rise .5s .12s cubic-bezier(.22,1,.36,1) both}
 .btn,.bottomnav button,.iconbtn{transition:background .15s ease,color .15s ease,transform .12s ease,opacity .15s ease}
 .btn:active,.bottomnav button:active,.iconbtn:active{transform:scale(.94)}
 .sheet.open{animation:sheetUp .34s cubic-bezier(.22,1,.36,1) both}
@@ -272,7 +260,6 @@ body.desliza-arrastando{cursor:grabbing}
 .loginbar .btn{margin-left:auto;padding:8px 16px;font-size:13px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  #main.arrastando .item.alvo{transform:none}
 }
 </style>
 </head>
@@ -324,7 +311,7 @@ body.desliza-arrastando{cursor:grabbing}
   <div class="chips" id="listchips" aria-label="Minhas listas"></div>
   <div class="listbar" id="listbar" hidden></div>
   <div class="chips" id="yearchips" aria-label="Ir para o ano"></div>
-  <p class="hint-line">Toca num pôster para abrir. Nos trilhos, desliza de lado para ver mais.</p>
+  <p class="hint-line">Toca num pôster para abrir. Nos trilhos, desliza de lado para ver os outros filmes.</p>
   <main id="main"></main>
 </div>
 <nav class="bottomnav"><div class="inner">
@@ -766,27 +753,7 @@ function definirHero(html){
     openDetail(+el.dataset.id);
   }));
   if(hw){
-    /* toque: rolagem nativa (touch-action pan-x pan-y no slide).
-       mouse: arrastar para o lado rola o carrossel. */
-    let drag = null;
-    hw.addEventListener("pointerdown", e=>{
-      if(e.pointerType !== "mouse" || e.button !== 0) return;
-      drag = {id:e.pointerId, x0:e.clientX, sl0:hw.scrollLeft, moveu:false};
-    });
-    hw.addEventListener("pointermove", e=>{
-      if(!drag || e.pointerId !== drag.id) return;
-      const dx = e.clientX - drag.x0;
-      if(Math.abs(dx) > 6){ drag.moveu = true; hw.style.scrollSnapType = "none"; }
-      if(drag.moveu){ hw.scrollLeft = drag.sl0 - dx; e.preventDefault(); }
-    });
-    const fimDrag = e=>{
-      if(!drag || e.pointerId !== drag.id) return;
-      if(drag.moveu) suprimirCliqueAte = Date.now() + 350;
-      drag = null; hw.style.scrollSnapType = "";
-    };
-    hw.addEventListener("pointerup", fimDrag);
-    hw.addEventListener("pointercancel", fimDrag);
-    /* deslize (toque ou mouse) nao pode abrir o filme ao soltar */
+    /* rolagem horizontal nativa; deslizar nao abre ao soltar */
     let slInicio = null;
     hw.addEventListener("touchstart", ()=>{ slInicio = hw.scrollLeft; }, {passive:true});
     hw.addEventListener("touchend", ()=>{
@@ -874,8 +841,8 @@ function render(){
       '<div class="herodots" id="herodots">'+slides.map((_,i)=>'<i'+(i===0?' class="on"':'')+'></i>').join("")+'</div>');
   } else definirHero("");
   const railSource = titles.filter(t=>t.status!==tab && (kindFilter==="todos"||t.kind===kindFilter) && t.poster_url).slice(0,12);
-  const rail = railSource.length && !activeListId
-    ? '<div class="railhead"><h2>'+(tab==="watched"?"Da tua lista":"Já assistidos")+'</h2><span class="n">'+railSource.length+'</span></div><div class="rail">'+railSource.map(itemHtml).join("")+"</div>"
+  const rail = railSource.length && !activeListId && !query
+    ? '<div class="railhead"><h2>'+(tab==="watched"?"Da tua lista":"Já assistidos")+'</h2><span class="n">'+railSource.length+'</span></div><p class="rail-hint">Desliza de lado para ver os outros filmes →</p><div class="rail" aria-label="Da tua lista, desliza de lado">'+railSource.map(itemHtml).join("")+"</div>"
     : "";
   let sections = "";
   const la = listaAtiva();
@@ -910,7 +877,7 @@ function render(){
     yc.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
       yc.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c));
       const el=document.getElementById("ano-"+c.dataset.ano);
-      if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+      if(el) el.scrollIntoView({behavior:"auto",block:"start"});
     }));
     sections = keys.map(k=>{
       const items = groups.get(k);
@@ -921,80 +888,66 @@ function render(){
   definirMain(rail + sections); /* clique via delegacao (1 listener, nao 267) */
 }
 
-/* ---------- deslizar do deck (padrao Utilie) ----------
-   Arrastar o dedo (ou o mouse) de lado sobre os cards largos
-   destaca o card sob o dedo (os outros apagam) e, ao soltar,
-   abre esse titulo. Toque simples continua abrindo na hora e a
-   rolagem vertical continua rolando: touch-action pan-y faz o
-   arrasto para cima/baixo virar rolagem e cancelar o deslize
-   (pointercancel); o deslize pega no arrasto de lado. */
+/* Toque simples abre o titulo (sem gesto deck). */
+let suprimirCliqueRailAte = 0;
+$("#main").addEventListener("click", e=>{
+  if(Date.now() < suprimirCliqueRailAte) return;
+  const card = e.target.closest ? e.target.closest(".item") : null;
+  if(card && card.dataset.id) openDetail(+card.dataset.id);
+});
+/* Deslize horizontal FORCADO nos trilhos (Da tua lista, hero, chips,
+   lista aberta): no WebView do Android o gesto de lado era roubado
+   pela rolagem vertical da pagina e o trilho nao andava. Agora:
+   touch-action pan-y entrega o arrasto de lado para ca, e nos
+   rolamos o trilho na mao (scrollLeft). Arrastar para cima/baixo
+   continua rolando a pagina normalmente. */
 (function(){
-  const main = $("#main");
-  let arrasto = null, suprimirCliqueAte = 0;
-  let alvoAtual = null, rafPendente = false, ultimoMove = null;
-  function marcarAlvo(card){
-    if(alvoAtual && alvoAtual!==card) alvoAtual.classList.remove("alvo");
-    alvoAtual = card;
-    if(card) card.classList.add("alvo");
-  }
-  function cardSobDedo(e){
-    const el = document.elementFromPoint(e.clientX, e.clientY);
-    const card = el && el.closest ? el.closest(".item,.hero") : null;
-    return card && main.contains(card) ? card : null;
-  }
-  main.addEventListener("click", e=>{
-    if(Date.now() < suprimirCliqueAte){ e.preventDefault(); e.stopPropagation(); return; }
-    const card = e.target.closest ? e.target.closest(".item") : null;
-    if(card && card.dataset.id) openDetail(+card.dataset.id);
-  }, true);
-  main.addEventListener("pointerdown", e=>{
-    if(e.button !== undefined && e.button !== 0) return;
-    if(e.target.closest && e.target.closest(".rail,.herowrap")) return; /* trilho: deslize nativo */
-    const card = e.target.closest ? e.target.closest(".item,.hero") : null;
-    if(!card) return;
-    arrasto = {id:e.pointerId, x0:e.clientX, y0:e.clientY, ativo:false,
-               mouse:e.pointerType==="mouse", alvo:card};
-  });
-  main.addEventListener("pointermove", e=>{
-    if(!arrasto || e.pointerId !== arrasto.id) return;
-    const dx = e.clientX - arrasto.x0, dy = e.clientY - arrasto.y0;
-    if(!arrasto.ativo){
-      const pegou = arrasto.mouse
-        ? Math.sqrt(dx*dx + dy*dy) >= 10
-        : Math.abs(dx) >= 10 && Math.abs(dx) > Math.abs(dy) * 1.15;
-      if(!pegou) return;
-      arrasto.ativo = true;
-      main.classList.add("arrastando");
-      document.body.classList.add("desliza-arrastando");
-      try{ main.setPointerCapture(e.pointerId); }catch(err){}
-      marcarAlvo(arrasto.alvo);
+  const SEL = ".rail,.herowrap,.chips,.toprow";
+  let d = null;
+  document.addEventListener("touchstart", e=>{
+    const el = e.target.closest ? e.target.closest(SEL) : null;
+    if(!el || e.touches.length!==1){ d=null; return; }
+    const t=e.touches[0];
+    d={el, x0:t.clientX, y0:t.clientY, sl0:el.scrollLeft, modo:null};
+  }, {passive:true});
+  document.addEventListener("touchmove", e=>{
+    if(!d || e.touches.length!==1) return;
+    const t=e.touches[0], dx=t.clientX-d.x0, dy=t.clientY-d.y0;
+    if(!d.modo){
+      if(Math.abs(dx)<7 && Math.abs(dy)<7) return;
+      d.modo = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if(d.modo==="x") d.el.style.scrollSnapType="none";
     }
-    e.preventDefault();
-    ultimoMove = e;
-    if(rafPendente) return;
-    rafPendente = true;
-    requestAnimationFrame(()=>{ rafPendente=false;
-      if(!arrasto || !arrasto.ativo || !ultimoMove) return;
-      const card = cardSobDedo(ultimoMove);
-      if(card && card !== arrasto.alvo){ arrasto.alvo = card; marcarAlvo(card); }
-    });
+    if(d.modo==="x"){
+      e.preventDefault(); /* nao deixa a pagina rolar junto */
+      d.el.scrollLeft = d.sl0 - dx;
+    }
+  }, {passive:false});
+  const fim=()=>{
+    if(d && d.modo==="x"){
+      suprimirCliqueRailAte = Date.now()+350;
+      d.el.style.scrollSnapType="";
+    }
+    d=null;
+  };
+  document.addEventListener("touchend", fim, {passive:true});
+  document.addEventListener("touchcancel", fim, {passive:true});
+  /* mouse (site no computador): arrastar de lado tambem rola */
+  let m=null;
+  document.addEventListener("pointerdown", e=>{
+    if(e.pointerType!=="mouse" || e.button!==0) return;
+    const el=e.target.closest ? e.target.closest(SEL) : null;
+    if(el) m={el,x0:e.clientX,sl0:el.scrollLeft,moveu:false};
   });
-  function soltar(e, cancelado){
-    if(!arrasto || e.pointerId !== arrasto.id) return;
-    const era = arrasto.ativo, alvo = arrasto.alvo;
-    arrasto = null;
-    if(!era) return;
-    marcarAlvo(null);
-    main.classList.remove("arrastando");
-    document.body.classList.remove("desliza-arrastando");
-    marcarAlvo(null);
-    /* o clique que vem logo depois do pointerup e segurado para
-       nao abrir de novo o card onde o dedo comecou */
-    suprimirCliqueAte = Date.now() + 350;
-    if(!cancelado && alvo) openDetail(+alvo.dataset.id);
-  }
-  main.addEventListener("pointerup", e=>soltar(e,false));
-  main.addEventListener("pointercancel", e=>soltar(e,true));
+  document.addEventListener("pointermove", e=>{
+    if(!m) return;
+    const dx=e.clientX-m.x0;
+    if(Math.abs(dx)>6){ m.moveu=true; m.el.style.scrollSnapType="none"; }
+    if(m.moveu){ m.el.scrollLeft=m.sl0-dx; e.preventDefault(); }
+  });
+  const fimM=()=>{ if(m&&m.moveu){ suprimirCliqueRailAte=Date.now()+350; m.el.style.scrollSnapType=""; } m=null; };
+  document.addEventListener("pointerup", fimM);
+  document.addEventListener("pointercancel", fimM);
 })();
 
 /* ---------- sheets ---------- */
@@ -1005,7 +958,13 @@ function openSheet(id){
   $("#back").classList.add("open");
   document.body.classList.add("sheet-open");
   document.querySelectorAll(".sheet").forEach(s=>s.classList.toggle("open",s.id===id));
-  const sh = document.getElementById(id); if(sh) sh.scrollTop = 0;
+  const sh = document.getElementById(id);
+  if(sh){ sh.scrollTop = 0; sh.style.transform = "";
+    if(!sh.querySelector(":scope > .sheet-grip")){
+      const grip=document.createElement("div"); grip.className="sheet-grip";
+      grip.setAttribute("aria-hidden","true"); sh.prepend(grip);
+    }
+  }
   if(!jaAberta && !voltandoHistorico){ try{ history.pushState({ozkariSheet:id},""); }catch(e){} }
 }
 function closeSheets(deHistorico){
@@ -1027,6 +986,28 @@ document.addEventListener("keydown", e=>{
   if(e.key==="Escape" && folhaAberta) closeSheets();
 });
 $("#back").addEventListener("click",()=>closeSheets());
+/* arrastar a folha para baixo (pela alca ou do topo) fecha */
+document.querySelectorAll(".sheet").forEach(sh=>{
+  let ini=null;
+  sh.addEventListener("pointerdown",e=>{
+    const grip=e.target.closest && e.target.closest(".sheet-grip");
+    if(!grip && sh.scrollTop>0) return;
+    if(e.target.closest && e.target.closest("input,select,textarea,button,a")) return;
+    ini={id:e.pointerId,y0:e.clientY,dy:0};
+  });
+  sh.addEventListener("pointermove",e=>{
+    if(!ini||e.pointerId!==ini.id) return;
+    ini.dy=e.clientY-ini.y0;
+    if(ini.dy>0 && sh.scrollTop<=0) sh.style.transform="translateY("+ini.dy+"px)";
+  });
+  const solta=e=>{
+    if(!ini||e.pointerId!==ini.id) return;
+    const dy=ini.dy; ini=null; sh.style.transform="";
+    if(dy>90) closeSheets();
+  };
+  sh.addEventListener("pointerup",solta);
+  sh.addEventListener("pointercancel",solta);
+});
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeSheets()));
 
 function openDetail(id){
@@ -1610,12 +1591,7 @@ campoBusca.addEventListener("input",e=>{
   e.target.closest(".search").classList.toggle("tem-texto", !!e.target.value);
   clearTimeout(buscaTimer); buscaTimer=setTimeout(render,70);
 });
-campoBusca.addEventListener("focus",()=>{
-  document.body.classList.add("busca-foco");
-  setTimeout(()=>{ const tb=document.querySelector(".toolbar");
-    if(tb) tb.scrollIntoView({block:"start",behavior:"smooth"}); }, 260);
-});
-campoBusca.addEventListener("blur",()=>document.body.classList.remove("busca-foco"));
+/* busca fixa no topo (sticky): focar nao rola a pagina nem esconde a navegacao */
 campoBusca.addEventListener("keydown",e=>{
   if(e.key==="Enter"){ e.preventDefault(); campoBusca.blur(); }
   if(e.key==="Escape" && campoBusca.value){ e.preventDefault(); limparBusca(); }
@@ -2167,65 +2143,6 @@ if (FB_OK && AUTH.refreshToken) {
 // Botao de baixar o APK: so no site, escondido dentro do APK.
 if (window.AndroidBridge || location.protocol === "file:") { const b=$("#apk-download"); if(b) b.remove(); }
 atualizarPausado(); /* reavalia chips/fileira ja sem o botao de baixar */
-
-/* Chips do topo deslizaveis (padrao deck do Utilie): arrastar o dedo
-   de lado sobre os chips destaca o chip sob o dedo e, ao soltar,
-   ele abre (Baixar o aplicativo). Toque simples
-   continua funcionando e a rolagem vertical nao e afetada. */
-(function(){
-  const row = document.querySelector(".toprow");
-  if(!row) return;
-  let arrasto = null, suprimirCliqueAte = 0;
-  function marcarAlvo(chip){
-    row.querySelectorAll(".mini-pill.alvo").forEach(el=>{ if(el!==chip) el.classList.remove("alvo"); });
-    if(chip) chip.classList.add("alvo");
-  }
-  function chipSobDedo(e){
-    const el = document.elementFromPoint(e.clientX, e.clientY);
-    const chip = el && el.closest ? el.closest(".mini-pill") : null;
-    return chip && row.contains(chip) ? chip : null;
-  }
-  row.addEventListener("click", e=>{
-    if(Date.now() < suprimirCliqueAte){ e.preventDefault(); e.stopPropagation(); }
-  }, true);
-  row.addEventListener("pointerdown", e=>{
-    if(e.pointerType !== "mouse") return; /* toque: rola e toca normalmente */
-    if(e.button !== undefined && e.button !== 0) return;
-    const chip = e.target.closest ? e.target.closest(".mini-pill") : null;
-    if(!chip) return;
-    arrasto = {id:e.pointerId, x0:e.clientX, y0:e.clientY, ativo:false,
-               mouse:e.pointerType==="mouse", alvo:chip};
-  });
-  row.addEventListener("pointermove", e=>{
-    if(!arrasto || e.pointerId !== arrasto.id) return;
-    const dx = e.clientX - arrasto.x0, dy = e.clientY - arrasto.y0;
-    if(!arrasto.ativo){
-      const pegou = arrasto.mouse
-        ? Math.sqrt(dx*dx + dy*dy) >= 8
-        : Math.abs(dx) >= 8 && Math.abs(dx) > Math.abs(dy) * 1.15;
-      if(!pegou) return;
-      arrasto.ativo = true;
-      row.classList.add("arrastando");
-      try{ row.setPointerCapture(e.pointerId); }catch(err){}
-      marcarAlvo(arrasto.alvo);
-    }
-    e.preventDefault();
-    const chip = chipSobDedo(e);
-    if(chip && chip !== arrasto.alvo){ arrasto.alvo = chip; marcarAlvo(chip); }
-  });
-  function soltar(e, cancelado){
-    if(!arrasto || e.pointerId !== arrasto.id) return;
-    const era = arrasto.ativo, alvo = arrasto.alvo;
-    arrasto = null;
-    if(!era) return;
-    row.classList.remove("arrastando");
-    marcarAlvo(null);
-    suprimirCliqueAte = Date.now() + 350;
-    if(!cancelado && alvo) alvo.click();
-  }
-  row.addEventListener("pointerup", e=>soltar(e,false));
-  row.addEventListener("pointercancel", e=>soltar(e,true));
-})();
 
 /* ---------- comprar / pausado / painel do dono ---------- */
 function abrirComprar(){
