@@ -1,8 +1,9 @@
-Ozkari · tracker de filmes e séries — site igual ao APK (3.7)
+Ozkari · tracker de filmes e séries — site igual ao APK (3.8)
 Visual mescla do salve isso com os layouts que o Jean mandou: barra
 preta arredondada, título gigante, limão/lavanda, vermelho de acento,
 cards ingresso numerados, painel teal/amarelo, modo noturno discreto.
-Busca sempre abre vazia (correção do link colado sozinho).
+Busca sempre abre vazia: link ou data:image/base64 de pôster que a
+restauração do navegador jogue na busca é removido na hora (3.8).
 Catálogo real: séries do TVMaze com paginação longa, filmes em alta
 e por gênero da Apple Brasil, busca por título em PT/EN; adicionar
 direto para Assistidos ou Quero ver, sem duplicar.
