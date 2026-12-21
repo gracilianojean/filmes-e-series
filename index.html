@@ -261,26 +261,206 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-tra
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ===== Layout 02 (HTML enviado pelo Jean, "Quero tudo assim") =====
+   Quadrado/editorial: bordas finas pretas, raio 2-3px, masthead
+   compacto, active-card com barra vermelha, quick actions, faixa
+   preta de status, stats em tira, cartazes plain, nav quadrada. */
+:root{--display:"Arial Narrow","Roboto Condensed",Impact,system-ui,sans-serif;--radius:3px}
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:590px;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 26px}
+.topbar{gap:8px;min-height:39px}
+.topbar .mark{gap:8px;font-size:17px;font-weight:950;letter-spacing:.08em}
+.topbar .mark svg{width:28px;height:26px;flex:none}
+.theme-btn{height:44px;padding:0 8px;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:8px;font-weight:950;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.theme-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.headbtn{min-height:44px;border-radius:0;padding:0 11px;background:transparent;font-size:9px;font-weight:950;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:430px){.theme-btn span{display:none}.theme-btn{padding:0 9px}}
+.eyebrow{margin:23px 0 4px;font-size:9px;font-weight:950;letter-spacing:.16em}
+.brand{margin:0;font-size:clamp(36px,10.2vw,54px);line-height:.88;font-weight:950;letter-spacing:-.045em;white-space:nowrap;overflow:hidden}
+.brand-sub{margin:8px 0 14px;font-family:system-ui,sans-serif;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em;text-transform:none}
+/* hero = active-card */
+.herowrap{gap:10px;margin:0 -18px;padding:2px 18px 4px}
+.hero{display:block;position:relative;text-align:left;padding:13px 22px 0 13px;border:1.5px solid var(--line);border-radius:3px;min-height:0;overflow:hidden}
+.hero::after{content:"";position:absolute;right:0;top:0;width:9px;height:100%;background:var(--red)}
+.hero .topbadges{position:static;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hbadge{background:transparent;border:0;padding:0;display:inline-flex;align-items:center;gap:6px;font-size:8px;font-weight:950;letter-spacing:.12em}
+.hbadge i{width:7px;height:7px;background:var(--red);display:inline-block}
+.hindex{font-family:var(--display);font-weight:900;font-size:13px;color:var(--red)}
+.hero .hinfo{display:block;padding:0}
+.hero .htype{display:block;margin-top:15px;font-size:8px;font-weight:950;letter-spacing:.14em;text-transform:uppercase}
+.hero .ht{display:block;max-width:calc(100% - 52px);margin:2px 0 8px;font-size:clamp(25px,7.5vw,37px);line-height:.9;font-weight:950;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero .halt{display:block;font-size:11px;font-weight:700;color:#3D362B;margin:-4px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero .hbottom{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding-bottom:12px}
+.hero .hrating{display:block;font-size:10px;font-weight:900}
+.hero .haction{display:block;font-size:8px;font-weight:950;letter-spacing:.12em;text-transform:uppercase;margin-top:5px}
+.arrow-box{width:50px;height:44px;flex:none;background:var(--red);color:#fff;border:1px solid var(--ink);display:grid;place-items:center}
+.arrow-box svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:square}
+.meta-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -22px 0 -13px;background:var(--paper);border-top:1px solid var(--line)}
+.meta-cell{min-width:0;padding:7px 8px;border-right:1px solid var(--line);text-align:left}
+.meta-cell:last-child{border-right:0}
+.meta-label{display:block;font-size:7px;font-weight:950;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.meta-value{display:block;margin-top:2px;font-family:var(--display);font-weight:900;font-size:13px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.herodots{margin-top:8px}.herodots i{width:14px;height:3px;border-radius:0}
+/* quick actions */
+.quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 11px}
+.quick{min-width:0;min-height:90px;border:1px solid var(--line);border-radius:2px;padding:7px 7px 8px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;color:var(--ink)}
+.quick:nth-child(1){background:var(--paper)}.quick:nth-child(2){background:var(--peach)}
+.quick:nth-child(3){background:var(--butter)}.quick:nth-child(4){background:var(--teal)}
+.quick-top{display:flex;width:100%;justify-content:space-between;align-items:center;font-family:var(--display);font-weight:900;font-size:9px;color:var(--muted)}
+.quick-top svg{width:12px;height:12px;fill:none;stroke:var(--ink);stroke-width:2}
+.quick-name{display:block;font-family:var(--display);font-weight:950;font-size:clamp(10px,2.6vw,13px);line-height:.95;text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+.quick-caption{display:block;margin-top:4px;font-size:7px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* conta = faixa preta de status */
+.accountbar{display:flex;align-items:center;gap:9px;min-height:54px;margin-top:0;padding:8px 8px 8px 11px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:0}
+.status-mark{width:22px;height:22px;flex:none;border:1px solid var(--red);display:grid;place-items:center;color:var(--red);font-family:var(--display);font-weight:950;font-size:13px}
+.accountbar #account-status{flex:1;font-family:var(--display);font-weight:950;font-size:15px;letter-spacing:.03em;text-transform:uppercase;color:var(--paper)}
+.accountbar #account-status b{color:var(--paper)}
+.accountbar .account-btn{min-height:44px;border-radius:0;padding:10px 18px;font-size:11px;font-weight:950;letter-spacing:.08em;text-transform:uppercase}
+.verify-notice{border-radius:3px;margin-top:8px}
+.verify-notice strong{font-size:19px}
+/* stats em tira */
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:7px;border:1px solid var(--line);background:var(--paper)}
+.counts .stat{border:0;border-right:1px solid var(--line);border-radius:0;background:transparent!important;padding:7px 8px 8px;min-width:0}
+.counts .stat:last-child{border-right:0}
+.counts .stat span{margin:0;font-size:7px;font-weight:950;letter-spacing:.1em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.counts .stat b{margin-top:3px;font-size:22px;line-height:.9;font-weight:950;letter-spacing:-.03em}
+/* pilulas do topo / filtros quadrados */
+.toprow{margin:12px -18px 0;padding:2px 18px 4px}
+.mini-pill{border-radius:0;padding:8px 12px;font-size:10px;font-weight:950;letter-spacing:.06em;text-transform:uppercase}
+.toggle{gap:6px;border:0;border-radius:0;padding:0;margin:14px 0 0;overflow-x:auto;scrollbar-width:none}
+.toggle::-webkit-scrollbar{display:none}
+.toggle button{flex:1 0 auto;min-height:44px;border:1px solid var(--line);border-radius:0;padding:5px 12px;background:transparent;color:var(--ink);font-family:system-ui,sans-serif;font-size:9px;font-weight:950;letter-spacing:.08em}
+.toggle button.on{background:var(--red);border-color:var(--red);color:#fff}
+.toggle button .fcount{color:inherit;opacity:.75}
+.toolbar{margin:10px -18px 6px;padding:8px 18px;border-bottom:0}
+.search input{min-height:48px;border-radius:0;background:var(--paper);padding:10px 48px 10px 36px;font-size:16px}
+.search svg{left:11px}
+.search-clear{right:4px;border-radius:0;background:var(--butter);width:40px;height:40px}
+.chips{margin:2px -18px 4px;padding:2px 18px 6px;gap:6px}
+.chip{min-height:40px;border-radius:0;padding:6px 11px;font-size:10px;font-weight:950;letter-spacing:.07em;text-transform:uppercase}
+.chip.year{font-size:13px}
+.hint-line{font-size:10px;font-weight:700}
+/* secoes */
+.railhead{margin:20px 0 8px;align-items:baseline}
+.railhead h2{font-size:19px;font-weight:950;letter-spacing:-.02em}
+.railhead .n,.yearhead .n{background:transparent;color:var(--muted);border-radius:0;padding:0;font-size:8px;font-weight:900;letter-spacing:.07em;text-transform:uppercase}
+.yearhead{margin:22px 0 9px;scroll-margin-top:76px}
+.yearhead h2{font-size:24px;font-weight:950;letter-spacing:-.02em}
+.yearhead::after{background:var(--line);opacity:1}
+.rail-hint{font-size:10px;margin:-2px 0 7px}
+/* cartazes plain (poster-card da previa) */
+.rail{gap:9px;margin:0 -18px;padding:2px 18px 10px;scroll-padding-left:18px}
+.rail .item{flex:0 0 104px}
+.rail-list .item{flex-basis:min(118px,34vw)}
+.grid{gap:12px 9px}
+.item{background:transparent!important;border:0;border-radius:0;padding:0;overflow:visible}
+.item .poster{border:1px solid var(--line);border-radius:0;object-position:center 25%}
+.item .noimg{border-radius:0;background:var(--paper);font-size:12px}
+.item .info{padding:5px 0 0;gap:1px}
+.item .t{font-size:11px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.item .alt{font-size:9.5px;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.item .meta{font-size:9px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--muted);margin-top:1px}
+.item .badge-top{top:4px;left:4px;background:var(--red);border:0;color:#fff;border-radius:0;padding:3px 5px;font-size:6.5px;font-weight:950;letter-spacing:.06em}
+.empty{border-radius:0;padding:20px 10px;font-size:12px;background:var(--paper)}
+/* botoes / inputs quadrados */
+.btn{border-radius:0;font-size:11px;font-weight:950;letter-spacing:.07em;text-transform:uppercase;padding:12px 16px}
+.btn.block{padding:14px}
+input,select,textarea{border-radius:0;background:var(--paper);padding:10px 11px}
+label{font-size:8px;font-weight:950;letter-spacing:.1em;margin:14px 0 5px}
+.hint{font-size:11.5px}
+/* nav inferior quadrada, ativo preto */
+.bottomnav{left:50%;right:auto;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));width:min(554px,calc(100% - 22px))}
+.bottomnav .inner{max-width:none;background:var(--paper);border:1px solid var(--line);border-radius:0;padding:4px;gap:3px;box-shadow:0 5px 16px rgba(20,18,16,.13)}
+.bottomnav button{min-height:52px;border-radius:0;padding:6px 1px;font-size:7.5px;font-weight:950;letter-spacing:.08em;color:var(--muted);gap:3px}
+.bottomnav button svg{width:16px;height:16px}
+.bottomnav button.on{background:var(--ink);color:var(--paper)}
+.bottomnav button.on svg{stroke:var(--butter)}
+/* folhas quadradas */
+.sheet{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);border-radius:0;max-height:90dvh;padding:19px 16px calc(19px + env(safe-area-inset-bottom))}
+@media(min-width:640px){.sheet{width:min(540px,calc(100% - 20px));bottom:18px;border-radius:0}}
+.sheet h2{font-size:27px;font-weight:950;letter-spacing:-.02em;margin:2px 42px 5px 0}
+.sheet .sub{font-size:12px}
+.sheet-grip{width:38px;height:4px;border-radius:0;background:rgba(20,18,16,.35);margin:0 auto 12px}
+.close{top:10px;right:10px;width:40px;height:40px;border-radius:0;background:var(--paper);font-weight:900}
+#sheet-detail{padding:0 0 calc(19px + env(safe-area-inset-bottom))}
+.detail-hero{display:grid;grid-template-columns:95px minmax(0,1fr);gap:12px;background:transparent;padding:19px 16px 4px;align-items:start}
+.detail-hero img{width:95px;height:auto;aspect-ratio:2/3;border:1px solid var(--line);object-position:center 25%}
+.detail-hero .noimg{width:95px;aspect-ratio:2/3}
+.detail-hero .shade{display:none}
+.detail-hero .dinfo{position:static;padding-top:2px}
+.detail-hero h2{font-size:27px;margin:0}
+.detail-hero .sub{font-size:12px;margin-top:3px}
+.detail-hero .dchips{margin-top:9px;gap:5px}
+.badge{border-radius:0;padding:4px 8px;font-size:9px;font-weight:950;letter-spacing:.06em;text-transform:uppercase}
+.detail-body{padding:4px 16px 0}
+.dsec h3{font-size:19px;font-weight:950}
+.cand{border-radius:0;background:var(--paper);padding:7px}
+.cand img{border-radius:0;border:1px solid var(--line)}
+.poster-prev{border-radius:0}
+.sug{border-radius:3px;border:1.5px solid var(--line);position:relative;overflow:hidden;padding:12px 20px 12px 12px}
+.sug::after{content:"";position:absolute;right:0;top:0;width:8px;height:100%;background:var(--red)}
+.sug img{border-radius:0;border:1px solid var(--line);width:72px}
+.sug .st{font-size:20px;font-weight:950}
+.oferta{border-radius:0;background:var(--paper)}
+.oferta img{border-radius:0}
+.listcard{border-radius:3px;border:1.5px solid var(--line);position:relative;overflow:hidden;padding:15px 24px 15px 14px}
+.listcard::after{content:"";position:absolute;right:0;top:0;width:8px;height:100%;background:var(--red)}
+.listcard .n{background:transparent;color:var(--ink);border-radius:0;font-family:var(--display);font-size:17px}
+.comprar-qr{border-radius:0}
+.pix-chave{border-radius:0;background:var(--paper)}
+.admin-sub{border-radius:0;background:var(--paper)}
+.loginbar{border-radius:0;background:var(--paper);padding:8px 8px 8px 12px}
+.toast{border-radius:0;bottom:calc(76px + env(safe-area-inset-bottom,0px));font-size:11px;padding:10px 14px}
+/* modo escuro da previa */
+:root[data-theme="dark"]{color-scheme:dark;--bg:#151716;--paper:#202321;--card:#202321;--card2:#2A2E2B;--ink:#F4F0E7;--muted:#B8B2A7;--faint:#AAA397;--red:#F06458;--teal:#365B55;--peach:#684C3F;--butter:#66572F;--line:#8A877F}
+:root[data-theme="dark"] .hero .halt,:root[data-theme="dark"] .sug .salt,:root[data-theme="dark"] .sug .smeta,:root[data-theme="dark"] .sug .sreason,:root[data-theme="dark"] .verify-notice p{color:#D5CFC3}
+:root[data-theme="dark"] .accountbar{background:#0F1110;border-color:#77736A}
+:root[data-theme="dark"] .quick:nth-child(1){background:#202321}
+:root[data-theme="dark"] .quick:nth-child(2){background:#563C33}
+:root[data-theme="dark"] .quick:nth-child(3){background:#554821}
+:root[data-theme="dark"] .quick:nth-child(4){background:#294640}
+:root[data-theme="dark"] .search-clear{background:var(--butter);color:var(--ink)}
+:root[data-theme="dark"] .bottomnav button.on{background:#F4F0E7;color:#151716}
+:root[data-theme="dark"] .bottomnav button.on svg{stroke:var(--red)}
+:root[data-theme="dark"] .sheet-grip{background:rgba(244,240,231,.4)}
+:root[data-theme="dark"] .toast{background:#F4F0E7;color:#151716}
+/* correcoes pos-preview */
+html,body{overflow-x:hidden}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:640px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.item{min-width:0;max-width:100%}
+.item .poster{max-width:100%}
+.herowrap{margin:0;padding:2px 0 4px}
+.bottomnav{left:11px;right:11px;width:auto;max-width:554px;margin:0 auto;transform:none}
+.quick-name{line-height:1.12;padding-top:2px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="pillhead">
     <div class="topbar">
-      <span class="mark"><i aria-hidden="true">▶</i>Ozkari</span>
+      <span class="mark"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M5 8.2 8.2 2.7l5.1 3-3.2 5.5zM14.3 8.2l3.2-5.5 5.1 3-3.2 5.5zM23.5 8.2l3.2-5.5 4.7 2.8-3.2 5.5z" fill="#C1271B" stroke="#141210" stroke-width="1.2"/><rect x="3.5" y="10" width="27" height="17" rx="2" fill="#8FB3AB" stroke="#141210" stroke-width="1.5"/><path d="M8 15h18M8 19h8" stroke="#141210" stroke-width="1.4" stroke-linecap="square"/><path d="M22 21.5h4" stroke="#C1271B" stroke-width="2.4"/></svg>Ozkari</span>
       <span class="spacer"></span>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Alternar para modo escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.6 8.6 0 0 1 8.7 3.8a8.7 8.7 0 1 0 11.5 11.5Z"/></svg><span>Modo escuro</span></button>
       <button class="headbtn" id="btn-dados" aria-label="Dados: conta, importar e exportar">Dados</button>
     </div>
-    <div class="eyebrow">Tracker · tua biblioteca</div>
-    <div class="brand">Ozkari</div>
-    <div class="brand-sub">Filmes e séries</div>
-    <div class="redrule" aria-hidden="true"></div>
-    <div class="counts" id="counts"></div>
+    <div class="eyebrow">Teu acervo, em um só lugar</div>
+    <h1 class="brand">Diário de filmes</h1>
+    <p class="brand-sub">Filmes, séries e sessões que ficam contigo.</p>
   </header>
+  <div id="hero-wrap"></div>
+  <div class="quick-actions" aria-label="Atalhos">
+    <button class="quick" data-quick="watched" type="button"><span class="quick-top">01 <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span><span class="quick-name">Assistidos</span><span class="quick-caption">Ver diário</span></span></button>
+    <button class="quick" data-quick="watchlist" type="button"><span class="quick-top">02 <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span><span class="quick-name">Quero ver</span><span class="quick-caption">Abrir lista</span></span></button>
+    <button class="quick" data-quick="filme" type="button"><span class="quick-top">03 <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span><span class="quick-name">Filmes</span><span class="quick-caption">Explorar títulos</span></span></button>
+    <button class="quick" data-quick="serie" type="button"><span class="quick-top">04 <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span><span class="quick-name">Séries</span><span class="quick-caption">Explorar títulos</span></span></button>
+  </div>
   <div class="accountbar" id="accountbar">
-    <span id="account-status">Sem login</span>
+    <span class="status-mark" aria-hidden="true">O</span><span id="account-status">Sem login</span>
     <button class="btn account-btn" id="btn-account" type="button">Entrar</button>
   </div>
+  <div class="counts" id="counts"></div>
   <div class="verify-notice" id="verify-notice" hidden>
     <strong>Confirma teu e-mail pra tua biblioteca aparecer</strong>
     <p>Enviámos um link de confirmação para o teu e-mail. Abre o link e depois toca em “Já confirmei”. Sem confirmar, a tua biblioteca não baixa da conta e aparece vazia aqui.</p>
@@ -300,7 +480,6 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-tra
     <button data-kind="filme">Filmes <span class="fcount" data-fc="filme"></span></button>
     <button data-kind="serie">Séries <span class="fcount" data-fc="serie"></span></button>
   </div>
-  <div id="hero-wrap"></div>
   <div class="toolbar">
     <div class="search">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -518,26 +697,27 @@ function itemHtml(t,i){
   const meta = [(t.release_year||""),(t.kind==="serie"?"Série":"Filme")].filter(Boolean).join(" · ");
   return '<button class="item" data-id="'+t.id+'" aria-label="'+esc(t.title)+(alt?" / "+esc(alt):"")+'">'+poster+
     '<span class="shade"></span>'+
-    (t.rating?"":'<span class="badge-top">'+(t.status==="watched"?"Assistido":"Quero ver")+'</span>')+
-    (t.rating?'<span class="badge-rate">★ '+String(t.rating).replace(".",",")+'</span>':"")+
+    '<span class="badge-top">'+(t.status==="watched"?"Visto":"Quero ver")+'</span>'+
     '<span class="info"><span class="t">'+esc(t.title)+'</span>'+
     (alt?'<span class="alt">'+esc(alt)+'</span>':"")+
     '<span class="meta">'+esc(meta)+(t.rating?" "+stars(t.rating):"")+'</span></span></button>';
 }
-function heroHtml(t, rotulo, primeiro){
+function heroHtml(t, rotulo, idx){
   if(!t) return "";
   const alt = displayAlt(t);
-  const chips = [t.release_year, t.kind==="serie"?"Série":"Filme",
-    t.group_year?("Visto em "+t.group_year):null].filter(Boolean)
-    .map(c=>'<span class="hchip">'+esc(c)+'</span>').join("") +
-    (t.rating?'<span class="hchip">'+stars(t.rating)+'</span>':"");
+  const tipo = t.kind==="serie"?"Série":"Filme";
+  const nota = t.rating ? String(t.rating).replace(".",",")+" / 5" : "—";
   return '<button class="hero item-hero" data-id="'+t.id+'" aria-label="'+esc(t.title)+(alt?" / "+esc(alt):"")+'">'+
-    (t.poster_url?'<img class="bg" draggable="false" '+(primeiro?'fetchpriority="high"':'loading="lazy"')+' decoding="async" src="'+esc(t.poster_url)+'" alt="Pôster de '+esc(t.title)+'">':'<div class="noimg" style="height:340px">Sem pôster</div>')+
-    '<span class="shade"></span>'+
-    '<span class="topbadges"><span class="hbadge">'+esc(rotulo||"▶ Destaque")+'</span><span class="hbadge blue">'+(t.status==="watched"?"Assistido":"Quero ver")+'</span></span>'+
-    '<span class="hinfo"><span class="ht">'+esc(t.title)+'</span>'+
-    (alt?'<div class="halt">'+esc(alt)+'</div>':"")+
-    '<span class="hchips">'+chips+'</span></span></button>';
+    '<span class="topbadges"><span class="hbadge"><i></i>'+esc((rotulo||"Destaque").replace("▶ ",""))+'</span><span class="hindex">0'+((idx||0)+1)+'</span></span>'+
+    '<span class="hinfo"><span class="htype">'+tipo+(t.release_year?" · "+t.release_year:"")+'</span>'+
+    '<span class="ht">'+esc(t.title)+'</span>'+
+    (alt?'<span class="halt">'+esc(alt)+'</span>':"")+
+    '<span class="hbottom"><span><span class="hrating">'+(t.rating?stars(t.rating)+" "+nota:"Sem nota")+'</span>'+
+    '<span class="haction">Abrir registro do diário</span></span>'+
+    '<span class="arrow-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></svg></span></span></span>'+
+    '<span class="meta-strip"><span class="meta-cell"><span class="meta-label">Tipo</span><span class="meta-value">'+tipo+'</span></span>'+
+    '<span class="meta-cell"><span class="meta-label">Ano</span><span class="meta-value">'+(t.release_year||"—")+'</span></span>'+
+    '<span class="meta-cell"><span class="meta-label">Nota</span><span class="meta-value">'+nota+'</span></span></span></button>';
 }
 /* ---------- sugestoes baseadas no que assistiu ----------
    Fonte real, sem chave: Wikidata (diretor/genero dos assistidos
@@ -782,9 +962,9 @@ function render(){
   const q = titles.filter(t=>t.status==="watchlist").length;
   const seriesVistas = titles.filter(t=>t.status==="watched"&&t.kind==="serie").length;
   $("#counts").innerHTML =
-    '<div class="stat"><b>'+w+'</b><span>Assistidos</span></div>'+
-    '<div class="stat"><b>'+q+'</b><span>Por ver</span></div>'+
-    '<div class="stat"><b>'+seriesVistas+'</b><span>Séries vistas</span></div>';
+    '<div class="stat"><span>No acervo</span><b>'+titles.length+'</b></div>'+
+    '<div class="stat"><span>Assistidos</span><b>'+w+'</b></div>'+
+    '<div class="stat"><span>Quero ver</span><b>'+q+'</b></div>';
   const baseContagem = listaAtiva() ? titles.filter(t=>listaAtiva().titleIds.includes(t.id))
     : titles.filter(t=>t.status===(tab==="watchlist"?"watchlist":"watched"));
   document.querySelectorAll("[data-fc]").forEach(el=>{
@@ -837,7 +1017,7 @@ function render(){
     const slides = [];
     if(ultimaSerie) slides.push({t:ultimaSerie, rotulo:"▶ Última série vista"});
     for(const t of recentes){ if(slides.length>=5) break; if(!slides.some(x=>x.t.id===t.id)) slides.push({t, rotulo:"▶ Destaque"}); }
-    definirHero('<div class="herowrap" id="herowrap">'+slides.map((x,i)=>heroHtml(x.t,x.rotulo,i===0)).join("")+'</div>'+
+    definirHero('<div class="herowrap" id="herowrap">'+slides.map((x,i)=>heroHtml(x.t,x.rotulo,i)).join("")+'</div>'+
       '<div class="herodots" id="herodots">'+slides.map((_,i)=>'<i'+(i===0?' class="on"':'')+'></i>').join("")+'</div>');
   } else definirHero("");
   const railSource = titles.filter(t=>t.status!==tab && (kindFilter==="todos"||t.kind===kindFilter) && t.poster_url).slice(0,12);
@@ -2205,6 +2385,36 @@ $("#admin-refresh").addEventListener("click", carregarAssinantes);
 $("#btn-dados").addEventListener("click", ()=>{ if(ehDonoVerificado()) carregarAssinantes(); });
 
 render();
+</script>
+
+<script>
+/* Modo escuro da previa (layout 02): claro e o padrao */
+(function(){
+  var btn=document.getElementById("theme-btn"); if(!btn) return;
+  function aplicar(t){
+    if(t==="dark") document.documentElement.dataset.theme="dark";
+    else delete document.documentElement.dataset.theme;
+    btn.querySelector("span").textContent = t==="dark" ? "Modo claro" : "Modo escuro";
+    btn.setAttribute("aria-label", t==="dark" ? "Alternar para modo claro" : "Alternar para modo escuro");
+    try{ localStorage.setItem("ozkari-tema",t); }catch(e){}
+  }
+  var inicial="light";
+  try{ if(localStorage.getItem("ozkari-tema")==="dark") inicial="dark"; }catch(e){}
+  aplicar(inicial);
+  btn.addEventListener("click",function(){
+    aplicar(document.documentElement.dataset.theme==="dark" ? "light" : "dark");
+  });
+  /* atalhos rapidos da previa */
+  document.querySelectorAll("[data-quick]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var q=b.dataset.quick;
+      if(q==="watched") document.getElementById("tab-watched").click();
+      else if(q==="watchlist") document.getElementById("tab-watchlist").click();
+      else { var f=document.querySelector('[data-kind="'+q+'"]'); if(f) f.click(); }
+      window.scrollTo(0,0);
+    });
+  });
+})();
 </script>
 </body>
 </html>
