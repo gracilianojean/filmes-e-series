@@ -159,9 +159,10 @@ body.desliza-arrastando{cursor:grabbing}
 .toggle{animation:rise .5s .06s cubic-bezier(.22,1,.36,1) both}
 .toolbar{animation:rise .5s .1s cubic-bezier(.22,1,.36,1) both}
 .chips{animation:rise .5s .14s cubic-bezier(.22,1,.36,1) both}
-.hero{animation:heroIn .55s cubic-bezier(.22,1,.36,1) both}
-.yearhead,.railhead{animation:fadeIn .45s both}
-.item{animation:rise .45s cubic-bezier(.22,1,.36,1) backwards;transition:transform .16s ease,opacity .16s ease,outline-color .16s ease}
+#main.animar .hero{animation:heroIn .55s cubic-bezier(.22,1,.36,1) both}
+#main.animar .yearhead,#main.animar .railhead{animation:fadeIn .45s both}
+.item{transition:transform .16s ease,opacity .16s ease,outline-color .16s ease}
+#main.animar .item{animation:rise .45s cubic-bezier(.22,1,.36,1) backwards}
 .item:active{transform:scale(.97)}
 .item .poster{transition:transform .3s ease}
 .btn,.bottomnav button,.iconbtn{transition:background .15s ease,color .15s ease,transform .12s ease,opacity .15s ease}
@@ -186,9 +187,9 @@ body.desliza-arrastando{cursor:grabbing}
 .toprow.arrastando .mini-pill{opacity:.6}
 .toprow.arrastando .mini-pill.alvo{opacity:1;transform:scale(1.1);background:var(--blue-deep);color:#fff;outline:2px solid var(--blue);outline-offset:1px}
 .mini-pill:focus-visible{outline:2px solid var(--blue-btn);outline-offset:2px}
-.apkdl svg{stroke:var(--blue);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:apkBob 1.6s ease-in-out infinite}
+.apkdl svg{stroke:var(--blue);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
+.apkdl:active svg{transform:translateY(1.5px)}
 .apoie-btn svg{color:var(--blue);fill:currentColor}
-@keyframes apkBob{0%,100%{transform:translateY(0)}50%{transform:translateY(1.5px)}}
 /* Apoie o projeto (mesma apresentacao do Utilie, cores azul/preto) */
 .apoie-card{text-align:center}
 .apoie-card .hint{max-width:340px;margin:6px auto 14px}
@@ -198,7 +199,8 @@ body.desliza-arrastando{cursor:grabbing}
 .apoie-acoes{display:flex;gap:8px}
 .apoie-acoes .btn{flex:1;padding:11px 6px;font-size:13.5px}
 .suglist{display:flex;flex-direction:column;gap:12px;margin-top:14px}
-.sug{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;animation:rise .45s cubic-bezier(.22,1,.36,1) backwards}
+.sug{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+#main.animar .sug{animation:rise .45s cubic-bezier(.22,1,.36,1) backwards}
 .sug img{width:86px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;background:var(--card2);flex:none}
 .sug .sinfo{flex:1;min-width:0;display:flex;flex-direction:column}
 .sug .st{font-size:17px;font-weight:800;line-height:1.2}
@@ -383,8 +385,13 @@ const listaAtiva = () => lists.find(l=>l.id===activeListId) || null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
-function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(titles));
-  localStorage.setItem("filmes-series-lists", JSON.stringify(lists)); }catch(e){} agendarSync(); }
+function save(semAgendarSync){ try{ localStorage.setItem(LS_KEY, JSON.stringify(titles));
+  localStorage.setItem("filmes-series-lists", JSON.stringify(lists)); }catch(e){}
+  /* semAgendarSync: usado ao juntar a biblioteca da conta, senao
+     sincronizar -> juntar -> save -> agendarSync -> sincronizar
+     vira um ciclo infinito que redesenha a pagina a cada poucos
+     segundos (o "site fica piscando" de 2026-12-21). */
+  if(!semAgendarSync) agendarSync(); }
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2600); }
 function stars(r){
   if(!r) return "";
@@ -403,7 +410,7 @@ function visible(){
 function itemHtml(t,i){
   const alt = displayAlt(t);
   const poster = t.poster_url
-    ? '<img class="poster" loading="lazy" draggable="false" src="'+esc(t.poster_url)+'" alt="Pôster de '+esc(t.title)+'" onerror="this.outerHTML=\'<div class=noimg>Sem pôster</div>\'">'
+    ? '<img class="poster" loading="lazy" decoding="async" draggable="false" src="'+esc(t.poster_url)+'" alt="Pôster de '+esc(t.title)+'" onerror="this.outerHTML=\'<div class=noimg>Sem pôster</div>\'">'
     : '<div class="noimg">Sem pôster</div>';
   const meta = [(t.release_year||""),(t.kind==="serie"?"Série":"Filme")].filter(Boolean).join(" · ");
   return '<button class="item" style="animation-delay:'+Math.min((i||0)*28,420)+'ms" data-id="'+t.id+'" aria-label="'+esc(t.title)+(alt?" / "+esc(alt):"")+'">'+poster+
@@ -574,9 +581,9 @@ function renderSugestoes(){
     '<button class="btn ghost" id="sug-refresh" style="padding:7px 13px;font-size:13px">Atualizar</button></div>'+
     '<p class="hint-line">Baseadas nos filmes e séries que você assistiu e avaliou bem. Só títulos que ainda não estão na sua biblioteca.</p>';
   if(sugestoesCarregando){
-    main.innerHTML = cabeca+'<div class="empty">Procurando indicações a partir do que você assistiu…</div>';
+    definirMain(cabeca+'<div class="empty">Procurando indicações a partir do que você assistiu…</div>');
   } else if(sugestoesErro){
-    main.innerHTML = cabeca+'<div class="empty">Não consegui buscar indicações agora (precisa de internet).<br><br><button class="btn" id="sug-retry">Tentar de novo</button></div>';
+    definirMain(cabeca+'<div class="empty">Não consegui buscar indicações agora (precisa de internet).<br><br><button class="btn" id="sug-retry">Tentar de novo</button></div>');
   } else {
     const naBiblioteca = new Set();
     titles.forEach(t=>{ naBiblioteca.add(norm(t.title)); if(t.alt_title) naBiblioteca.add(norm(t.alt_title)); });
@@ -584,7 +591,7 @@ function renderSugestoes(){
       !naBiblioteca.has(norm(c.title)) &&
       (kindFilter==="todos"||c.kind===kindFilter) &&
       (!query || norm(c.title).includes(query) || norm(c.alt_title).includes(query)));
-    main.innerHTML = cabeca + (lista.length ? '<div class="suglist">'+lista.map((c,i)=>
+    const mudouMain = definirMain(cabeca + (lista.length ? '<div class="suglist">'+lista.map((c,i)=>
       '<article class="sug" style="animation-delay:'+Math.min(i*35,420)+'ms">'+
       '<img src="'+esc(c.poster_url)+'" alt="Pôster de '+esc(c.title)+'" loading="lazy" onerror="this.style.visibility=\'hidden\'">'+
       '<div class="sinfo"><div class="st">'+esc(c.title)+'</div>'+
@@ -593,8 +600,8 @@ function renderSugestoes(){
       '<div class="sreason">Porque você assistiu <b>'+esc(c.seedTitle)+'</b>'+(c.mesmoDiretor?" · mesmo diretor":"")+'</div>'+
       '<button class="btn sug-add" data-i="'+i+'">+ Quero ver</button></div></article>'
     ).join("")+"</div>"
-    : '<div class="empty">Nenhuma indicação nova por aqui. Avalie mais filmes assistidos e toque em Atualizar.</div>');
-    main.querySelectorAll(".sug-add").forEach(btn=>btn.addEventListener("click",()=>{
+    : '<div class="empty">Nenhuma indicação nova por aqui. Avalie mais filmes assistidos e toque em Atualizar.</div>'));
+    if(mudouMain) main.querySelectorAll(".sug-add").forEach(btn=>btn.addEventListener("click",()=>{
       const c = lista[+btn.dataset.i]; if(!c) return;
       const novoId = titles.reduce((m,t)=>Math.max(m,t.id||0),0)+1;
       titles.unshift({id:novoId, title:c.title, alt_title:c.alt_title||"", kind:c.kind,
@@ -604,10 +611,10 @@ function renderSugestoes(){
       save(); render(); toast("“"+c.title+"” entrou no Quero ver");
     }));
   }
-  const ligar = id => { const el=$(id); if(el) el.addEventListener("click",()=>{
+  const ligar = id => { const el=$(id); if(el && !el.dataset.ligado){ el.dataset.ligado="1"; el.addEventListener("click",()=>{
     try{ localStorage.removeItem("filmes-series-sugestoes"); }catch(e){}
     sugestoes=null; carregarSugestoes();
-  }); };
+  }); } };
   ligar("#sug-refresh"); ligar("#sug-retry");
 }
 async function carregarSugestoes(){
@@ -617,9 +624,20 @@ async function carregarSugestoes(){
   try{ sugestoes = await gerarSugestoes(); }
   catch(e){ sugestoesErro = String(e&&e.message||e); }
   sugestoesCarregando = false;
-  if(tab==="sugestoes") renderSugestoes();
+  if(tab==="sugestoes"){ animarProximoRender = true; renderSugestoes(); }
 }
 
+let animarProximoRender = true; /* so na abertura e ao trocar de aba */
+let ultimoMainHtml = null;
+function definirMain(html){
+  const main = $("#main");
+  main.classList.toggle("animar", animarProximoRender);
+  animarProximoRender = false;
+  if(html === ultimoMainHtml) return false;
+  ultimoMainHtml = html;
+  main.innerHTML = html;
+  return true;
+}
 function render(){
   const w = titles.filter(t=>t.status==="watched").length;
   const q = titles.filter(t=>t.status==="watchlist").length;
@@ -632,7 +650,7 @@ function render(){
   const list = visible();
   const main = $("#main");
   const yc = $("#yearchips");
-  if(!list.length){ yc.style.display="none"; main.innerHTML='<div class="empty">Nenhum título aqui ainda.</div>'; return; }
+  if(!list.length){ yc.style.display="none"; definirMain('<div class="empty">Nenhum título aqui ainda.</div>'); return; }
   const hero = list.find(t=>t.poster_url) || list[0];
   const railSource = titles.filter(t=>t.status!==tab && (kindFilter==="todos"||t.kind===kindFilter) && t.poster_url).slice(0,12);
   const rail = railSource.length
@@ -676,8 +694,8 @@ function render(){
       return '<div class="yearhead" id="ano-'+k+'"><h2>'+label+'</h2><span class="n">'+items.length+'</span></div><div class="grid">'+items.map(itemHtml).join("")+"</div>";
     }).join("");
   }
-  main.innerHTML = heroHtml(hero) + rail + sections;
-  main.querySelectorAll(".item,.hero").forEach(el=>el.addEventListener("click",()=>openDetail(+el.dataset.id)));
+  if(definirMain(heroHtml(hero) + rail + sections))
+    main.querySelectorAll(".item,.hero").forEach(el=>el.addEventListener("click",()=>openDetail(+el.dataset.id)));
 }
 
 /* ---------- deslizar do deck (padrao Utilie) ----------
@@ -1193,7 +1211,7 @@ function normalizeImported(o){
     poster_url: o.poster_url && !String(o.poster_url).startsWith("./blobs") ? String(o.poster_url) : null
   };
 }
-function importList(list){
+function importList(list, silencioso){
   let added=0, updated=0;
   const key=t=>norm(t.title)+"|"+(t.release_year||"");
   const byKey=new Map(titles.map(t=>[key(t),t]));
@@ -1211,7 +1229,7 @@ function importList(list){
     } else { fresh.push(inc); byKey.set(key(inc),inc); added++; }
   }
   titles = fresh.concat(titles);
-  save(); render();
+  if(silencioso) save(true); else { save(); render(); }
   return {added,updated};
 }
 $("#btn-dados").addEventListener("click",()=>openSheet("sheet-dados"));
@@ -1260,15 +1278,17 @@ $("#btn-reset").addEventListener("click",()=>{
 });
 
 /* ---------- navegação ---------- */
-$("#tab-watched").addEventListener("click",()=>{tab="watched";activeListId=null;render();window.scrollTo(0,0);});
-$("#tab-watchlist").addEventListener("click",()=>{tab="watchlist";activeListId=null;render();window.scrollTo(0,0);});
-$("#tab-sugestoes").addEventListener("click",()=>{tab="sugestoes";activeListId=null;render();window.scrollTo(0,0);if(!sugestoes)carregarSugestoes();});
+$("#tab-watched").addEventListener("click",()=>{tab="watched";activeListId=null;animarProximoRender=true;render();window.scrollTo(0,0);});
+$("#tab-watchlist").addEventListener("click",()=>{tab="watchlist";activeListId=null;animarProximoRender=true;render();window.scrollTo(0,0);});
+$("#tab-sugestoes").addEventListener("click",()=>{tab="sugestoes";activeListId=null;animarProximoRender=true;render();window.scrollTo(0,0);if(!sugestoes)carregarSugestoes();});
 $("#chips").querySelectorAll("button").forEach(c=>c.addEventListener("click",()=>{
   kindFilter=c.dataset.kind;
   $("#chips").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===c));
-  render();
+  animarProximoRender=true; render();
 }));
-$("#search").addEventListener("input",e=>{query=norm(e.target.value);render();});
+let buscaTimer = null;
+$("#search").addEventListener("input",e=>{ query=norm(e.target.value);
+  clearTimeout(buscaTimer); buscaTimer=setTimeout(render,120); });
 
 
 
@@ -1338,7 +1358,7 @@ function desenharResultadosLista(q){
   }));
 }
 $("#listadd-q").addEventListener("input", e=>desenharResultadosLista(e.target.value));
-function juntarListasImportadas(listasImp, titulosImp){
+function juntarListasImportadas(listasImp, titulosImp, silencioso){
   /* listas do arquivo juntam por nome (sem duplicar); os ids sao
      remapeados pelo nome+ano para os ids desta biblioteca */
   const porChave = new Map(titles.map(t=>[norm(t.title)+"|"+(t.release_year||""), t.id]));
@@ -1370,7 +1390,7 @@ function juntarListasImportadas(listasImp, titulosImp){
       if(!l.titleIds.includes(id)) l.titleIds.push(id);
     }
   }
-  save(); render();
+  if(silencioso) save(true); else { save(); render(); }
 }
 
 /* ---------- login + sincronização (Firebase Auth + Firestore, REST) ---------- */
@@ -1379,8 +1399,9 @@ const FB_OK = FB.apiKey && !FB.apiKey.startsWith("__");
 const AUTH = { uid:null, email:null, emailVerified:false, idToken:null, refreshToken:null, tokenExp:0 };
 try { const s0 = JSON.parse(localStorage.getItem("filmes-series-session")||"null");
   if (s0) { AUTH.refreshToken=s0.refreshToken; AUTH.uid=s0.uid; AUTH.email=s0.email; } } catch(e){}
-let syncTimer = null, syncing = false;
+let syncTimer = null, syncing = false, syncPendente = false;
 function agendarSync(){ if(!FB_OK || !AUTH.refreshToken) return;
+  if(syncing){ syncPendente = true; return; }
   clearTimeout(syncTimer); syncTimer = setTimeout(()=>sincronizar(true), 1500); }
 function erroMsg(d){
   const c = String((d && d.error && (d.error.message||d.error.status)) || "");
@@ -1451,23 +1472,29 @@ async function subirNuvem(){
 }
 function juntarBibliotecas(nuvem){
   /* união sem duplicar: chave nome+ano; campos vazios são completados.
-     As listas da conta juntam por nome, com os títulos remapeados. */
+     As listas da conta juntam por nome, com os títulos remapeados.
+     Silencioso: nao agenda nova sincronizacao nem redesenha sozinho;
+     quem chama redesenha uma vez, e so se algo mudou de verdade. */
   const antes = titles.length;
-  if (nuvem && Array.isArray(nuvem.titles) && nuvem.titles.length) importList(nuvem.titles);
-  if (nuvem) juntarListasImportadas(nuvem.lists, nuvem.titles);
-  return titles.length - antes;
+  const assinaturaAntes = JSON.stringify({titles, lists});
+  if (nuvem && Array.isArray(nuvem.titles) && nuvem.titles.length) importList(nuvem.titles, true);
+  if (nuvem) juntarListasImportadas(nuvem.lists, nuvem.titles, true);
+  return { novos: titles.length - antes,
+           mudou: JSON.stringify({titles, lists}) !== assinaturaAntes };
 }
 async function sincronizar(silencioso){
   if (!FB_OK || !AUTH.refreshToken || syncing) return;
   syncing = true;
   try {
     const nuvem = await baixarNuvem();
-    const novos = juntarBibliotecas(nuvem);
+    const { novos, mudou } = juntarBibliotecas(nuvem);
+    if (mudou) render();
     await subirNuvem();
     if (!silencioso) toast("Sincronizado: "+titles.length+" títulos na conta");
     else if (novos) toast(novos+" título(s) vieram da conta");
   } catch(e){ if (!silencioso) toast(e.message); }
   syncing = false; atualizarLoginUI();
+  if(syncPendente){ syncPendente = false; agendarSync(); }
 }
 async function consultarUsuario(){
   await garantirToken();
@@ -1477,6 +1504,9 @@ async function consultarUsuario(){
 }
 function atualizarLoginUI(){
   const logado = !!AUTH.refreshToken;
+  const chaveUI = [FB_OK, logado, AUTH.email||"", AUTH.emailVerified].join("|");
+  if(atualizarLoginUI._chave === chaveUI) return;
+  atualizarLoginUI._chave = chaveUI;
   $("#login-status").innerHTML = !FB_OK
     ? "Login em preparação — por enquanto, dados só neste aparelho."
     : logado ? "Conta: <b>"+esc(AUTH.email||"")+"</b>"+(AUTH.emailVerified?"":" · confirma o e-mail")
