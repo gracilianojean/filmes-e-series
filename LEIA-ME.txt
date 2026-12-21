@@ -1,0 +1,11 @@
+Ozkari · tracker de filmes e séries — site igual ao APK (3.6)
+Visual igualzinho ao salve isso: creme, blocos amarelo/roxo, cards
+numerados lado a lado, chips deslizáveis, modo noturno discreto.
+Catálogo real: séries do TVMaze com paginação longa, filmes em alta
+e por gênero da Apple Brasil, busca por título em PT/EN; adicionar
+direto para Assistidos ou Quero ver, sem duplicar.
+R$ 5/mês, 7 dias grátis, Comprar agora na entrada e durante o teste;
+depois, tela pausada com Pix de R$ 5. Login sincroniza a biblioteca
+de cada conta entre site e APK; conta nova nasce vazia, anos só na
+conta do Jean. Listas, indicações, onde assistir, importar/exportar.
+Botão no topo baixa o app Android (filmes-e-series.apk, só no site).
