@@ -30,7 +30,8 @@ label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
    sem gradiente verde/roxo da referencia. */
 /* cabecalho em pilula */
 .pillhead{display:flex;align-items:center;gap:10px;background:#0B0B0B;border:1px solid var(--line);border-radius:28px;padding:9px 10px 9px 14px;margin-top:2px}
-.pillhead img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
+.pillhead .playmark{width:34px;height:34px;border-radius:50%;background:var(--blue-deep);display:flex;align-items:center;justify-content:center;flex:none}
+.pillhead .playmark svg{width:14px;height:14px;fill:#fff;margin-left:2px}
 .pillhead .headtext{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .pillhead .brand{font-weight:800;font-size:17px;line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
 .pillhead .brand span{color:var(--blue)}
@@ -224,7 +225,7 @@ body.desliza-arrastando{cursor:grabbing}
 <body>
 <div class="wrap">
   <header class="pillhead">
-    <img src="icon-192.png" alt="">
+    <span class="playmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
     <div class="headtext">
       <div class="brand">filmes <span>e séries</span></div>
       <div class="counts" id="counts"></div>
@@ -632,6 +633,12 @@ function definirMain(html){
   main.innerHTML = html;
   return true;
 }
+/* Os anos (chips e secoes por ano) sao so para a conta do Jean:
+   deslogado ou outra conta ve os titulos sem os anos. */
+function ehContaDoJean(){
+  return !!(typeof AUTH!=="undefined" && AUTH.refreshToken && AUTH.email &&
+    String(AUTH.email).trim().toLowerCase()==="jeansacramentograciliano@gmail.com");
+}
 function render(){
   const w = titles.filter(t=>t.status==="watched").length;
   const q = titles.filter(t=>t.status==="watchlist").length;
@@ -660,6 +667,9 @@ function render(){
   } else if(tab==="watchlist"){
     yc.style.display="none";
     sections = '<div class="yearhead"><h2>Quero ver</h2><span class="n">'+list.length+'</span></div><div class="grid">'+list.map(itemHtml).join("")+"</div>";
+  } else if(!ehContaDoJean()){
+    yc.style.display="none";
+    sections = '<div class="grid">'+list.map(itemHtml).join("")+"</div>";
   } else {
     const groups = new Map();
     for(const t of list){
@@ -1530,7 +1540,7 @@ async function entrar(criar){
     $("#login-pass").value = "";
     loginMsg(criar ? "Conta criada. Enviámos um e-mail de confirmação — e a biblioteca deste aparelho já está a juntar com a conta."
                    : "Entraste. A juntar a biblioteca deste aparelho com a da conta…");
-    atualizarLoginUI();
+    atualizarLoginUI(); render();
     await sincronizar(false);
     loginMsg("Pronto: "+titles.length+" títulos sincronizados nesta conta.");
   } catch(e){ loginMsg(e.message); }
@@ -1558,12 +1568,12 @@ $("#login-sync").addEventListener("click", async ()=>{
 $("#login-out").addEventListener("click", ()=>{
   AUTH.uid = AUTH.email = AUTH.idToken = AUTH.refreshToken = null; AUTH.emailVerified = false;
   try { localStorage.removeItem("filmes-series-session"); } catch(e){}
-  atualizarLoginUI(); loginMsg("Saíste da conta. Os títulos continuam neste aparelho.");
+  atualizarLoginUI(); render(); loginMsg("Saíste da conta. Os títulos continuam neste aparelho.");
   toast("Saíste da conta");
 });
 atualizarLoginUI();
 if (FB_OK && AUTH.refreshToken) {
-  consultarUsuario().then(atualizarLoginUI).catch(()=>{});
+  consultarUsuario().then(()=>{ atualizarLoginUI(); render(); }).catch(()=>{});
   sincronizar(true);
 }
 
