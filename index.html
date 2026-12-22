@@ -2054,6 +2054,188 @@ html[data-tema="escuro"] .coracaozinho{color:#c9cbe7!important}
  .counts .stat-chip{padding:7px 3px 6px;border-width:2px}
  .counts .stat-chip b{font-size:clamp(14.5px,4.9vw,19px)}
 }
+
+/* ===== Ozkari 3.21 =====
+   Desmarcar assistido, Adicionar compacta, Diario, anos-listas,
+   uma barra de busca so, estatisticas, sorteio, compartilhar. */
+/* botao Assistido clicavel pra desmarcar */
+.op-assistir.feito{flex-direction:column;gap:1px;padding:8px 16px;border-radius:18px;cursor:pointer}
+.op-assistir .op-linha{display:inline-flex;align-items:center;gap:7px}
+.op-assistir .op-desmarcar{font-size:10px;font-weight:800;letter-spacing:.05em;opacity:.9;text-transform:uppercase}
+@media(max-width:380px){.op-poster,.op-semposter{width:60px}.op-topo{gap:10px}
+ .op-assistir.feito{padding:7px 12px}.op-assistir .op-desmarcar{font-size:9px}}
+/* Adicionar/editar compacto: tudo mais perto, Salvar sempre visivel */
+#sheet-add{padding-top:12px;padding-bottom:0}
+#sheet-add h2{font-size:17px;margin:0 44px 2px 0}
+#sheet-add .hint{font-size:12px;line-height:1.35;margin:0}
+#sheet-add label,#sheet-detail label{font-size:10.5px;margin:9px 0 3px;letter-spacing:.06em}
+#sheet-add input,#sheet-add select,#sheet-detail input,#sheet-detail select,#sheet-detail textarea{
+ height:42px;padding:8px 10px;font-size:15px;border-radius:11px}
+#sheet-detail textarea{height:auto}
+#sheet-add .row2{gap:8px}
+#sheet-add .cands{max-height:154px;overflow-y:auto;margin-top:6px;padding-right:2px;scrollbar-width:thin}
+#sheet-add .cand{padding:6px 8px;margin-top:6px;border-radius:12px;gap:9px}
+#sheet-add .cand img{width:34px;height:51px;border-radius:7px}
+#sheet-add .cand.escolhido{background:#454b8a!important;outline:2px solid #c9cbe7}
+.add-nomes{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:start;margin-top:9px}
+.add-prev-wrap{width:56px;aspect-ratio:2/3;border:2px dashed #8f95c9;border-radius:10px;overflow:hidden;
+ background:#23264c;display:flex;align-items:center;justify-content:center;color:#b9bde0;
+ font-size:9px;font-weight:700;text-align:center;padding:3px}
+.add-prev-wrap .poster-prev{width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;
+ box-shadow:none;object-fit:contain;background:#23264c}
+.add-nomes label:first-child{margin-top:0}
+.add-poster-linha{display:flex;gap:8px;align-items:stretch}
+.add-poster-linha input{flex:1;min-width:0}
+#add-poster-file-btn{flex:none;padding:0 12px;font-size:13px;border-radius:11px;min-height:42px}
+#add-poster-file-msg{display:block;margin-top:4px;font-size:12px}
+.add-rodape{position:sticky;bottom:0;z-index:6;display:flex;gap:10px;
+ margin:14px calc(-16px - env(safe-area-inset-right)) 0 calc(-16px - env(safe-area-inset-left));
+ padding:10px calc(16px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+ background:#2a2d5a;border-top:2px solid #565ea6}
+.add-rodape #add-save{flex:1;min-height:48px;margin:0}
+.add-rodape #add-cancelar{min-height:48px;padding:0 18px;margin:0}
+#sheet-add .date-row{gap:6px}
+#sheet-add .date-row .hoje{min-height:42px;padding:0 12px}
+/* Diario */
+.diario-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+.diario-bar h2{font-family:var(--serif,Georgia,serif);font-size:22px;margin:0;color:#f2ecd5}
+.diario-acoes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:#23264c;border:2px solid #8f95c9;border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:#dfe1f4;font:inherit;font-weight:800;
+ font-size:13px;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.seg button.on{background:#b6bae0;color:#23264c}
+.btn-mini{border:2px solid #8f95c9;background:#34386e;color:#f2ecd5;font:inherit;font-weight:800;
+ font-size:13px;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.diario-ano{display:flex;align-items:baseline;gap:10px;margin:22px 0 2px;scroll-margin-top:12px}
+.diario-ano h3{font-family:var(--serif,Georgia,serif);font-size:30px;margin:0;color:#f2ecd5}
+.diario-ano .n,.diario-mes .n{color:#c9cbe7;font-weight:800;font-size:13px}
+.diario-mes{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px;
+ color:#e6e7f6;font-weight:900;font-size:15px;text-transform:capitalize;
+ border-bottom:2px solid #454b8a;padding-bottom:5px}
+.diario-lista{display:flex;flex-direction:column}
+.diario-linha{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:transparent;
+ border:0;border-bottom:1px solid #3c417c;color:#f2ecd5;font:inherit;padding:9px 2px;cursor:pointer;
+ animation:cascata .45s both;animation-delay:calc(var(--i)*35ms);min-height:78px}
+.diario-linha:active{background:#2e3262}
+.diario-dia{flex:none;width:34px;text-align:center}
+.diario-dia b{display:block;font-size:21px;line-height:1;color:#f2ecd5}
+.diario-dia small{color:#b9bde0;font-size:10px;font-weight:800;text-transform:uppercase}
+.diario-capa{flex:none;width:42px;height:63px;border-radius:8px;overflow:hidden;position:relative;
+ background:linear-gradient(160deg,#2e3262,#23264c);border:1.5px solid #565ea6}
+.diario-capa::before{content:"";position:absolute;inset:-10px;
+ background-image:linear-gradient(rgba(35,38,76,.45),rgba(35,38,76,.45)),var(--poster,none);
+ background-size:cover;background-position:center;filter:blur(10px)}
+.diario-capa img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block}
+.diario-capa .noimg{position:relative;z-index:1;width:100%;height:100%;display:flex;align-items:center;
+ justify-content:center;text-align:center;font-size:8.5px;font-weight:700;color:#dfe1f4;padding:2px}
+.diario-info{flex:1;min-width:0}
+.diario-titulo{font-weight:850;font-size:15.5px;line-height:1.2;overflow-wrap:anywhere}
+.diario-alt{color:#c9cbe7;font-size:12.5px;margin-top:1px;overflow-wrap:anywhere}
+.diario-meta{color:#dfe1f4;font-size:12.5px;margin-top:3px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.diario-meta .stars{color:#f7f2dc;letter-spacing:1px}
+.diario-coracao{display:inline-flex}
+.diario-coracao svg{width:16px;height:16px;fill:#e8e4f5;stroke:#e8e4f5}
+.diario-pordata{flex:none;border:2px dashed #8f95c9;background:transparent;color:#dfe1f4;font:inherit;
+ font-weight:800;font-size:12px;padding:8px 10px;border-radius:999px;cursor:pointer;min-height:40px}
+@media(prefers-reduced-motion:reduce){.diario-linha{animation:none!important}}
+/* anos-listas */
+.ano-card .lname2 small{display:block;font-size:11px;font-weight:700;color:#c9cbe7;margin-top:2px}
+.listas-secao{margin:20px 0 6px;color:#e6e7f6;font-weight:900;font-size:15px}
+/* estatisticas */
+.stats-anos{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.stats-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 4px}
+.stats-card{background:#2e3262;border:2px solid #565ea6;border-radius:16px;padding:12px}
+.stats-card b{display:block;font-size:26px;color:#f7f2dc;line-height:1.1}
+.stats-card small{color:#c9cbe7;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.stats-sec{margin:20px 0 8px;color:#f2ecd5;font-family:var(--serif,Georgia,serif);font-size:20px}
+.barra-linha{display:grid;grid-template-columns:86px minmax(0,1fr) 34px;gap:10px;align-items:center;margin:6px 0}
+.barra-linha .bl{color:#dfe1f4;font-weight:750;font-size:13px;text-transform:capitalize;overflow-wrap:anywhere}
+.barra-linha .bn{color:#f7f2dc;font-weight:900;text-align:right}
+.barra-trilho{height:16px;background:#23264c;border:1.5px solid #454b8a;border-radius:999px;overflow:hidden}
+.barra-fill{height:100%;background:linear-gradient(90deg,#838bc8,#b6bae0);border-radius:999px;
+ transition:width .7s cubic-bezier(.22,1,.36,1)}
+@media(prefers-reduced-motion:reduce){.barra-fill{transition:none}}
+/* sorteio */
+.sorteio-back{position:fixed;inset:0;z-index:60;background:rgba(18,19,42,.82);display:flex;
+ align-items:center;justify-content:center;padding:22px}
+.sorteio-caixa{background:#2a2d5a;border:2.5px solid #8f95c9;border-radius:24px;padding:26px 22px;
+ text-align:center;max-width:340px;width:100%;color:#f2ecd5;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+.sorteio-caixa .s-emoji{font-size:38px;display:block;animation:blocoPop .5s both}
+.sorteio-caixa .s-titulo{font-family:var(--serif,Georgia,serif);font-size:24px;font-weight:700;
+ margin:10px 0 4px;min-height:58px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+.sorteio-caixa .s-sub{color:#c9cbe7;font-size:13px;font-weight:700}
+/* compartilhar */
+.comp-opcoes{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.comp-opcoes label{display:flex;gap:10px;align-items:center;background:#2e3262;border:2px solid #565ea6;
+ border-radius:14px;padding:11px 13px;font-size:14px;font-weight:750;color:#f2ecd5;margin:0;
+ text-transform:none;letter-spacing:0;cursor:pointer;min-height:48px}
+.comp-opcoes input{width:20px;height:20px;flex:none;accent-color:#b6bae0}
+#comp-texto{width:100%;min-height:170px;height:auto;font-size:13.5px;line-height:1.5;white-space:pre-wrap}
+
+/* chips estilosos (Jean 23:39): pilulas lavanda/creme, borda,
+   sombra dura discreta, selinho de contagem, ativo creme com pop
+   e brilho varrendo, fileira deslizando de lado */
+.chips{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  padding-top:5px;padding-bottom:8px}
+.chips::-webkit-scrollbar{display:none}
+.chip{position:relative;flex:none!important;display:inline-flex;align-items:center;gap:7px;
+  min-height:38px;padding:7px 15px;border:2px solid #11122e!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#454b8a,#343870)!important;color:#f7f2dc!important;
+  font-size:13px!important;font-weight:800;letter-spacing:.02em;text-transform:none!important;
+  box-shadow:3px 3px 0 rgba(10,11,38,.85);white-space:nowrap;overflow:hidden;
+  transition:transform .15s cubic-bezier(.34,1.8,.5,1),background .2s ease,color .2s ease}
+.chip:active{transform:translate(2px,2px) scale(.96);box-shadow:1px 1px 0 rgba(10,11,38,.85)}
+.chip.year{font-size:14.5px!important;padding:7px 9px 7px 15px}
+.chip-n{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;
+  padding:0 6px;border-radius:999px;background:#23264c;color:#f7f2dc;
+  font-size:11.5px;font-weight:900;border:1.5px solid #11122e}
+.chip.on,.chip.ativo{background:linear-gradient(135deg,#fbf6e3,#f0e5bd)!important;color:#23264c!important;
+  animation:chipPop .35s cubic-bezier(.34,1.8,.5,1)}
+.chip.on .chip-n,.chip.ativo .chip-n{background:#343870;color:#f7f2dc}
+.chip.on::after,.chip.ativo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);
+  transform:translateX(-120%);animation:chipBrilho 1.6s ease .15s 1}
+@keyframes chipPop{0%{transform:scale(.88)}55%{transform:scale(1.09)}100%{transform:scale(1)}}
+@keyframes chipBrilho{to{transform:translateX(120%)}}
+.cat-chip{border:2px solid #11122e!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#454b8a,#343870)!important;color:#f7f2dc!important;
+  box-shadow:3px 3px 0 rgba(10,11,38,.85);font-weight:800;
+  transition:transform .15s cubic-bezier(.34,1.8,.5,1)}
+.cat-chip:active{transform:translate(2px,2px) scale(.96)}
+.cat-chip.on{background:linear-gradient(135deg,#fbf6e3,#f0e5bd)!important;color:#23264c!important;
+  animation:chipPop .35s cubic-bezier(.34,1.8,.5,1)}
+.seg{border:2px solid #11122e;box-shadow:3px 3px 0 rgba(10,11,38,.85);border-radius:999px}
+.seg button.on{background:linear-gradient(135deg,#fbf6e3,#f0e5bd);color:#23264c;
+  animation:chipPop .35s cubic-bezier(.34,1.8,.5,1)}
+.btn-mini{border:2px solid #11122e;box-shadow:3px 3px 0 rgba(10,11,38,.85);border-radius:999px;
+  background:linear-gradient(135deg,#454b8a,#343870);color:#f7f2dc;font-weight:800}
+.btn-mini:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(10,11,38,.85)}
+.stats-anos .chip{min-height:36px}
+@media (prefers-reduced-motion:reduce){
+  .chip.on,.chip.ativo,.cat-chip.on,.seg button.on{animation:none}
+  .chip.on::after,.chip.ativo::after{display:none}
+}
+/* elenco e direcao com fotos (Jean 23:37/23:40): foto inteira sem
+   cortar rosto, inicial desenhada quando a fonte nao tem foto */
+.elenco-sec{margin:12px 0 4px}
+.elenco-sec h4{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9cbe7}
+.elenco-rail{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.elenco-rail::-webkit-scrollbar{display:none}
+.elenco-card{flex:none;width:98px;background:#23264c;border:1.5px solid #11122e;border-radius:16px;
+  padding:8px 8px 10px;box-shadow:3px 3px 0 rgba(10,11,38,.8);
+  animation:diarioEntra .45s cubic-bezier(.22,1.2,.36,1) both;animation-delay:calc(var(--i,0)*45ms)}
+.elenco-foto{width:100%;height:104px;border-radius:11px;background:#2e3266;overflow:hidden;
+  display:flex;align-items:center;justify-content:center}
+.elenco-foto img{width:100%;height:100%;object-fit:contain;display:block}
+.elenco-inicial{font-family:var(--display);font-size:34px;font-weight:900;color:#f7f2dc;
+  background:linear-gradient(135deg,#5b62a9,#343870);width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;letter-spacing:.03em}
+.elenco-nome{display:block;margin-top:8px;font-size:13px;font-weight:800;line-height:1.25;color:#f7f2dc}
+.elenco-papel{display:block;margin-top:2px;font-size:11.5px;line-height:1.3;color:#c9cbe7}
+.elenco-fonte{font-size:11px;color:#c9cbe7;margin:2px 0 0}
+@media (prefers-reduced-motion:reduce){.elenco-card{animation:none}}
 </style>
 </head>
 <body>
@@ -2094,10 +2276,10 @@ html[data-tema="escuro"] .coracaozinho{color:#c9cbe7!important}
   <section class="salvar-painel" id="painel-buscar">
    <span class="aba-num">01 · catálogo</span>
    <div class="salvar-titulo">Busca um filme ou série</div>
-   <p class="salvar-redes">Catálogo real de filmes e séries: busca pelo nome em português ou inglês, ou navega pelas fileiras e gêneros — o pôster vem sozinho.</p>
+   <p class="salvar-redes">Busca no catálogo e mostra primeiro o que já está na tua biblioteca, marcado. Nome em português ou inglês.</p>
    <div class="salvar-linha">
     <input id="cat-q" type="search" name="ozk8a" maxlength="120" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" enterkeyhint="search" inputmode="search"
-      placeholder="Ex.: A Chegada ou Arrival" aria-label="Buscar filme ou série no catálogo">
+      placeholder="Ex.: A Chegada ou Arrival" aria-label="Buscar filme ou série no catálogo e na tua biblioteca">
     <button id="cat-clear" type="button" aria-label="Limpar busca do catálogo" title="Limpar busca">✕</button>
     <button id="cat-buscar-btn" aria-label="Buscar no catálogo" title="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
    </div>
@@ -2109,13 +2291,6 @@ html[data-tema="escuro"] .coracaozinho{color:#c9cbe7!important}
     <button class="filter" data-filter="serie" role="tab">SÉRIES <span class="fcount" data-fc="serie"></span></button>
   </div>
   <div id="hero-wrap"></div>
-  <div class="toolbar" id="search-toolbar">
-    <div class="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="search" name="ozk8b" maxlength="120" type="search" placeholder="Pesquisar na tua biblioteca…" aria-label="Buscar filme ou série em inglês ou português" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" inputmode="search" enterkeyhint="search">
-      <button class="search-clear" id="search-clear" type="button" aria-label="Limpar busca">✕</button>
-    </div>
-  </div>
   <div class="chips" id="listchips" aria-label="Minhas listas"></div>
   <div class="listbar" id="listbar" hidden></div>
   <div class="chips" id="yearchips" aria-label="Ir para o ano"></div>
@@ -2140,17 +2315,22 @@ html[data-tema="escuro"] .coracaozinho{color:#c9cbe7!important}
 <section class="sheet" id="sheet-add" aria-label="Adicionar título">
   <button class="close" data-close aria-label="Fechar">✕</button>
   <h2>Adicionar filme ou série</h2>
-  <p class="hint">Busque pelo nome em inglês ou português: o pôster aparece automaticamente. Se a busca não achar, cole o endereço de uma imagem no campo do pôster.</p>
+  <p class="hint">Busca pelo nome: o pôster vem sozinho. Salvar fica sempre visível embaixo.</p>
   <label for="add-q">Nome para buscar</label>
   <div style="display:flex;gap:8px">
     <input id="add-q" name="ozk8c" maxlength="120" type="search" placeholder="Ex.: A Chegada ou Arrival" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" inputmode="search" enterkeyhint="search">
     <button class="btn" id="add-search" style="flex:none">Buscar</button>
   </div>
   <div class="cands" id="add-cands"></div>
-  <label for="add-title">Nome em inglês</label>
-  <input id="add-title" autocomplete="off">
-  <label for="add-alt">Nome em português</label>
-  <input id="add-alt" autocomplete="off">
+  <div class="add-nomes">
+    <div class="add-prev-wrap"><img class="poster-prev" id="add-prev" alt="Prévia do pôster"><span id="add-prev-vazio">pôster</span></div>
+    <div>
+      <label for="add-title">Nome em inglês</label>
+      <input id="add-title" autocomplete="off">
+      <label for="add-alt">Nome em português</label>
+      <input id="add-alt" autocomplete="off">
+    </div>
+  </div>
   <div class="row2">
     <div><label for="add-year">Ano de lançamento</label><input id="add-year" type="number" inputmode="numeric" placeholder="2026"></div>
     <div><label for="add-kind">Tipo</label>
@@ -2162,15 +2342,17 @@ html[data-tema="escuro"] .coracaozinho{color:#c9cbe7!important}
     <div id="add-quando-wrap"><label for="add-quando">Quando assistiu (opcional)</label>
       <div class="date-row"><input id="add-quando" type="date"><button class="btn ghost hoje" id="add-hoje" type="button">Hoje</button></div></div>
   </div>
-  <label for="add-poster">Pôster (vem automático na busca — ou cola um endereço, ou escolhe uma imagem)</label>
-  <input id="add-poster" name="ozk8p" placeholder="https://…" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
-  <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
-    <button class="btn ghost" id="add-poster-file-btn" type="button" style="padding:9px 14px;font-size:13px">Escolher imagem do aparelho</button>
-    <span class="hint" id="add-poster-file-msg"></span>
+  <label for="add-poster">Pôster — endereço ou imagem</label>
+  <div class="add-poster-linha">
+    <input id="add-poster" name="ozk8p" placeholder="https://…" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+    <button class="btn ghost" id="add-poster-file-btn" type="button">Imagem</button>
   </div>
+  <span class="hint" id="add-poster-file-msg"></span>
   <input id="add-poster-file" type="file" accept="image/*" hidden>
-  <img class="poster-prev" id="add-prev" alt="Prévia do pôster">
-  <button class="btn block" id="add-save">Salvar</button>
+  <div class="add-rodape">
+    <button class="btn ghost" id="add-cancelar" type="button" data-close>Cancelar</button>
+    <button class="btn block" id="add-save" type="button">Salvar</button>
+  </div>
 </section>
 
 <section class="sheet" id="sheet-listadd" aria-label="Adicionar títulos à lista">
@@ -2217,6 +2399,20 @@ html[data-tema="escuro"] .coracaozinho{color:#c9cbe7!important}
   <label for="imp-file">Importar arquivo JSON ou CSV</label>
   <input id="imp-file" type="file" accept=".json,.csv,application/json,text/csv">
   <p class="hint" id="imp-msg"></p>
+  <h2 style="margin-top:20px">Importar do Letterboxd</h2>
+  <p class="hint">Escolhe um CSV exportado do Letterboxd (diary, watched, ratings ou watchlist). Entra uma vez, mesclando sem duplicar — sem login e sem sincronizar com o Letterboxd.</p>
+  <label for="lb-tipo">O arquivo é de</label>
+  <select id="lb-tipo">
+    <option value="auto">Automático (pelo nome do arquivo)</option>
+    <option value="watched">Assistidos</option>
+    <option value="watchlist">Quero ver</option>
+  </select>
+  <label for="lb-file">Arquivo CSV do Letterboxd</label>
+  <input id="lb-file" type="file" accept=".csv,text/csv">
+  <p class="hint" id="lb-msg"></p>
+  <h2 style="margin-top:20px">Compartilhar</h2>
+  <p class="hint">Gera um resumo pra compartilhar pelo aparelho. Tu escolhes o que entra — e-mail nunca entra.</p>
+  <button class="btn block ghost" id="btn-compartilhar" type="button">Compartilhar resumo</button>
   <div id="admin-panel" hidden>
     <h2 style="margin-top:22px">Assinantes</h2>
     <p class="hint">Ative quem pagou o Pix de R$ 5. Os 30 dias somam depois do teste grátis ou do período já pago. Você vê só as assinaturas, nunca a biblioteca dos clientes.</p>
@@ -2227,6 +2423,17 @@ html[data-tema="escuro"] .coracaozinho{color:#c9cbe7!important}
 
 
 
+
+<section class="sheet" id="sheet-compartilhar" aria-label="Compartilhar resumo">
+  <button class="close" data-close aria-label="Fechar">✕</button>
+  <h2>Compartilhar resumo</h2>
+  <p class="hint">Escolhe o que entra no cartão. Nada é publicado sozinho: o texto vai pelo compartilhar do aparelho ou copiado.</p>
+  <div class="comp-opcoes" id="comp-opcoes"></div>
+  <label for="comp-texto">Prévia</label>
+  <textarea id="comp-texto" readonly rows="8"></textarea>
+  <button class="btn block" id="comp-partilhar" type="button">Compartilhar</button>
+  <button class="btn block ghost" id="comp-copiar" type="button">Copiar texto</button>
+</section>
 
 <section class="sheet" id="sheet-comprar" aria-label="Comprar agora">
   <button class="close" data-close aria-label="Fechar">✕</button>
@@ -2337,6 +2544,13 @@ function carregarLocal(){
 carregarLocal(); carregarExcluidos();
 let tab = "watched", kindFilter = "todos", query = "";
 let activeListId = null;
+/* 3.21: diario, lista do ano aberta, retorno da busca unica, stats */
+let anoSelecionado = null;
+let modoDiario = false;
+try{ modoDiario = localStorage.getItem("ozkari-modo-diario")==="1"; }catch(e){}
+let buscaRetorno = null;
+let statsAno = null;
+const anoDe = t => t.group_year || (t.watched_date ? +String(t.watched_date).slice(0,4) : null);
 const listaAtiva = () => lists.find(l=>l.id===activeListId) || null;
 
 const $ = s => document.querySelector(s);
@@ -2419,7 +2633,8 @@ function chaveBusca(t){ const k=t.id+"|"+t.title+"|"+(t.alt_title||""); let v=ch
 function visible(){
   const la = listaAtiva();
   return titles.filter(t =>
-    (la ? la.titleIds.includes(t.id) : t.status===tab) &&
+    (la ? la.titleIds.includes(t.id)
+        : t.status===tab && (!anoSelecionado || (anoDe(t)||"sem-ano")===anoSelecionado)) &&
     (kindFilter==="todos" || t.kind===kindFilter) &&
     (!query || chaveBusca(t).includes(query)));
 }
@@ -2497,7 +2712,13 @@ async function wdEntidade(t){
   const e = await wdJson("https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=claims&ids="+qid);
   const c = (e.entities[qid]||{}).claims || {};
   const vals = p => (c[p]||[]).map(v=>v.mainsnak&&v.mainsnak.datavalue&&v.mainsnak.datavalue.value&&v.mainsnak.datavalue.value.id).filter(Boolean);
-  return {qid, diretores:vals("P57"), generos:vals("P136")};
+  const elenco = (c.P161||[]).map(v=>{
+    const id = v.mainsnak&&v.mainsnak.datavalue&&v.mainsnak.datavalue.value&&v.mainsnak.datavalue.value.id;
+    const q = v.qualifiers&&v.qualifiers.P453&&v.qualifiers.P453[0];
+    const personagemId = q&&q.datavalue&&q.datavalue.value&&q.datavalue.value.id;
+    return id ? {id, personagemId:personagemId||null} : null;
+  }).filter(Boolean);
+  return {qid, diretores:vals("P57"), generos:vals("P136"), elenco};
 }
 async function wdSparql(q){
   const d = await wdJson("https://query.wikidata.org/sparql?format=json&query="+encodeURIComponent(q));
@@ -2636,7 +2857,7 @@ function renderSugestoes(){
       titles.unshift({id:novoId, title:c.title, alt_title:c.alt_title||"", kind:c.kind,
         status:"watchlist", release_year:c.release_year||null, group_year:null,
         watched_date:null, rating:null,
-        note:"Indicação: porque você assistiu "+c.seedTitle, poster_url:c.poster_url});
+        note:"Indicação: porque você assistiu "+c.seedTitle, poster_url:c.poster_url, loved:false, status_em:Date.now()});
       save(); render(); toast("“"+c.title+"” entrou no Quero ver");
     }));
   }
@@ -2889,6 +3110,126 @@ function dicaDeslizeDeck(){
 }
 window.addEventListener("load", dicaDeslizeDeck);
 
+/* ---------- 3.21: modo Diario (cronologico, sem sincronizar com
+   nenhum servico externo; so as datas reais da biblioteca) ---------- */
+const MESES_PT = ["janeiro","fevereiro","março","abril","maio","junho","julho",
+  "agosto","setembro","outubro","novembro","dezembro"];
+const DIAS_SEMANA_PT = ["dom","seg","ter","qua","qui","sex","sáb"];
+function barraDiarioHtml(){
+  return '<div class="diario-bar"><h2>'+(anoSelecionado
+      ? (anoSelecionado==="sem-ano" ? "Sem ano" : anoSelecionado)
+      : modoDiario ? "Diário" : "Assistidos")+'</h2>'+
+    '<div class="diario-acoes">'+
+    (anoSelecionado ? '<button class="btn-mini" data-acao="sair-ano" type="button">← Todos os anos</button>' : "")+
+    '<span class="seg" role="group" aria-label="Grade ou diário">'+
+    '<button type="button" data-acao="modo-grade" class="'+(!modoDiario?"on":"")+'" aria-pressed="'+(!modoDiario)+'">Grade</button>'+
+    '<button type="button" data-acao="modo-diario" class="'+(modoDiario?"on":"")+'" aria-pressed="'+modoDiario+'">Diário</button></span>'+
+    '<button class="btn-mini" data-acao="stats" type="button">Estatísticas</button>'+
+    '</div></div>';
+}
+function diarioLinhaHtml(t, i){
+  const alt = displayAlt(t);
+  const titulo = alt || t.title;
+  const d = t.watched_date ? String(t.watched_date).slice(0,10) : null;
+  let diaHtml = '<span class="diario-dia"><b>—</b><small>sem data</small></span>';
+  if(d){
+    const dt = new Date(d+"T12:00:00");
+    if(!isNaN(dt)) diaHtml = '<span class="diario-dia"><b>'+dt.getDate()+'</b><small>'+
+      DIAS_SEMANA_PT[dt.getDay()]+'</small></span>';
+  }
+  const poster = t.poster_url
+    ? '<img loading="lazy" decoding="async" draggable="false" src="'+esc(posterPequeno(t.poster_url))+
+      '" alt="Pôster de '+esc(t.title)+'" onerror="this.outerHTML=\'<span class=noimg>'+esc(t.title)+'</span>\'">'
+    : '<span class="noimg">'+esc(t.title)+'</span>';
+  const meta = [(t.release_year||""),(t.kind==="serie"?"Série":"Filme")].filter(Boolean).join(" · ");
+  return '<div class="diario-linha" style="--i:'+(i%12)+'" data-abrir="'+t.id+'" role="button" tabindex="0" aria-label="'+esc(titulo)+'">'+
+    diaHtml+
+    '<span class="diario-capa"'+capaFundo(t.poster_url?posterPequeno(t.poster_url):"")+'>'+poster+'</span>'+
+    '<span class="diario-info"><span class="diario-titulo">'+esc(titulo)+'</span>'+
+    (alt?'<div class="diario-alt">'+esc(t.title)+'</div>':"")+
+    '<span class="diario-meta"><span>'+esc(meta)+'</span>'+
+    (t.rating?stars(t.rating):"")+
+    (t.loved?'<span class="diario-coracao" aria-label="Amado"><svg viewBox="0 0 24 24"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.6 3.5 7 5.5 5 8 5c1.7 0 3.2.9 4 2.3C12.8 5.9 14.3 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.6-3.5 6.9-8.5 10.9z"/></svg></span>':"")+
+    (!d && t.group_year?'<span>visto em '+t.group_year+'</span>':"")+
+    '</span></span>'+
+    (!d?'<button class="diario-pordata" type="button" data-por-data="'+t.id+'">Pôr data</button>':"")+
+    '</div>';
+}
+function chipsAnosHtml(){
+  /* chips de ano batem com as listas do ano: mesma contagem */
+  const grupos = new Map();
+  for(const t of titles.filter(x=>x.status==="watched")){
+    const k = anoDe(t) || "sem-ano";
+    grupos.set(k, (grupos.get(k)||0)+1);
+  }
+  const keys = [...grupos.keys()].sort((a,b)=>{
+    if(a==="sem-ano") return 1; if(b==="sem-ano") return -1; return b-a; });
+  return {keys, grupos};
+}
+function ligarChipsAnos(){
+  const yc = $("#yearchips"); if(!yc) return;
+  const {keys, grupos} = chipsAnosHtml();
+  if(!keys.length){ yc.style.display="none"; return; }
+  yc.style.display="flex";
+  const ycHtml = keys.map(k=>'<button class="chip year'+(anoSelecionado===k?" on":"")+
+    '" data-ano="'+k+'">'+(k==="sem-ano"?"Sem ano":k)+
+    '<span class="chip-n">'+grupos.get(k)+'</span></button>').join("");
+  if(yc.dataset.html!==ycHtml){ yc.dataset.html=ycHtml; yc.innerHTML=ycHtml; }
+  yc.querySelectorAll(".chip").forEach(c=>{
+    c.classList.toggle("on", String(anoSelecionado)===c.dataset.ano);
+    if(c.dataset.ligado) return; c.dataset.ligado="1";
+    c.addEventListener("click",()=>{
+      const k = c.dataset.ano==="sem-ano" ? "sem-ano" : +c.dataset.ano;
+      if(anoSelecionado===k && !modoDiario){
+        completarMain();
+        const el=document.getElementById("ano-"+k);
+        if(el) el.scrollIntoView({behavior:"auto",block:"start"});
+        return;
+      }
+      anoSelecionado = (anoSelecionado===k) ? null : k;
+      animarProximoRender=true; render(); window.scrollTo(0,0);
+    });
+  });
+}
+function diarioHtml(list){
+  ligarChipsAnos();
+  const comData = list.filter(t=>t.watched_date)
+    .sort((a,b)=>String(b.watched_date).localeCompare(String(a.watched_date)) || (b.id-a.id));
+  const semData = list.filter(t=>!t.watched_date);
+  let html = "", anoAtual = null, mesAtual = null, i = 0;
+  const contagemMes = new Map(), contagemAno = new Map();
+  for(const t of comData){
+    const d = String(t.watched_date).slice(0,10);
+    contagemMes.set(d.slice(0,7), (contagemMes.get(d.slice(0,7))||0)+1);
+    contagemAno.set(d.slice(0,4), (contagemAno.get(d.slice(0,4))||0)+1);
+  }
+  for(const t of comData){
+    const d = String(t.watched_date).slice(0,10);
+    const ano = +d.slice(0,4), mes = +d.slice(5,7)-1;
+    if(ano!==anoAtual){
+      anoAtual = ano; mesAtual = null;
+      html += '<div class="diario-ano" id="ano-'+ano+'"><h3>'+ano+'</h3><span class="n">'+
+        contagemAno.get(String(ano))+' assistido(s)</span></div>';
+    }
+    if(mes!==mesAtual){
+      mesAtual = mes;
+      html += '<div class="diario-mes"><span>'+MESES_PT[mes]+'</span><span class="n">'+
+        contagemMes.get(d.slice(0,7))+'</span></div><div class="diario-lista">';
+    }
+    html += diarioLinhaHtml(t, i++);
+    const prox = comData[i];
+    if(!prox || String(prox.watched_date).slice(0,7)!==d.slice(0,7)) html += '</div>';
+  }
+  if(semData.length){
+    html += '<div class="diario-ano" id="ano-sem-ano"><h3>Sem data</h3><span class="n">'+
+      semData.length+' assistido(s)</span></div>'+
+      '<p class="hint">Toca em “Pôr data” pra dizer quando assistiu — aí entra no mês certo do diário.</p>'+
+      '<div class="diario-lista">'+semData.map(t=>diarioLinhaHtml(t, i++)).join("")+'</div>';
+  }
+  if(!html) html = '<div class="empty">Nenhum assistido aqui ainda.</div>';
+  return html;
+}
+
 function render(){
   const w = titles.filter(t=>t.status==="watched").length;
   const q = titles.filter(t=>t.status==="watchlist").length;
@@ -2907,7 +3248,9 @@ function render(){
   if(pr){ const rot = totalBib ? w+" de "+totalBib+" assistidos · "+pctBib+"%" : "biblioteca vazia · começa pelo catálogo";
     if(pr.textContent!==rot) pr.textContent=rot; }
   const baseContagem = listaAtiva() ? titles.filter(t=>listaAtiva().titleIds.includes(t.id))
-    : titles.filter(t=>t.status===(tab==="watchlist"?"watchlist":"watched"));
+    : (tab==="watched" && anoSelecionado)
+      ? titles.filter(t=>t.status==="watched" && (anoDe(t)||"sem-ano")===anoSelecionado)
+      : titles.filter(t=>t.status===(tab==="watchlist"?"watchlist":"watched"));
   document.querySelectorAll("[data-fc]").forEach(el=>{
     const k=el.dataset.fc;
     el.textContent = k==="todos" ? baseContagem.length : baseContagem.filter(t=>t.kind===k).length;
@@ -2919,6 +3262,7 @@ function render(){
   const tc=$("#tab-catalogo"); if(tc) tc.classList.toggle("on", tab==="catalogo");
   atualizarBarraBusca();
   if(tab==="catalogo"){ renderCatalogo(); return; }
+  if(tab==="stats"){ definirHero(""); $("#yearchips").style.display="none"; renderStats(); return; }
   renderListChips(); if(typeof syncFiltros==="function") syncFiltros();
   if(tab==="sugestoes"){ definirHero(""); renderSugestoes(); return; }
   if(tab==="listas" && !activeListId && query){
@@ -2932,10 +3276,20 @@ function render(){
   }
   if(tab==="listas" && !activeListId){
     definirHero(""); $("#yearchips").style.display="none";
+    let anosHtml = "";
+    if(ehContaDoJean()){
+      const {keys, grupos} = chipsAnosHtml();
+      if(keys.length) anosHtml = '<div class="listas-secao">Listas por ano</div>'+
+        '<p class="hint">Automáticas, pelos assistidos de cada ano. Não dá pra excluir nem renomear — desmarcar ou mudar a data atualiza sozinho.</p>'+
+        keys.map(k=>'<div class="listcard-wrap"><button class="listcard ano-card" data-open-ano="'+k+'"><span class="lname2">'+
+          (k==="sem-ano"?"Sem ano":k)+'<small>lista do ano · automática</small></span><span class="n">'+grupos.get(k)+'</span></button></div>').join("");
+    }
     const html = '<div class="yearhead"><h2>Listas</h2><span class="n">'+lists.length+'</span></div>'+
-      '<button class="btn" id="listas-nova">+ Nova lista</button>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="listas-nova">+ Nova lista</button>'+
+      '<button class="btn ghost" data-acao="stats" type="button">Estatísticas</button>'+
+      '<button class="btn ghost" data-acao="compartilhar" type="button">Compartilhar resumo</button></div>'+
       (lists.length ? lists.map(l=>'<div class="listcard-wrap"><button class="listcard" data-open-list="'+l.id+'"><span class="lname2">'+esc(l.name)+'</span><span class="n">'+l.titleIds.length+'</span></button><button class="listcard-del" data-del-list="'+l.id+'" aria-label="Excluir lista '+esc(l.name)+'">Excluir</button></div>').join("")
-                    : '<div class="empty">Ainda não tens listas. Cria a primeira com o nome que quiseres.</div>');
+                    : '<div class="empty">Ainda não tens listas. Cria a primeira com o nome que quiseres.</div>') + anosHtml;
     if(definirMain(html)){
       const bn=$("#listas-nova"); if(bn) bn.addEventListener("click",criarLista);
       document.querySelectorAll("[data-open-list]").forEach(el=>el.addEventListener("click",()=>{activeListId=el.dataset.openList;try{history.pushState({ozkariList:activeListId},"");}catch(e){}render();window.scrollTo(0,0);}));
@@ -2950,7 +3304,11 @@ function render(){
   const yc = $("#yearchips");
   if(!list.length){ yc.style.display="none"; definirHero("");
     const la0 = listaAtiva();
-    definirMain((la0?'<div class="yearhead"><h2>'+esc(la0.name)+'</h2><span class="n">0</span></div>':dashboardHtml())+
+    definirMain((la0?'<div class="yearhead"><h2>'+esc(la0.name)+'</h2><span class="n">0</span></div>'
+        : tab==="watched" ? barraDiarioHtml()
+        : tab==="watchlist" ? '<div class="diario-bar"><h2>Quero ver · 0</h2>'+
+            '<button class="btn-mini" data-acao="sortear" type="button">🎲 Sortear</button></div>'
+        : dashboardHtml())+
       '<div class="empty">'+(query?'Nenhum título com essa busca.<br><br><button class="btn" id="empty-clear-search">Limpar busca</button>'
         : la0?'Esta lista ainda está vazia. Toca em “Adicionar títulos” acima.':'Nenhum título aqui ainda.')+'</div>');
     const bc=$("#empty-clear-search"); if(bc) bc.addEventListener("click",limparBusca);
@@ -2958,7 +3316,7 @@ function render(){
   definirHero(""); /* sem hero: o painel de busca do salve isso abre a tela */
   const railSource = list.slice(0,12);
   const railTitulo = kindFilter==="filme" ? "Filmes" : kindFilter==="serie" ? "Séries" : tab==="watchlist" ? "Quero ver" : "Títulos em destaque";
-  const rail = railSource.length && !activeListId && !query
+  const rail = railSource.length && !activeListId && !query && !modoDiario && !anoSelecionado
     ? '<div class="section-head" style="margin-top:8px"><h2>'+railTitulo+'</h2><span class="section-count">'+list.length+' títulos</span></div><div class="rail" aria-label="Títulos em destaque, desliza de lado">'+railSource.map(itemHtml).join("")+"</div>"
     : "";
   let sections = "";
@@ -2970,7 +3328,16 @@ function render(){
       '<div class="rail rail-list" aria-label="Filmes da lista, desliza de lado">'+list.map(itemHtml).join("")+"</div>";
   } else if(tab==="watchlist"){
     yc.style.display="none";
-    sections = '<div class="yearhead"><h2>Quero ver</h2><span class="n">'+list.length+'</span></div><div class="grid">'+list.map(itemHtml).join("")+"</div>";
+    sections = '<div class="diario-bar"><h2>Quero ver · '+list.length+'</h2>'+
+      '<button class="btn-mini" data-acao="sortear" type="button">🎲 Sortear</button></div>'+
+      '<div class="grid">'+list.map(itemHtml).join("")+"</div>";
+  } else if(tab==="watched" && modoDiario){
+    sections = diarioHtml(list);
+  } else if(tab==="watched" && anoSelecionado){
+    ligarChipsAnos();
+    const ordenados = [...list].sort((a,b)=>
+      String(b.watched_date||"").localeCompare(String(a.watched_date||"")) || (b.id-a.id));
+    sections = '<div class="grid">'+ordenados.map(itemHtml).join("")+"</div>";
   } else if(!ehContaDoJean()){
     yc.style.display="none";
     sections = '<div class="grid">'+list.map(itemHtml).join("")+"</div>";
@@ -2985,40 +3352,55 @@ function render(){
     const keys = [...groups.keys()].sort((a,b)=>{
       if(a==="sem-ano") return 1; if(b==="sem-ano") return -1; return b-a;
     });
-    yc.style.display="flex";
-    const ycHtml = keys.map(k=>{
-      const items=groups.get(k);
-      const label=k==="sem-ano"?(items.every(t=>t.kind==="serie")?"Séries":"Sem ano"):k;
-      return '<button class="chip year" data-ano="'+k+'">'+label+' · '+items.length+'</button>';
-    }).join("");
-    if(yc.dataset.html!==ycHtml){ yc.dataset.html=ycHtml; yc.innerHTML=ycHtml; }
-    yc.querySelectorAll(".chip").forEach(c=>{ if(c.dataset.ligado) return; c.dataset.ligado="1"; c.addEventListener("click",()=>{
-      yc.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c));
-      completarMain();
-      const el=document.getElementById("ano-"+c.dataset.ano);
-      if(el) el.scrollIntoView({behavior:"auto",block:"start"});
-    }); });
+    ligarChipsAnos();
     sections = keys.map(k=>{
       const items = groups.get(k);
       const label = k==="sem-ano" ? (items.every(t=>t.kind==="serie") ? "Séries" : "Sem ano") : k;
       return '<div class="yearhead" id="ano-'+k+'"><h2>'+label+'</h2><span class="n">'+items.length+'</span></div><div class="grid">'+items.map(itemHtml).join("")+"</div>";
     }).join("");
   }
-  definirMain(dashboardHtml() + rail + sections); /* clique via delegacao (1 listener, nao 267) */
+  definirMain(((modoDiario||anoSelecionado) ? "" : dashboardHtml()) +
+    (tab==="watched" && !la ? barraDiarioHtml() : "") + rail + sections); /* clique via delegacao (1 listener, nao 267) */
 }
 
 /* Toque simples abre o titulo (sem gesto deck). */
 let suprimirCliqueRailAte = 0;
 $("#main").addEventListener("click", e=>{
   if(Date.now() < suprimirCliqueRailAte) return;
-  if(e.target.closest && e.target.closest('[data-acao="catalogo"]')){ abrirCatalogo(); return; }
+  const acaoEl = e.target.closest ? e.target.closest("[data-acao]") : null;
+  if(acaoEl){
+    const acao = acaoEl.dataset.acao;
+    if(acao==="catalogo"){ abrirCatalogo(); return; }
+    if(acao==="modo-diario" || acao==="modo-grade"){
+      modoDiario = acao==="modo-diario";
+      try{ localStorage.setItem("ozkari-modo-diario", modoDiario?"1":"0"); }catch(err){}
+      animarProximoRender=true; render(); return;
+    }
+    if(acao==="sair-ano"){ anoSelecionado=null; animarProximoRender=true; render(); window.scrollTo(0,0); return; }
+    if(acao==="stats"){ tab="stats"; activeListId=null; animarProximoRender=true; render(); window.scrollTo(0,0); return; }
+    if(acao==="voltar-assistidos"){ tab="watched"; animarProximoRender=true; render(); window.scrollTo(0,0); return; }
+    if(acao==="sortear"){ sortearQueroVer(); return; }
+    if(acao==="compartilhar"){ abrirCompartilhar(); return; }
+  }
+  const porData = e.target.closest ? e.target.closest("[data-por-data]") : null;
+  if(porData){ e.stopPropagation(); openDetail(+porData.dataset.porData);
+    setTimeout(()=>{ const el=$("#d-date"); if(el){ el.scrollIntoView({behavior:"smooth",block:"center"}); el.focus(); } },350);
+    return; }
+  const abrirAno = e.target.closest ? e.target.closest("[data-open-ano]") : null;
+  if(abrirAno){
+    anoSelecionado = abrirAno.dataset.openAno==="sem-ano" ? "sem-ano" : +abrirAno.dataset.openAno;
+    tab="watched"; activeListId=null; query="";
+    const cq=$("#cat-q"); if(cq){ cq.value=""; cq.closest(".salvar-linha").classList.remove("tem-texto"); }
+    try{ history.pushState({ozkariAno:anoSelecionado},""); }catch(err){}
+    animarProximoRender=true; render(); window.scrollTo(0,0); return;
+  }
   if(e.target.closest && e.target.closest("[data-cat-add],[data-cat-modo],.sug-add,#cat-mais,#cat-retry")) return;
   const catCard = e.target.closest ? e.target.closest("[data-cat-i]") : null;
   if(catCard){ const c = cat.itens[+catCard.dataset.catI]; if(c) abrirOpcoesCatalogo(c); return; }
   const sugCard = e.target.closest ? e.target.closest("[data-sug-i]") : null;
   if(sugCard && sugestoes){ const c = sugestoes[+sugCard.dataset.sugI];
     if(c) abrirOpcoesCatalogo({title:c.title,alt:c.alt_title||null,year:c.release_year||null,kind:c.kind,poster:c.poster_url||null}); return; }
-  const card = e.target.closest ? e.target.closest(".item,[data-abrir]") : null;
+  const card = e.target.closest ? e.target.closest(".item,.diario-linha,[data-abrir]") : null;
   const idCard = card && (card.dataset.id || card.dataset.abrir);
   if(idCard) abrirOpcoesBiblioteca(+idCard);
 });
@@ -3144,7 +3526,8 @@ window.addEventListener("popstate", ()=>{
      aberta (era isso que escondia o botao Excluir lista) */
   if(ignorarProximoPopstate){ ignorarProximoPopstate=false; return; }
   if(folhaAberta){ closeSheets(true); return; }
-  if(activeListId){ activeListId=null; render(); }
+  if(activeListId){ activeListId=null; render(); return; }
+  if(anoSelecionado){ anoSelecionado=null; render(); }
 });
 document.addEventListener("keydown", e=>{
   if(e.key==="Escape" && folhaAberta) closeSheets();
@@ -3197,7 +3580,7 @@ function opGarantir(status){
     release_year:c.year||null,
     group_year:status==="watched"?+hoje.slice(0,4):null,
     watched_date:status==="watched"?hoje:null,
-    rating:null, note:null, poster_url:c.poster||null, loved:false };
+    rating:null, note:null, poster_url:c.poster||null, loved:false, status_em:Date.now() };
   esquecerExclusaoTitulo(t);
   titles.unshift(t); opRef = {t};
   return t;
@@ -3227,8 +3610,11 @@ function desenharOpcoes(){
              :'<span class="op-semposter">'+esc(titulo)+'</span>')+
       '<div class="op-titulos"><div class="op-titulo">'+esc(titulo)+'</div>'+
       (ano?'<div class="op-ano">'+ano+'</div>':"")+'</div>'+
-      '<button class="op-assistir'+(assistido?" feito":"")+'" id="op-assistir" type="button">'+
-        OP_ICONES.olho+(assistido?"✓ Assistido":"Assistir")+'</button>'+
+      '<button class="op-assistir'+(assistido?" feito":"")+'" id="op-assistir" type="button" aria-pressed="'+assistido+'"'+
+        (assistido?' aria-label="Assistido. Tocar para desmarcar" title="Toca pra desmarcar"':"")+'>'+
+        (assistido
+          ? '<span class="op-linha">'+OP_ICONES.olho+'✓ Assistido</span><span class="op-desmarcar">↩ toca pra desmarcar</span>'
+          : OP_ICONES.olho+"Assistir")+'</button>'+
     '</div>'+
     '<div class="op-grade">'+
       '<button class="op-btn" id="op-listas" type="button">'+OP_ICONES.listas+'Ver listas</button>'+
@@ -3237,16 +3623,33 @@ function desenharOpcoes(){
       '<button class="op-btn'+(salvo?" salvo":"")+'" id="op-salvar" type="button" aria-pressed="'+salvo+'">'+OP_ICONES.salvar+(assistido?"Na biblioteca":salvo?"Salvo":"Salvar")+'</button>'+
     '</div>'+
     '<button class="op-detalhes op-onde-btn" id="op-onde" type="button">▶ Onde assistir no Brasil</button>'+
+    '<button class="op-detalhes" id="op-elenco" type="button">Elenco e direção</button>'+
     '<button class="op-detalhes" id="op-detalhes" type="button">Detalhes — nota, quando assistiu, indicações…</button>'+
     '<div id="op-sub"></div>';
-  $("#op-assistir").addEventListener("click",()=>{
+  $("#op-assistir").addEventListener("click",async()=>{
     const ja = opTituloAtual();
-    if(ja && ja.status==="watched"){ toast("Já está em Assistidos — data e nota ficam como estão"); return; }
+    if(ja && ja.status==="watched"){
+      /* 3.21: desmarcar de verdade (Jean: "nao tem como desmarcar") */
+      const nome = displayAlt(ja)||ja.title;
+      const sim = await dialogo({titulo:"Desmarcar como assistido?",
+        texto:"“"+nome+"” volta pra Quero ver. A data de assistido sai; nota, Amar, listas e pôster ficam.",
+        ok:"Desmarcar"});
+      if(!sim) return;
+      ja.status = "watchlist";
+      ja.watched_date = null;
+      ja.group_year = null;
+      ja.status_em = Date.now();
+      save(); render(); desenharOpcoes();
+      toast("“"+nome+"” voltou pra Quero ver");
+      return;
+    }
     const tt = opGarantir("watched");
     const hoje = new Date().toLocaleDateString("en-CA");
     tt.status = "watched";
     if(!tt.watched_date) tt.watched_date = hoje;
     if(!tt.group_year) tt.group_year = +tt.watched_date.slice(0,4);
+    tt.status_em = Date.now();
+    marcarAnoDoTitulo(tt);
     save(); render(); desenharOpcoes();
     toast("“"+(displayAlt(tt)||tt.title)+"” marcado como assistido hoje");
   });
@@ -3369,6 +3772,12 @@ function desenharOpcoes(){
       '<button class="btn ghost op-voltar" id="op-voltar" type="button">Voltar</button></div>';
     $("#op-voltar").addEventListener("click",desenharOpcoes);
   });
+  $("#op-elenco").addEventListener("click",()=>{
+    const tt = opTituloAtual();
+    const alvo = tt || {title:(opRef.c||{}).title, alt_title:(opRef.c||{}).alt||null,
+      kind:(opRef.c||{}).kind||"filme", release_year:(opRef.c||{}).year||null};
+    mostrarElenco(alvo, $("#op-sub"));
+  });
   $("#op-detalhes").addEventListener("click",()=>{
     const ja = opTituloAtual();
     if(ja){ openDetail(ja.id); return; }
@@ -3405,6 +3814,8 @@ function openDetail(id){
       (t.group_year?'<span class="badge plain">Visto em '+t.group_year+'</span>':"")+
       "</div></div></div>"+
     '<div class="detail-body">'+
+    '<div class="dsec" id="d-elenco"><h3>Elenco e direção</h3>'+
+    '<div class="empty">Procurando elenco…</div></div>'+
     '<div class="dsec" id="d-onde"><h3>Onde assistir</h3>'+
     '<p class="hint-line">Disponibilidade no Brasil — pode mudar com o tempo.</p>'+
     '<div class="empty">Procurando nos streamings…</div></div>'+
@@ -3444,11 +3855,13 @@ function openDetail(id){
     t.rating = +$("#d-rating").value || null;
     t.note = $("#d-note").value.trim() || null;
     const novoPoster = $("#d-poster").value.trim(); t.poster_url = novoPoster || (t.poster_url && String(t.poster_url).startsWith("data:") ? t.poster_url : null);
+    t.status_em = Date.now();
+    if(t.status==="watched") marcarAnoDoTitulo(t);
     save(); render(); closeSheets(); toast("Salvo");
   });
   const mw = $("#d-watched");
   if(mw) mw.addEventListener("click",()=>{
-    t.status="watched";
+    t.status="watched"; t.status_em = Date.now();
     t.watched_date = $("#d-date").value || null;
     t.group_year = t.watched_date ? +t.watched_date.slice(0,4) : (+$("#d-group").value || null);
     save(); tab="watched"; render(); closeSheets(); toast("Marcado como assistido");
@@ -3636,6 +4049,7 @@ function ofertasHtml(ofertas, limitado, erroRede){
     (limitado?'<br>A consulta completa pode estar limitada neste navegador; no app ela é completa.':"")+"</div>";
 }
 function carregarDetalheExtras(t){
+  mostrarElenco(t, $("#d-elenco"));
   const aindaAberto = () => {
     const el = $("#d-title");
     return el && $("#sheet-detail").classList.contains("open") && norm(el.value)===norm(t.title);
@@ -3673,7 +4087,7 @@ function carregarDetalheExtras(t){
           status:"watchlist", release_year:c.release_year||null, group_year:null,
           watched_date:null, rating:null,
           note:"Indicação: "+(c.mesmoDiretor?"mesmo diretor de ":"parecido com ")+t.title,
-          poster_url:c.poster_url});
+          poster_url:c.poster_url, loved:false, status_em:Date.now()});
         save(); render();
         lista = lista.filter(x=>x!==c); desenhar();
         toast("“"+c.title+"” entrou no Quero ver");
@@ -3805,6 +4219,7 @@ async function doAddSearch(){
     (c.poster?'<img loading="lazy" decoding="async" src="'+esc(posterPequeno(c.poster))+'" alt="">':'<img alt="">')+
     '<span><span class="ct">'+esc(c.title)+'</span><div class="cm">'+(c.year||"")+" · "+(c.kind==="serie"?"Série":"Filme")+"</div></span></button>").join("");
   box.querySelectorAll(".cand").forEach(el=>el.addEventListener("click",()=>{
+    box.querySelectorAll(".cand").forEach(x=>x.classList.toggle("escolhido", x===el));
     const c = cands[+el.dataset.i];
     $("#add-title").value = c.title;
     if(c.alt) $("#add-alt").value = c.alt;
@@ -3820,7 +4235,9 @@ async function doAddSearch(){
 }
 function updatePrev(){
   const u = $("#add-poster").value.trim(), img = $("#add-prev");
-  if(u){ img.src=u; img.style.display="block"; } else img.style.display="none";
+  const vazio = $("#add-prev-vazio");
+  if(u){ img.src=u; img.style.display="block"; if(vazio) vazio.style.display="none"; }
+  else { img.style.display="none"; if(vazio) vazio.style.display=""; }
 }
 $("#add-search").addEventListener("click",doAddSearch);
 let addBuscaTimer=null;
@@ -3872,11 +4289,15 @@ $("#add-save").addEventListener("click",()=>{
     watched_date: status==="watched" ? ($("#add-quando").value || null) : null,
     group_year: status==="watched" && $("#add-quando").value ? +$("#add-quando").value.slice(0,4) : null,
     rating: null, note: null,
-    poster_url: $("#add-poster").value.trim() || null
+    poster_url: $("#add-poster").value.trim() || null,
+    loved: false, status_em: Date.now()
   };
   esquecerExclusaoTitulo(t);
   titles.unshift(t);
-  save(); tab=status; activeListId=null; render(); closeSheets(); toast("Adicionado: "+title);
+  save(); tab=status; activeListId=null;
+  if(status==="watched") marcarAnoDoTitulo(t);
+  else anoSelecionado=null;
+  render(); closeSheets(); toast("Adicionado: "+title);
   ["add-q","add-title","add-alt","add-year","add-poster","add-quando"].forEach(id=>$("#"+id).value="");
   $("#add-cands").innerHTML=""; updatePrev();
 });
@@ -3926,7 +4347,9 @@ function normalizeImported(o){
     watched_date: o.watched_date?String(o.watched_date).slice(0,10):null,
     rating: num(o.rating)==null?null:Math.max(0,Math.min(5,num(o.rating))),
     note: o.note?String(o.note):null,
-    poster_url: o.poster_url && !String(o.poster_url).startsWith("./blobs") ? String(o.poster_url) : null
+    poster_url: o.poster_url && !String(o.poster_url).startsWith("./blobs") ? String(o.poster_url) : null,
+    loved: !!o.loved,
+    status_em: num(o.status_em) || null
   };
 }
 function importList(list, silencioso){
@@ -3942,7 +4365,19 @@ function importList(list, silencioso){
     const ex=byKey.get(key(inc)) || titles.find(t=>norm(t.title)===norm(inc.title));
     if(ex){
       let changed=false;
-      for(const f of ["alt_title","release_year","group_year","watched_date","rating","note","poster_url"]){
+      /* 3.21: marcar/desmarcar mais novo vence na sincronizacao;
+         sem isto a copia da nuvem ressuscitava assistido e a data */
+      const emLocal = +ex.status_em || 0, emInc = +inc.status_em || 0;
+      if(emInc > emLocal){
+        if(ex.status!==inc.status || ex.watched_date!==inc.watched_date ||
+           ex.group_year!==inc.group_year) changed=true;
+        ex.status=inc.status; ex.watched_date=inc.watched_date;
+        ex.group_year=inc.group_year; ex.status_em=emInc;
+      }
+      const campos = emLocal > emInc
+        ? ["alt_title","release_year","rating","note","poster_url"]
+        : ["alt_title","release_year","group_year","watched_date","rating","note","poster_url"];
+      for(const f of campos) {
         if((ex[f]==null||ex[f]==="") && inc[f]!=null && inc[f]!==""){ ex[f]=inc[f]; changed=true; }
       }
       if(changed) updated++;
@@ -4134,20 +4569,34 @@ function renderCatalogo(){
   } else if(!cat.itens.length){
     corpo = '<div class="empty">Nada aqui ainda. Busca um título no painel acima ou escolhe outra fileira.</div>';
   } else {
-    corpo = '<div class="grid">'+cat.itens.map(catCardHtml).join("")+"</div>"+
+    const pares = cat.itens.map((c,i)=>[c,i])
+      .filter(([c])=>kindFilter==="todos" || c.kind===kindFilter);
+    corpo = (pares.length
+      ? '<div class="grid">'+pares.map(([c,i])=>catCardHtml(c,i)).join("")+"</div>"
+      : '<div class="empty">Nada desse tipo nos resultados. Toca em TODOS pra ver tudo.</div>')+
       (cat.erro?'<p class="cat-fonte">'+esc(cat.erro)+"</p>":"")+
       (!cat.fim?'<div class="cat-mais"><button id="cat-mais" '+(cat.carregando?"disabled":"")+">"+(cat.carregando?"Carregando…":"Carregar mais")+"</button></div>":"")+
       '<p class="cat-fonte">Catálogo real: séries do TVMaze (paginação longa, “carregar mais” continua), filmes em alta e por gênero da Apple Brasil, busca por título em português e inglês. Nenhum catálogo tem literalmente todos os filmes e séries já feitos — este mostra o maior acervo que as fontes gratuitas liberam, sem inventar título.</p>';
   }
+  let bibHtml = "";
+  if(cat.modo==="busca" && cat.busca){
+    const nq = norm(cat.busca);
+    const bib = titles.filter(t=>chaveBusca(t).includes(nq) &&
+      (kindFilter==="todos" || t.kind===kindFilter) &&
+      (!anoSelecionado || (anoDe(t)||"sem-ano")===anoSelecionado) &&
+      (!buscaRetorno || !buscaRetorno.activeListId ||
+        (lists.find(l=>l.id===buscaRetorno.activeListId)||{titleIds:[]}).titleIds.includes(t.id))
+    ).slice(0,24);
+    if(bib.length) bibHtml = '<div class="yearhead"><h2>Na tua biblioteca</h2><span class="n">'+bib.length+'</span></div>'+
+      '<div class="grid">'+bib.map(itemHtml).join("")+"</div>";
+  }
   const html = '<div class="yearhead"><h2>Catálogo</h2><span class="n">'+cat.itens.length+'</span></div>'+
-    catDeckHtml()+
+    catDeckHtml()+ bibHtml +
     '<div class="yearhead"><h2>'+esc(catTituloAtual())+'</h2><span class="n">'+cat.itens.length+'</span></div>'+corpo;
   if(!definirMain(html)) return;
   document.querySelectorAll("[data-cat-modo]").forEach(el=>el.addEventListener("click",()=>{
     cat = { modo:el.dataset.catModo, genero:el.dataset.catGenero||null, itens:[], pagina:-1,
       fim:false, carregando:false, erro:"", busca:"", token:(cat.token||0)+1 };
-    const inp=$("#search"); if(inp){ inp.value=""; delete inp.dataset.digitado;
-      inp.closest(".search").classList.remove("tem-texto"); }
     const cq=$("#cat-q"); if(cq){ cq.value=""; delete cq.dataset.digitado;
       cq.closest(".salvar-linha").classList.remove("tem-texto"); }
     renderCatalogo(); catCarregar(false);
@@ -4163,7 +4612,7 @@ function renderCatalogo(){
       release_year:c.year||null,
       group_year:status==="watched"?+hoje.slice(0,4):null,
       watched_date:status==="watched"?hoje:null,
-      rating:null, note:null, poster_url:c.poster||null });
+      rating:null, note:null, poster_url:c.poster||null, loved:false, status_em:Date.now() });
     save();
     toast("“"+c.title+"” entrou em "+(status==="watched"?"Assistidos":"Quero ver"));
     renderCatalogo();
@@ -4172,9 +4621,8 @@ function renderCatalogo(){
   const retry=$("#cat-retry"); if(retry) retry.addEventListener("click",()=>{ cat.itens=[]; cat.pagina=-1; cat.fim=false; renderCatalogo(); catCarregar(false); });
 }
 function abrirCatalogo(busca){
+  if(!busca) buscaRetorno = null;
   tab="catalogo"; activeListId=null; query="";
-  const inp=$("#search");
-  if(inp){ inp.value=busca||""; if(busca) inp.dataset.digitado="1"; else delete inp.dataset.digitado; inp.closest(".search").classList.toggle("tem-texto",!!busca); }
   const cq0=$("#cat-q"); if(cq0){ cq0.value=busca||""; if(busca) cq0.dataset.digitado="1"; else delete cq0.dataset.digitado;
     cq0.closest(".salvar-linha").classList.toggle("tem-texto",!!busca); }
   if(busca){
@@ -4188,12 +4636,10 @@ function abrirCatalogo(busca){
    catalogo nao mudava — captura do Jean 22:19); nas outras abas filtra
    a biblioteca. Chips TODOS/FILMES/SERIES somem no Catalogo. */
 function atualizarBarraBusca(){
-  const inp=$("#search"); if(!inp) return;
-  const noCatalogo = tab==="catalogo";
-  const chips=$("#chips"); if(chips) chips.hidden = noCatalogo;
-  const lc=$("#listchips"); if(lc && noCatalogo) lc.innerHTML="";
-  inp.placeholder = noCatalogo ? "Buscar filme ou série no catálogo…" : "Pesquisar na tua biblioteca…";
-  inp.setAttribute("aria-label", noCatalogo ? "Buscar filme ou série no catálogo" : "Buscar filme ou série em inglês ou português");
+  /* 3.21: uma barra so (a do painel). Chips TODOS/FILMES/SERIES
+     continuam visiveis e filtrando tambem no catalogo/diario. */
+  const chips=$("#chips"); if(chips) chips.hidden = false;
+  const lc=$("#listchips"); if(lc && tab==="catalogo") lc.innerHTML="";
 }
 function buscarCatalogoDaBarra(q){
   q=String(q||"").trim();
@@ -4210,18 +4656,23 @@ function buscarCatalogoDaBarra(q){
 /* ---------- navegação ---------- */
 function limparBusca(){
   query=""; clearTimeout(buscaTimer);
-  const inp=$("#search");
-  if(inp){ inp.value=""; delete inp.dataset.digitado; inp.closest(".search").classList.remove("tem-texto"); }
   const cq=$("#cat-q");
   if(cq){ cq.value=""; delete cq.dataset.digitado; cq.closest(".salvar-linha").classList.remove("tem-texto"); }
-  if(tab==="catalogo"){ buscarCatalogoDaBarra(""); return; }
-  /* fora do Catalogo: se havia busca guardada, proxima abertura e Em alta */
   if(cat.modo==="busca") cat={ modo:"alta", genero:null, itens:[], pagina:-1, fim:false, carregando:false, erro:"", busca:"", token:(cat.token||0)+1 };
+  /* X volta pra onde a busca comecou (diario, lista do ano, lista...) */
+  if(buscaRetorno){
+    const r = buscaRetorno; buscaRetorno = null;
+    tab=r.tab; anoSelecionado=r.anoSelecionado; activeListId=r.activeListId;
+    animarProximoRender=true; render(); return;
+  }
+  if(tab==="catalogo"){ buscarCatalogoDaBarra(""); return; }
   render();
 }
 function irParaAba(nova){
-  tab=nova; activeListId=null; query="";
-  const inp=$("#search"); if(inp){ inp.value=""; inp.closest(".search").classList.remove("tem-texto"); }
+  tab=nova; activeListId=null; anoSelecionado=null; buscaRetorno=null; query="";
+  if(cat.modo==="busca") cat={ modo:"alta", genero:null, itens:[], pagina:-1, fim:false, carregando:false, erro:"", busca:"", token:(cat.token||0)+1 };
+  const cq=$("#cat-q");
+  if(cq){ cq.value=""; delete cq.dataset.digitado; cq.closest(".salvar-linha").classList.remove("tem-texto"); }
   animarProximoRender=true; render(); window.scrollTo(0,0);
 }
 $("#tab-watched").addEventListener("click",()=>irParaAba("watched"));
@@ -4229,13 +4680,19 @@ $("#tab-watchlist").addEventListener("click",()=>irParaAba("watchlist"));
 $("#tab-sugestoes").addEventListener("click",()=>{irParaAba("sugestoes");if(!sugestoes)carregarSugestoes();});
 $("#tab-listas").addEventListener("click",()=>irParaAba("listas"));
 $("#tab-catalogo").addEventListener("click",()=>abrirCatalogo());
-const catBuscar=()=>{ const el=$("#cat-q"); const q=el.value.trim(); if(q && !ehLixoBusca(q) && !(ehLinkColado(q) && !el.dataset.digitado)) abrirCatalogo(q); else { if(q) el.value=""; abrirCatalogo(); } };
+const catBuscar=()=>{ const el=$("#cat-q"); const q=el.value.trim();
+  if(q && !ehLixoBusca(q) && !(ehLinkColado(q) && !el.dataset.digitado)){
+    if(tab!=="catalogo") buscaRetorno={tab, anoSelecionado, activeListId};
+    abrirCatalogo(q);
+  } else { if(q) el.value=""; abrirCatalogo(); } };
 $("#cat-buscar-btn").addEventListener("click",catBuscar);
 $("#cat-q").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); catBuscar(); } });
 /* 3.15: X do painel e apagar ate vazio voltam pro Em alta na hora */
 $("#cat-clear").addEventListener("click",()=>{ limparBusca(); $("#cat-q").blur(); });
 let catPainelTimer=null;
 $("#cat-q").addEventListener("input",e=>{
+  if(ehLixoBusca(e.target.value)){ e.target.value=""; delete e.target.dataset.digitado;
+    e.target.closest(".salvar-linha").classList.remove("tem-texto"); return; }
   e.target.closest(".salvar-linha").classList.toggle("tem-texto",!!e.target.value);
   const q=e.target.value.trim();
   clearTimeout(catPainelTimer);
@@ -4258,49 +4715,13 @@ function syncFiltros(){
 }
 $("#chips").querySelectorAll("button").forEach(c=>c.addEventListener("click",()=>{
   const f=c.dataset.filter;
-  if(f==="tudo"){ kindFilter="todos"; tab="watched"; activeListId=null; }
+  if(f==="tudo"){ kindFilter="todos";
+    if(tab!=="catalogo" && tab!=="stats"){ tab="watched"; activeListId=null; } }
   else if(f==="filme"||f==="serie"){ kindFilter=f; if(tab==="listas"||tab==="sugestoes") tab="watched"; }
   else { tab=f; activeListId=null; }
   syncFiltros(); animarProximoRender=true; render();
 }));
-const btnBusca=$("#toggle-search");
-if(btnBusca) btnBusca.addEventListener("click",()=>{
-  const tb=$("#search-toolbar"); tb.hidden=!tb.hidden;
-  if(!tb.hidden) setTimeout(()=>$("#search").focus(),40);
-  else if(query) limparBusca();
-});
 let buscaTimer = null;
-const campoBusca = $("#search");
-campoBusca.addEventListener("input",e=>{
-  if(ehLixoBusca(e.target.value) || (ehLinkColado(e.target.value) && !e.target.dataset.digitado)){
-    e.target.value=""; query="";
-    e.target.closest(".search").classList.remove("tem-texto");
-    clearTimeout(buscaTimer); buscaTimer=setTimeout(render,70); return;
-  }
-  e.target.closest(".search").classList.toggle("tem-texto", !!e.target.value);
-  if(tab==="catalogo"){
-    query="";
-    const q=e.target.value.trim();
-    clearTimeout(buscaTimer);
-    if(!q) buscaTimer=setTimeout(()=>buscarCatalogoDaBarra(""),250);
-    else if(q.length>=2) buscaTimer=setTimeout(()=>buscarCatalogoDaBarra(q),450);
-    return;
-  }
-  query=norm(e.target.value);
-  clearTimeout(buscaTimer); buscaTimer=setTimeout(render,70);
-});
-/* busca fixa no topo (sticky): focar nao rola a pagina nem esconde a navegacao */
-campoBusca.addEventListener("keydown",e=>{
-  if(e.key==="Enter"){
-    e.preventDefault();
-    if(tab==="catalogo" && campoBusca.value.trim().length>=2){
-      clearTimeout(buscaTimer); buscarCatalogoDaBarra(campoBusca.value);
-    }
-    campoBusca.blur();
-  }
-  if(e.key==="Escape" && campoBusca.value){ e.preventDefault(); limparBusca(); }
-});
-$("#search-clear").addEventListener("click",()=>{ limparBusca(); campoBusca.blur(); });
 
 /* ===== 3.7/3.8: busca sempre abre vazia (bugs do Jean, 2026-12-21) =====
    Nao ha leitura de area de transferencia no app; o link aparecia por
@@ -4325,7 +4746,7 @@ function ehLixoBusca(v){
   return false;
 }
 (function guardaBuscaVazia(){
-  const ids = ["cat-q","search","add-q","listadd-q"];
+  const ids = ["cat-q","add-q","listadd-q"];
   const campos = ids.map(id=>document.getElementById(id)).filter(Boolean);
   function limparCampo(el){
     if(!el.value) return false;
@@ -5048,6 +5469,433 @@ async function carregarAssinantes(){
 }
 $("#admin-refresh").addEventListener("click", carregarAssinantes);
 $("#btn-dados").addEventListener("click", ()=>{ if(ehDonoVerificado()) carregarAssinantes(); });
+
+/* ================= 3.21: funcoes novas =================
+   So o que funciona inteiro (Jean 23:36): estatisticas, importar
+   CSV do Letterboxd uma vez, sorteio, compartilhar resumo e
+   elenco com fotos. Nada fingido: so o que funciona inteiro. */
+function marcarAnoDoTitulo(t){
+  /* ao salvar/marcar assistido, o chip do ano ja fica marcado */
+  if(!ehContaDoJean() || !t || t.status!=="watched") return;
+  anoSelecionado = anoDe(t) || "sem-ano";
+  tab = "watched"; activeListId = null;
+}
+/* campo focado sobe pra vista com o teclado aberto */
+document.querySelectorAll("#sheet-add,#sheet-detail").forEach(sh=>{
+  sh.addEventListener("focusin",e=>{
+    if(e.target.matches && e.target.matches("input,select,textarea"))
+      setTimeout(()=>{ try{ e.target.scrollIntoView({behavior:"smooth",block:"center"}); }catch(err){} },280);
+  });
+});
+
+/* ---------- estatisticas ---------- */
+function barraHtml(rotulo, valor, max, sufixo){
+  const pct = max ? Math.max(3, Math.round(valor/max*100)) : 0;
+  return '<div class="barra-linha"><span>'+esc(rotulo)+'</span>'+
+    '<span class="barra-trilho"><span class="barra-fill" style="width:'+pct+'%"></span></span>'+
+    '<b>'+valor+(sufixo||"")+'</b></div>';
+}
+function renderStats(){
+  const assistidos = titles.filter(t=>t.status==="watched");
+  const {keys, grupos} = chipsAnosHtml();
+  const anosNum = keys.filter(k=>k!=="sem-ano");
+  if(statsAno && !anosNum.includes(statsAno)) statsAno = null;
+  const sel = statsAno ? assistidos.filter(t=>anoDe(t)===statsAno) : assistidos;
+  const notas = sel.filter(t=>t.rating);
+  const media = notas.length ? notas.reduce((a,t)=>a+t.rating,0)/notas.length : null;
+  const filmes = sel.filter(t=>t.kind!=="serie").length;
+  const series = sel.filter(t=>t.kind==="serie").length;
+  const amados = sel.filter(t=>t.loved).length;
+  const meses = new Array(12).fill(0);
+  for(const t of sel){
+    if(t.watched_date){ const m=+String(t.watched_date).slice(5,7)-1;
+      if(m>=0 && m<12) meses[m]++; }
+  }
+  const decadas = new Map(); let semAnoLanc = 0;
+  for(const t of sel){
+    if(t.release_year){ const d=Math.floor(t.release_year/10)*10;
+      decadas.set(d,(decadas.get(d)||0)+1); }
+    else semAnoLanc++;
+  }
+  const decKeys = [...decadas.keys()].sort((a,b)=>b-a);
+  const maxMes = Math.max(...meses,0), maxDec = Math.max(...decadas.values(),0);
+  const maxAno = Math.max(...grupos.values(),0);
+  definirMain(
+    '<div class="diario-bar"><h2>Estatísticas</h2><div class="diario-acoes">'+
+    '<button class="btn-mini" data-acao="voltar-assistidos" type="button">← Assistidos</button>'+
+    '<button class="btn-mini" data-acao="compartilhar" type="button">Compartilhar</button></div></div>'+
+    '<div class="stats-anos">'+
+    '<button class="chip'+(!statsAno?" on":"")+'" data-stats-ano="" type="button">Todos os anos</button>'+
+    anosNum.map(k=>'<button class="chip year'+(statsAno===k?" on":"")+'" data-stats-ano="'+k+'" type="button">'+k+
+      '<span class="chip-n">'+grupos.get(k)+'</span></button>').join("")+'</div>'+
+    '<div class="stats-grade">'+
+    '<div class="stats-card"><small>Assistidos'+(statsAno?" em "+statsAno:"")+'</small><b>'+sel.length+'</b></div>'+
+    '<div class="stats-card"><small>Nota média</small><b>'+(media==null?"—":"★"+media.toFixed(1).replace(".",","))+'</b></div>'+
+    '<div class="stats-card"><small>Filmes × séries</small><b>'+filmes+' × '+series+'</b></div>'+
+    '<div class="stats-card"><small>Amados</small><b>♥ '+amados+'</b></div></div>'+
+    '<div class="stats-sec"><h3>Assistidos por mês'+(statsAno?" · "+statsAno:" (todos os anos)")+'</h3>'+
+    meses.map((v,m)=>barraHtml(MESES_PT[m], v, maxMes)).join("")+'</div>'+
+    '<div class="stats-sec"><h3>Décadas (ano de lançamento)</h3>'+
+    (decKeys.length ? decKeys.map(d=>barraHtml(d+"s", decadas.get(d), maxDec)).join("") : '<p class="hint">Sem ano de lançamento nos títulos.</p>')+
+    (semAnoLanc?'<p class="hint">'+semAnoLanc+' sem ano de lançamento.</p>':"")+'</div>'+
+    '<div class="stats-sec"><h3>Listas por ano</h3>'+
+    (keys.length ? keys.map(k=>'<button class="listcard ano-card" data-open-ano="'+k+'" type="button" style="width:100%;margin-bottom:8px">'+
+      '<span class="lname2">'+(k==="sem-ano"?"Sem ano":k)+'<small>lista do ano · automática</small></span>'+
+      '<span class="n">'+grupos.get(k)+'</span></button>').join("")
+      : '<p class="hint">Nenhum assistido ainda.</p>')+'</div>'
+  );
+  document.querySelectorAll("[data-stats-ano]").forEach(b=>
+    b.addEventListener("click",()=>{ statsAno = b.dataset.statsAno ? +b.dataset.statsAno : null; renderStats(); }));
+}
+
+/* ---------- importar CSV do Letterboxd (uma vez, sem login) ---------- */
+function campoCsv(row, nomes){
+  const chaves = Object.keys(row);
+  for(const n of nomes){
+    const k = chaves.find(x=>x.trim().toLowerCase()===n);
+    if(k && String(row[k]).trim()!=="") return String(row[k]).trim();
+  }
+  return "";
+}
+async function importarLetterboxd(file){
+  const msg = $("#lb-msg");
+  const dizer = t => { if(msg) msg.textContent = t; };
+  let text;
+  try{ text = await file.text(); }
+  catch(e){ dizer("Não consegui ler o arquivo. Nada foi mudado."); return; }
+  let rows;
+  try{ rows = parseCsv(text); }catch(e){ rows = []; }
+  const temNome = rows.length && Object.keys(rows[0]).some(k=>k.trim().toLowerCase()==="name");
+  const validas = temNome ? rows.filter(r=>campoCsv(r,["name"])) : [];
+  if(!validas.length){
+    dizer("Arquivo não reconhecido: precisa ser um CSV do Letterboxd com a coluna Name. Nada foi mudado.");
+    return;
+  }
+  const selTipo = $("#lb-tipo") ? $("#lb-tipo").value : "auto";
+  const nomeArq = (file.name||"").toLowerCase();
+  let tipo = selTipo;
+  if(tipo==="auto"){
+    if(nomeArq.includes("watchlist")) tipo = "watchlist";
+    else if(/diary|ratings|watched/.test(nomeArq)) tipo = "watched";
+    else if(validas.some(r=>campoCsv(r,["watched date","rating"]))) tipo = "watched";
+    else tipo = "watchlist";
+  }
+  let novos=0, atualizados=0, duplicados=0;
+  const vistos = new Set();
+  for(const r of validas){
+    const nome = campoCsv(r,["name"]);
+    const ano = parseInt(campoCsv(r,["year"]),10) || null;
+    const dataVisto = campoCsv(r,["watched date"]).slice(0,10);
+    const dataOk = /^\d{4}-\d{2}-\d{2}$/.test(dataVisto) ? dataVisto : null;
+    const notaRaw = parseFloat(campoCsv(r,["rating"]).replace(",","."));
+    const nota = isNaN(notaRaw) ? null : Math.max(0,Math.min(5,notaRaw));
+    const tags = campoCsv(r,["tags"]).toLowerCase();
+    const amado = /^(yes|true|1)$/i.test(campoCsv(r,["liked"])) ||
+      /(^|[,\s])(amado|favorito|liked)([,\s]|$)/.test(tags);
+    const chave = norm(nome)+"|"+(ano||"");
+    const ex = titles.find(t=>norm(t.title)===norm(nome) &&
+      (!ano || !t.release_year || +t.release_year===ano));
+    if(vistos.has(chave) && !dataOk){ duplicados++; continue; }
+    vistos.add(chave);
+    if(!ex){
+      const t = { id: Date.now()+Math.floor(Math.random()*1000000), title:nome,
+        alt_title:null, kind:"filme", status:tipo, release_year:ano,
+        group_year: tipo==="watched" && dataOk ? +dataOk.slice(0,4) : null,
+        watched_date: tipo==="watched" ? dataOk : null,
+        rating:nota, note:null, poster_url:null, loved:amado, status_em:Date.now() };
+      esquecerExclusaoTitulo(t);
+      titles.unshift(t); novos++;
+    } else {
+      let mudou = false;
+      if(tipo==="watched" && ex.status!=="watched"){
+        ex.status="watched"; ex.status_em=Date.now(); mudou=true;
+      }
+      if(tipo==="watched" && dataOk &&
+         (!ex.watched_date || dataOk > String(ex.watched_date).slice(0,10))){
+        ex.watched_date=dataOk; ex.group_year=+dataOk.slice(0,4);
+        ex.status_em=Date.now(); mudou=true;
+      }
+      if(nota!=null && ex.rating==null){ ex.rating=nota; mudou=true; }
+      if(amado && !ex.loved){ ex.loved=true; mudou=true; }
+      if(ano && !ex.release_year){ ex.release_year=ano; mudou=true; }
+      if(mudou) atualizados++; else duplicados++;
+    }
+  }
+  save(); render();
+  dizer("Importação pronta ("+(tipo==="watched"?"assistidos":"quero ver")+"): "+
+    novos+" novo(s), "+atualizados+" atualizado(s), "+duplicados+
+    " duplicado(s)/sem mudança. Nada foi apagado e nada sincroniza com o Letterboxd.");
+  toast("CSV importado: "+novos+" novo(s)");
+}
+const lbFile = $("#lb-file");
+if(lbFile) lbFile.addEventListener("change",e=>{
+  const f = e.target.files && e.target.files[0];
+  if(f) importarLetterboxd(f);
+  e.target.value = "";
+});
+
+/* ---------- sorteio do Quero ver ---------- */
+function sortearQueroVer(){
+  const lista = titles.filter(t=>t.status==="watchlist");
+  if(!lista.length){ toast("Quero ver está vazio — nada pra sortear"); return; }
+  const escolhido = lista[Math.floor(Math.random()*lista.length)];
+  const reduzido = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduzido){ abrirOpcoesBiblioteca(escolhido.id); return; }
+  const back = document.createElement("div");
+  back.className = "sorteio-back";
+  back.innerHTML = '<div class="sorteio-caixa"><div class="dado">🎲</div>'+
+    '<div class="sorteio-titulo"></div><div class="sorteio-sub">sorteando do teu Quero ver…</div></div>';
+  document.body.appendChild(back);
+  const rotulo = back.querySelector(".sorteio-titulo");
+  let giros = 0;
+  const timer = setInterval(()=>{
+    const t = lista[Math.floor(Math.random()*lista.length)];
+    rotulo.textContent = displayAlt(t)||t.title;
+    if(++giros>=9){
+      clearInterval(timer);
+      rotulo.textContent = displayAlt(escolhido)||escolhido.title;
+      back.querySelector(".sorteio-sub").textContent = "foi esse!";
+      setTimeout(()=>{ back.remove(); abrirOpcoesBiblioteca(escolhido.id); },420);
+    }
+  },90);
+  back.addEventListener("click",()=>{ clearInterval(timer); back.remove(); });
+}
+
+/* ---------- compartilhar resumo (pelo aparelho, sem pagina) ---------- */
+function opcoesCompartilhar(){
+  const ops = [
+    {id:"contagens", rotulo:"Contagens e nota média", ligado:true},
+    {id:"ultimos", rotulo:"Últimos assistidos", ligado:true},
+    {id:"anos", rotulo:"Assistidos por ano", ligado:false},
+    {id:"amados", rotulo:"Amados", ligado:false}
+  ];
+  for(const l of lists)
+    ops.push({id:"lista:"+l.id, rotulo:"Lista “"+l.name+"” ("+l.titleIds.length+")", ligado:false});
+  return ops;
+}
+function textoCompartilhar(ligados){
+  const assistidos = titles.filter(t=>t.status==="watched");
+  const quero = titles.filter(t=>t.status==="watchlist");
+  const notas = assistidos.filter(t=>t.rating);
+  const media = notas.length ? notas.reduce((a,t)=>a+t.rating,0)/notas.length : null;
+  const linhas = ["Meu Ozkari — filmes e séries"];
+  if(ligados.has("contagens"))
+    linhas.push(assistidos.length+" assistidos · "+quero.length+" quero ver"+
+      (media==null?"":" · nota média ★"+media.toFixed(1).replace(".",",")));
+  if(ligados.has("ultimos")){
+    const ult = assistidos.filter(t=>t.watched_date)
+      .sort((a,b)=>String(b.watched_date).localeCompare(String(a.watched_date))).slice(0,5);
+    if(ult.length) linhas.push("Últimos assistidos: "+
+      ult.map(t=>(displayAlt(t)||t.title)+(t.rating?" ★"+String(t.rating).replace(".",","):"")).join(", "));
+  }
+  if(ligados.has("anos")){
+    const {keys, grupos} = chipsAnosHtml();
+    if(keys.length) linhas.push("Por ano: "+keys.map(k=>
+      (k==="sem-ano"?"sem ano":k)+" · "+grupos.get(k)).join(", "));
+  }
+  if(ligados.has("amados")){
+    const am = assistidos.filter(t=>t.loved);
+    linhas.push(am.length+" amado(s)"+
+      (am.length?": "+am.slice(0,8).map(t=>displayAlt(t)||t.title).join(", "):""));
+  }
+  for(const l of lists){
+    if(!ligados.has("lista:"+l.id)) continue;
+    const nomes = l.titleIds.map(id=>titles.find(t=>t.id===id)).filter(Boolean)
+      .map(t=>displayAlt(t)||t.title);
+    linhas.push("Lista “"+l.name+"” ("+nomes.length+"): "+nomes.slice(0,15).join(", "));
+  }
+  linhas.push("ozkari · tracker de filmes e séries");
+  return linhas.join("\n");
+}
+function abrirCompartilhar(){
+  const box = $("#comp-opcoes");
+  const ops = opcoesCompartilhar();
+  box.innerHTML = ops.map(o=>'<label><input type="checkbox" data-comp="'+esc(o.id)+'"'+
+    (o.ligado?" checked":"")+'> '+esc(o.rotulo)+'</label>').join("");
+  const atualizar = ()=>{
+    const ligados = new Set([...box.querySelectorAll("input:checked")].map(i=>i.dataset.comp));
+    $("#comp-texto").value = textoCompartilhar(ligados);
+  };
+  box.querySelectorAll("input").forEach(i=>i.addEventListener("change",atualizar));
+  atualizar();
+  openSheet("sheet-compartilhar");
+}
+const btnComp = $("#btn-compartilhar");
+if(btnComp) btnComp.addEventListener("click",abrirCompartilhar);
+async function copiarTextoComp(){
+  const texto = $("#comp-texto").value;
+  try{ await navigator.clipboard.writeText(texto); toast("Resumo copiado"); return true; }
+  catch(e){
+    const ta = $("#comp-texto"); ta.focus(); ta.select();
+    try{ document.execCommand("copy"); toast("Resumo copiado"); return true; }
+    catch(err){ toast("Seleciona o texto e copia"); return false; }
+  }
+}
+$("#comp-copiar").addEventListener("click",copiarTextoComp);
+$("#comp-partilhar").addEventListener("click",async()=>{
+  const texto = $("#comp-texto").value;
+  if(navigator.share){
+    try{ await navigator.share({title:"Meu Ozkari", text:texto}); return; }
+    catch(e){ if(e && e.name==="AbortError") return; }
+  }
+  copiarTextoComp();
+});
+
+/* ---------- elenco e direcao com fotos ---------- */
+function iniciaisPessoa(nome){
+  const partes = String(nome||"").trim().split(/\s+/).filter(Boolean);
+  if(!partes.length) return "?";
+  return (partes[0][0] + (partes.length>1 ? partes[partes.length-1][0] : "")).toUpperCase();
+}
+function pessoaCardHtml(p, i){
+  const foto = p.foto
+    ? '<img loading="lazy" decoding="async" src="'+esc(p.foto)+'" alt="Foto de '+esc(p.nome)+
+      '" onerror="this.outerHTML=\'<span class=elenco-inicial>'+esc(iniciaisPessoa(p.nome))+'</span>\'">'
+    : '<span class="elenco-inicial">'+esc(iniciaisPessoa(p.nome))+'</span>';
+  return '<div class="elenco-card" style="--i:'+(i%12)+'">'+
+    '<span class="elenco-foto">'+foto+'</span>'+
+    '<span class="elenco-nome">'+esc(p.nome)+'</span>'+
+    (p.personagem?'<span class="elenco-papel">como '+esc(p.personagem)+'</span>':"")+
+    (p.papel?'<span class="elenco-papel">'+esc(p.papel)+'</span>':"")+'</div>';
+}
+async function elencoTVMaze(alvo){
+  const nomes = [alvo.title, alvo.alt_title].filter(Boolean);
+  let melhor = null;
+  for(const nome of nomes){
+    const r = await fetch("https://api.tvmaze.com/search/shows?q="+encodeURIComponent(nome));
+    if(!r.ok) throw new Error("tvmaze "+r.status);
+    const lista = await r.json();
+    for(const item of lista||[]){
+      const show = item.show; if(!show) continue;
+      let sc = 0;
+      if(norm(show.name)===norm(alvo.title)) sc += 4;
+      if(alvo.alt_title && norm(show.name)===norm(alvo.alt_title)) sc += 4;
+      const anoShow = show.premiered ? +String(show.premiered).slice(0,4) : null;
+      if(alvo.release_year && anoShow) sc += (anoShow===+alvo.release_year ? 3 : -3);
+      if(!melhor || sc>melhor.sc) melhor = {sc, show};
+    }
+    if(melhor && melhor.sc>=7) break;
+  }
+  if(!melhor || melhor.sc<4) return null;
+  const id = melhor.show.id;
+  const [castR, crewR] = await Promise.all([
+    fetch("https://api.tvmaze.com/shows/"+id+"/cast"),
+    fetch("https://api.tvmaze.com/shows/"+id+"/crew").catch(()=>null)
+  ]);
+  if(!castR.ok) throw new Error("tvmaze cast "+castR.status);
+  const cast = await castR.json();
+  const elenco = (cast||[]).slice(0,14).map(c=>({
+    nome: c.person && c.person.name,
+    personagem: c.character && c.character.name || null,
+    foto: c.person && c.person.image ? (c.person.image.medium||c.person.image.original||null) : null
+  })).filter(p=>p.nome);
+  let direcao = [];
+  if(crewR && crewR.ok){
+    const crew = await crewR.json().catch(()=>[]);
+    const vistos = new Set();
+    for(const c of crew||[]){
+      if(!c.person || !c.person.name) continue;
+      const papel = /director/i.test(c.type||"") ? "Direção"
+        : /creator/i.test(c.type||"") ? "Criação" : null;
+      if(!papel || vistos.has(c.person.name+papel)) continue;
+      vistos.add(c.person.name+papel);
+      direcao.push({nome:c.person.name, papel,
+        foto: c.person.image ? (c.person.image.medium||c.person.image.original||null) : null});
+    }
+    direcao.sort((a,b)=>(a.papel==="Direção"?0:1)-(b.papel==="Direção"?0:1));
+    direcao = direcao.slice(0,4);
+  }
+  if(!elenco.length && !direcao.length) return null;
+  return {direcao, elenco, fonte:"TVMaze"};
+}
+async function elencoWikidata(alvo){
+  let ent = await wdEntidade(alvo);
+  if(!ent && alvo.alt_title && norm(alvo.alt_title)!==norm(alvo.title))
+    ent = await wdEntidade({...alvo, title:alvo.alt_title});
+  if(!ent) return null;
+  const cast = (ent.elenco||[]).slice(0,14);
+  const dirs = (ent.diretores||[]).slice(0,4);
+  if(!cast.length && !dirs.length) return null;
+  const ids = [...new Set([...dirs, ...cast.map(c=>c.id),
+    ...cast.map(c=>c.personagemId).filter(Boolean)])];
+  const d = await wdJson("https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=labels|claims&languages=pt|en&ids="+ids.join("|"));
+  const entidades = d.entities||{};
+  const rotulo = id => {
+    const e = entidades[id]; if(!e || !e.labels) return null;
+    return (e.labels.pt && e.labels.pt.value) || (e.labels.en && e.labels.en.value) || null;
+  };
+  const fotoDe = id => {
+    const e = entidades[id];
+    const st = e && e.claims && e.claims.P18 && e.claims.P18[0];
+    const arq = st && st.mainsnak && st.mainsnak.datavalue && st.mainsnak.datavalue.value;
+    return arq ? "https://commons.wikimedia.org/wiki/Special:FilePath/"+
+      encodeURIComponent(arq)+"?width=240" : null;
+  };
+  const direcao = dirs.map(id=>({nome:rotulo(id), papel:"Direção", foto:fotoDe(id)}))
+    .filter(p=>p.nome);
+  const elenco = cast.map(c=>({nome:rotulo(c.id),
+    personagem:c.personagemId?rotulo(c.personagemId):null, foto:fotoDe(c.id)}))
+    .filter(p=>p.nome);
+  if(!elenco.length && !direcao.length) return null;
+  return {direcao, elenco, fonte:"Wikidata/Wikimedia"};
+}
+async function buscarElenco(alvo){
+  const chave = norm(alvo.title)+"|"+(alvo.release_year||"")+"|"+(alvo.kind||"");
+  try{
+    const cache = JSON.parse(localStorage.getItem("filmes-series-elenco-v1")||"{}");
+    const hit = cache[chave];
+    if(hit && Date.now()-hit.em < 7*24*3600*1000) return hit.dados;
+  }catch(e){}
+  let dados = null, erro = null;
+  if(alvo.kind==="serie"){
+    try{ dados = await elencoTVMaze(alvo); }catch(e){ erro = e; }
+  }
+  if(!dados){
+    try{ dados = await elencoWikidata(alvo); }catch(e){ erro = erro||e; }
+  }
+  if(!dados && alvo.kind!=="serie"){
+    try{ dados = await elencoTVMaze(alvo); }catch(e){ erro = erro||e; }
+  }
+  if(!dados && erro) throw erro;
+  try{
+    const cache = JSON.parse(localStorage.getItem("filmes-series-elenco-v1")||"{}");
+    cache[chave] = {em:Date.now(), dados};
+    const chaves = Object.keys(cache);
+    if(chaves.length>60) for(const k of chaves.slice(0,chaves.length-60)) delete cache[k];
+    localStorage.setItem("filmes-series-elenco-v1", JSON.stringify(cache));
+  }catch(e){}
+  return dados;
+}
+async function mostrarElenco(alvo, box){
+  if(!box || !alvo || !alvo.title) return;
+  const chave = norm(alvo.title)+"|"+(alvo.release_year||"");
+  box.dataset.elencoChave = chave;
+  box.innerHTML = '<div class="elenco-sec"><h4>Elenco e direção</h4>'+
+    '<div class="empty">Procurando elenco…</div></div>';
+  let dados = null, falhou = false;
+  try{ dados = await buscarElenco(alvo); }catch(e){ falhou = true; }
+  if(!document.contains(box) || box.dataset.elencoChave!==chave) return;
+  if(falhou){
+    box.innerHTML = '<div class="elenco-sec"><h4>Elenco e direção</h4>'+
+      '<div class="empty">Não consegui consultar o elenco agora (internet?). Tenta de novo.</div></div>';
+    return;
+  }
+  if(!dados || (!dados.elenco.length && !dados.direcao.length)){
+    box.innerHTML = '<div class="elenco-sec"><h4>Elenco e direção</h4>'+
+      '<div class="empty">Elenco não encontrado nas fontes consultadas.</div></div>';
+    return;
+  }
+  box.innerHTML = (box.id==="op-sub"
+      ? '<button class="op-voltar" id="op-voltar" type="button">← Voltar</button>' : "")+
+    '<div class="elenco-sec"><h4>Elenco e direção</h4>'+
+    (dados.direcao.length
+      ? '<div class="elenco-rail">'+dados.direcao.map(pessoaCardHtml).join("")+'</div>' : "")+
+    (dados.elenco.length
+      ? '<div class="elenco-rail">'+dados.elenco.map(pessoaCardHtml).join("")+'</div>' : "")+
+    '<p class="elenco-fonte">Fonte: '+esc(dados.fonte)+'. Quem não tem foto na fonte fica com a inicial.</p></div>';
+  const voltar = box.querySelector("#op-voltar");
+  if(voltar) voltar.addEventListener("click",desenharOpcoes);
+}
 
 render();
 </script>
