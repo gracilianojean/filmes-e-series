@@ -2034,6 +2034,26 @@ html[data-tema="escuro"] .cat-acoes .cat-assistido,
 html[data-tema="escuro"] .cat-mais button{background:#4a5090!important;color:#f2ecd5!important}
 html[data-tema="escuro"] #sheet-opcoes .op-btn.ativo{background:#3c417c!important;color:#f2ecd5!important}
 html[data-tema="escuro"] .coracaozinho{color:#c9cbe7!important}
+
+/* ===== Ozkari 3.20 (contador NOTA MEDIA cortado em janela estreita) =====
+   Os 4 contadores cabem inteiros lado a lado em 320/360/412px:
+   grid de 4 colunas minmax(0,1fr) sem rolagem lateral, gap/padding/
+   sombra menores e fonte fluida pela largura da tela, para numeros
+   grandes (1.255 / 1.131 / ★4,8) e rotulos (ASSISTIDOS, SERIES
+   VISTAS, NOTA MEDIA) nao cortarem dentro do cartao nem na margem. */
+.counts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:6px;width:100%;max-width:100%;overflow:visible}
+.counts .stat-chip{min-width:0;max-width:100%;padding:8px 4px 7px;
+ box-shadow:2px 2px 0 var(--sombra-cor)}
+.counts .stat-chip b{font-size:clamp(15px,5vw,22px);letter-spacing:-.03em;
+ white-space:nowrap;overflow:visible}
+.counts .stat-chip small{font-size:clamp(7px,2.15vw,8.5px);letter-spacing:0;
+ line-height:1.3;white-space:normal;overflow-wrap:break-word}
+@media(max-width:380px){
+ .counts{gap:5px}
+ .counts .stat-chip{padding:7px 3px 6px;border-width:2px}
+ .counts .stat-chip b{font-size:clamp(14.5px,4.9vw,19px)}
+}
 </style>
 </head>
 <body>
