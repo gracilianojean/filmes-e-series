@@ -1801,6 +1801,15 @@ input[type="search"]:focus{outline:none;animation:none}
 .salvar-linha input{min-height:50px;height:50px}
 .salvar-linha input:focus{transform:none}
 #chips[hidden]{display:none!important}
+/* ===== 3.15: X da busca do catalogo (verificacao ao vivo da 3.14) =====
+   O X nativo do input type=search do painel limpava so o texto e os
+   resultados ficavam na tela. Agora o X e do app e limpa tudo. */
+input[type="search"]::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+#cat-clear{flex:none;width:50px;min-height:50px;border:2.5px solid var(--linha);
+ border-radius:14px;background:var(--creme,#f2f5e4);color:var(--petroleo-profundo,#214f4b);
+ font-size:17px;font-weight:900;line-height:1;display:none;align-items:center;justify-content:center}
+.salvar-linha.tem-texto #cat-clear{display:flex}
+#cat-clear:active{transform:scale(.92)}
 @media(prefers-reduced-motion:reduce){
  body,.arco-calmo i,.titulo-gigante .bloco::after,.stat-chip,.progresso span::after,
  .rail .item,.grid .item,.cat-card,.badge-top,.heart-badge,#btn-comprar,.toast,
@@ -1852,6 +1861,7 @@ input[type="search"]:focus{outline:none;animation:none}
    <div class="salvar-linha">
     <input id="cat-q" type="search" name="ozk8a" maxlength="120" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" enterkeyhint="search" inputmode="search"
       placeholder="Ex.: A Chegada ou Arrival" aria-label="Buscar filme ou série no catálogo">
+    <button id="cat-clear" type="button" aria-label="Limpar busca do catálogo" title="Limpar busca">✕</button>
     <button id="cat-buscar-btn" aria-label="Buscar no catálogo" title="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
    </div>
    <div class="salvar-centro"><button id="cat-adicionar-btn" type="button">+ Adicionar título</button></div>
@@ -3750,7 +3760,9 @@ function renderCatalogo(){
 function abrirCatalogo(busca){
   tab="catalogo"; activeListId=null; query="";
   const inp=$("#search");
-  if(inp){ inp.value=busca||""; if(busca) inp.dataset.digitado="1"; inp.closest(".search").classList.toggle("tem-texto",!!busca); }
+  if(inp){ inp.value=busca||""; if(busca) inp.dataset.digitado="1"; else delete inp.dataset.digitado; inp.closest(".search").classList.toggle("tem-texto",!!busca); }
+  const cq0=$("#cat-q"); if(cq0){ cq0.value=busca||""; if(busca) cq0.dataset.digitado="1"; else delete cq0.dataset.digitado;
+    cq0.closest(".salvar-linha").classList.toggle("tem-texto",!!busca); }
   if(busca){
     cat = { modo:"busca", genero:null, itens:[], pagina:-1, fim:false, carregando:false, erro:"", busca, token:(cat.token||0)+1 };
   }
@@ -3771,7 +3783,8 @@ function atualizarBarraBusca(){
 }
 function buscarCatalogoDaBarra(q){
   q=String(q||"").trim();
-  const cq=$("#cat-q"); if(cq){ cq.value=q; if(q) cq.dataset.digitado="1"; else delete cq.dataset.digitado; }
+  const cq=$("#cat-q"); if(cq){ cq.value=q; if(q) cq.dataset.digitado="1"; else delete cq.dataset.digitado;
+    cq.closest(".salvar-linha").classList.toggle("tem-texto",!!q); }
   if(!q){
     cat = { modo:"alta", genero:null, itens:[], pagina:-1, fim:false, carregando:false, erro:"", busca:"", token:(cat.token||0)+1 };
     renderCatalogo(); catCarregar(false); return;
@@ -3782,9 +3795,14 @@ function buscarCatalogoDaBarra(q){
 
 /* ---------- navegação ---------- */
 function limparBusca(){
-  query=""; const inp=$("#search");
-  if(inp){ inp.value=""; inp.closest(".search").classList.remove("tem-texto"); }
+  query=""; clearTimeout(buscaTimer);
+  const inp=$("#search");
+  if(inp){ inp.value=""; delete inp.dataset.digitado; inp.closest(".search").classList.remove("tem-texto"); }
+  const cq=$("#cat-q");
+  if(cq){ cq.value=""; delete cq.dataset.digitado; cq.closest(".salvar-linha").classList.remove("tem-texto"); }
   if(tab==="catalogo"){ buscarCatalogoDaBarra(""); return; }
+  /* fora do Catalogo: se havia busca guardada, proxima abertura e Em alta */
+  if(cat.modo==="busca") cat={ modo:"alta", genero:null, itens:[], pagina:-1, fim:false, carregando:false, erro:"", busca:"", token:(cat.token||0)+1 };
   render();
 }
 function irParaAba(nova){
@@ -3800,6 +3818,15 @@ $("#tab-catalogo").addEventListener("click",()=>abrirCatalogo());
 const catBuscar=()=>{ const el=$("#cat-q"); const q=el.value.trim(); if(q && !ehLixoBusca(q) && !(ehLinkColado(q) && !el.dataset.digitado)) abrirCatalogo(q); else { if(q) el.value=""; abrirCatalogo(); } };
 $("#cat-buscar-btn").addEventListener("click",catBuscar);
 $("#cat-q").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); catBuscar(); } });
+/* 3.15: X do painel e apagar ate vazio voltam pro Em alta na hora */
+$("#cat-clear").addEventListener("click",()=>{ limparBusca(); $("#cat-q").blur(); });
+$("#cat-q").addEventListener("input",e=>{
+  e.target.closest(".salvar-linha").classList.toggle("tem-texto",!!e.target.value);
+  if(!e.target.value.trim() && cat.modo==="busca") limparBusca();
+});
+$("#cat-q").addEventListener("search",e=>{
+  if(!e.target.value.trim() && cat.modo==="busca") limparBusca();
+});
 $("#cat-adicionar-btn").addEventListener("click",()=>{
   const el=$("#cat-q"); const q=el.value.trim();
   abrirAdicionar();
@@ -3854,7 +3881,7 @@ campoBusca.addEventListener("keydown",e=>{
   }
   if(e.key==="Escape" && campoBusca.value){ e.preventDefault(); limparBusca(); }
 });
-$("#search-clear").addEventListener("click",()=>{ limparBusca(); campoBusca.focus(); });
+$("#search-clear").addEventListener("click",()=>{ limparBusca(); campoBusca.blur(); });
 
 /* ===== 3.7/3.8: busca sempre abre vazia (bugs do Jean, 2026-12-21) =====
    Nao ha leitura de area de transferencia no app; o link aparecia por
