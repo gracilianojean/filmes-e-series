@@ -1735,6 +1735,72 @@ input[type="search"]:focus{outline:2.5px solid #7fa99b;outline-offset:1px;animat
 @keyframes bordaBusca{0%,100%{outline-color:#7fa99b}50%{outline-color:#214f4b}}
 #main.animar{animation:abaEntra .5s cubic-bezier(.22,1,.36,1) both}
 @keyframes abaEntra{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+
+
+/* ===== 3.14: mais animacoes (Jean 22:26) — leves, sem zoom no poster ===== */
+.search{position:relative}
+.search::after{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;
+ background:linear-gradient(110deg,transparent 30%,rgba(204,228,195,.55) 50%,transparent 70%);
+ transform:translateX(-110%);opacity:0}
+.search:focus-within::after{opacity:1;animation:buscaBrilho 1.5s ease-in-out infinite}
+@keyframes buscaBrilho{0%{transform:translateX(-110%)}60%,100%{transform:translateX(110%)}}
+.search:focus-within svg{animation:lupaBalanca .7s ease-in-out infinite;transform-origin:50% 20%}
+@keyframes lupaBalanca{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(11deg) scale(1.12)}}
+.toggle .filter.on,.chips .chip.on,.cat-deck .chip.on{animation:chipPop .38s cubic-bezier(.34,1.7,.64,1) both}
+@keyframes chipPop{0%{transform:scale(.92)}55%{transform:scale(1.1) rotate(-1.2deg)}100%{transform:scale(1)}}
+.item{transition:transform .18s ease,box-shadow .18s ease}
+.item:active{transform:translateY(-4px) scale(.985);box-shadow:6px 8px 0 var(--petroleo)}
+.cat-card{animation:resultadoEntra .5s cubic-bezier(.2,1.3,.35,1) both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes resultadoEntra{from{opacity:0;transform:translateY(20px) rotate(.7deg)}to{opacity:1;transform:none}}
+#sheet-opcoes.open{animation:folhaMolaViva .62s cubic-bezier(.18,1.45,.3,1) both}
+@keyframes folhaMolaViva{0%{transform:translateY(64px);opacity:.4}
+ 55%{transform:translateY(-7px);opacity:1}78%{transform:translateY(3px)}100%{transform:none;opacity:1}}
+.badge-top{animation:seloGiraPulsa 2.8s ease-in-out infinite}
+@keyframes seloGiraPulsa{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.1) rotate(2.5deg)}}
+.deck-bolha-icone{animation:deckPop .45s cubic-bezier(.3,1.8,.6,1)}
+#main.animar{animation:abaDesliza .45s cubic-bezier(.22,1.2,.36,1) both}
+@keyframes abaDesliza{from{opacity:.25;transform:translateX(22px)}to{opacity:1;transform:none}}
+.toast{animation:toastElastico .55s cubic-bezier(.3,1.7,.6,1) both}
+@keyframes toastElastico{0%{opacity:0;transform:translateY(22px) scale(.88)}
+ 60%{opacity:1;transform:translateY(-4px) scale(1.03)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .search:focus-within::after,.search:focus-within svg,.toggle .filter.on,.chips .chip.on,
+ .cat-deck .chip.on,.cat-card,#sheet-opcoes.open,.badge-top,.deck-bolha-icone,
+ #main.animar,.toast{animation:none!important}
+ .item{transition:none}
+}
+/* ===== 3.14: poster inteiro, sem cortar (Jean 22:25) =====
+   Sai o zoom scale(1.12) da 3.11 e o cover: poster importado aparece
+   inteiro (contain); o que sobra do 2:3 e fundo desfocado da propria
+   imagem, ou petroleo/sage — nunca branco, nunca esticado. */
+.capa{isolation:isolate;background:linear-gradient(160deg,#2b5d58,#214f4b)}
+.capa::before{content:"";position:absolute;inset:-14px;z-index:0;
+ background-image:var(--poster,none);background-size:cover;background-position:center;
+ filter:blur(14px) saturate(1.15);opacity:.9}
+.capa img.poster{position:absolute;inset:0;z-index:1;width:100%;height:100%;
+ object-fit:contain!important;object-position:center!important;
+ transform:none!important;animation:posterInteiro .55s ease-out both}
+@keyframes posterInteiro{from{opacity:0}to{opacity:1}}
+.item:hover .capa img.poster,.cat-card:hover .capa img.poster{transform:none!important}
+.capa .noimg{z-index:1}
+.destaque-poster{position:relative;background:linear-gradient(160deg,#2b5d58,#214f4b)}
+.destaque-poster img,.op-poster,.sug img,.cand img,.poster-prev,
+.detail-hero img,.hero-poster{
+ object-fit:contain!important;object-position:center!important;
+ transform:none!important;background:#214f4b}
+/* ===== 3.14: barra de busca normal (captura do Jean 22:19) =====
+   O input tinha min-height:56px dentro de barra de 32px: o contorno
+   de foco vazava como oval sobre os chips. Agora input = barra. */
+.toolbar{margin:10px 0 0}
+.search{height:50px;min-height:50px;overflow:hidden;transform:none!important}
+.search input{min-height:0!important;height:46px!important;max-height:46px;
+ outline:none!important;animation:none!important;border-radius:999px;font-size:16px}
+.search:focus-within{box-shadow:0 0 0 2.5px #7fa99b,3px 3px 0 var(--petroleo);transform:none!important}
+input[type="search"]:focus{outline:none;animation:none}
+.salvar-linha input{min-height:50px;height:50px}
+.salvar-linha input:focus{transform:none}
+#chips[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){
  body,.arco-calmo i,.titulo-gigante .bloco::after,.stat-chip,.progresso span::after,
  .rail .item,.grid .item,.cat-card,.badge-top,.heart-badge,#btn-comprar,.toast,
@@ -2015,6 +2081,11 @@ function visible(){
     (kindFilter==="todos" || t.kind===kindFilter) &&
     (!query || chaveBusca(t).includes(query)));
 }
+function capaFundo(url){
+  if(!url || /^(data|blob):/i.test(url)) return "";
+  const u = String(url).replace(/["'()\\\s]/g, c=>encodeURIComponent(c));
+  return ' style="--poster:url(\''+u+'\')"';
+}
 const CORES_CARD = ["var(--limao-vivo)","var(--lavanda)","var(--amarelo)","var(--teal)","var(--terracota)","var(--ceu)","var(--lilas)","var(--pessego)"];
 function itemHtml(t,i){
   const alt = displayAlt(t);
@@ -2028,7 +2099,7 @@ function itemHtml(t,i){
     '<span class="card-num" style="background:'+CORES_CARD[n%CORES_CARD.length]+'">'+String(n+1).padStart(2,"0")+'</span>'+
     (t.rating?'<span class="badge-top">★ '+t.rating.toFixed(1)+'</span>':"")+
     (t.loved?'<span class="heart-badge" aria-label="Amado"><svg viewBox="0 0 24 24"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.6 3.5 7 5.5 5 8 5c1.7 0 3.2.9 4 2.3C12.8 5.9 14.3 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.6-3.5 6.9-8.5 10.9z"/></svg></span>':"")+
-    '<span class="capa">'+poster+'</span>'+
+    '<span class="capa"'+capaFundo(t.poster_url?posterPequeno(t.poster_url):"")+'>'+poster+'</span>'+
     '<span class="card-corpo"><span class="card-rede">'+(t.kind==="serie"?"Série":"Filme")+(t.status==="watched"?" · assistido":" · quero ver")+'</span>'+
     '<span class="card-titulo">'+esc(t.title)+'</span>'+
     (alt?'<span class="card-autor">'+esc(alt)+'</span>':"")+
@@ -2502,6 +2573,7 @@ function render(){
   const ts=$("#tab-sugestoes"); if(ts) ts.classList.toggle("on", tab==="sugestoes");
   const tl=$("#tab-listas"); if(tl) tl.classList.toggle("on", tab==="listas");
   const tc=$("#tab-catalogo"); if(tc) tc.classList.toggle("on", tab==="catalogo");
+  atualizarBarraBusca();
   if(tab==="catalogo"){ renderCatalogo(); return; }
   renderListChips(); if(typeof syncFiltros==="function") syncFiltros();
   if(tab==="sugestoes"){ definirHero(""); renderSugestoes(); return; }
@@ -3522,7 +3594,7 @@ function catCardHtml(c,i){
       '<button class="cat-assistido" data-cat-add="watched" data-i="'+i+'">✓ Assistido</button></div>';
   return '<article class="item cat-card" data-cat-i="'+i+'" style="--i:'+(i%12)+'">'+
     '<span class="card-num" style="background:'+CAT_CORES[i%CAT_CORES.length]+'">'+String(i+1).padStart(2,"0")+'</span>'+
-    '<span class="capa">'+poster+'</span>'+
+    '<span class="capa"'+capaFundo(c.poster?posterPequeno(c.poster):"")+'>'+poster+'</span>'+
     '<span class="card-corpo"><span class="card-rede">'+(c.kind==="serie"?"Série":"Filme")+(c.fonte?" · "+esc(c.fonte):"")+'</span>'+
     '<span class="card-titulo">'+esc(c.title)+'</span>'+
     (c.alt && norm(c.alt)!==norm(c.title)?'<span class="card-autor">'+esc(c.alt)+'</span>':"")+
@@ -3576,6 +3648,7 @@ function catDeTvmaze(lista, genero){
 }
 async function catCarregar(mais){
   if(cat.carregando) return;
+  const meuToken = cat.token||0;
   cat.carregando = true; cat.erro = "";
   try{
     if(cat.modo==="alta" && !mais){
@@ -3619,6 +3692,7 @@ async function catCarregar(mais){
       if(!cat.itens.length && cat.fim) throw new Error("nenhuma série neste gênero nas páginas lidas");
     } else if(cat.modo==="busca" && !mais){
       const cands = await lookup(cat.busca, 24);
+      if((cat.token||0)!==meuToken) return; /* busca mais nova assumiu */
       cat.itens = cands.map(c=>({ title:c.title, alt:c.alt||null, year:c.year||null,
         kind:c.kind, genero:"", poster:c.poster||null, fonte:"busca" }));
       cat.fim = true;
@@ -3626,6 +3700,7 @@ async function catCarregar(mais){
   }catch(e){
     cat.erro = "Não consegui carregar o catálogo agora ("+e.message+"). Confere a internet e toca em tentar de novo.";
   }
+  if((cat.token||0)!==meuToken) return;
   cat.carregando = false;
   if(tab==="catalogo") renderCatalogo();
 }
@@ -3674,18 +3749,42 @@ function renderCatalogo(){
 }
 function abrirCatalogo(busca){
   tab="catalogo"; activeListId=null; query="";
-  const inp=$("#search"); if(inp){ inp.value=""; inp.closest(".search").classList.remove("tem-texto"); }
+  const inp=$("#search");
+  if(inp){ inp.value=busca||""; if(busca) inp.dataset.digitado="1"; inp.closest(".search").classList.toggle("tem-texto",!!busca); }
   if(busca){
-    cat = { modo:"busca", genero:null, itens:[], pagina:-1, fim:false, carregando:false, erro:"", busca };
+    cat = { modo:"busca", genero:null, itens:[], pagina:-1, fim:false, carregando:false, erro:"", busca, token:(cat.token||0)+1 };
   }
   animarProximoRender=true; render(); window.scrollTo(0,0);
   if(busca || !cat.itens.length) catCarregar(false);
+}
+/* 3.14: a barra abaixo dos chips busca conforme a aba. No Catalogo ela
+   busca filmes/series no catalogo (antes so filtrava a biblioteca e o
+   catalogo nao mudava — captura do Jean 22:19); nas outras abas filtra
+   a biblioteca. Chips TODOS/FILMES/SERIES somem no Catalogo. */
+function atualizarBarraBusca(){
+  const inp=$("#search"); if(!inp) return;
+  const noCatalogo = tab==="catalogo";
+  const chips=$("#chips"); if(chips) chips.hidden = noCatalogo;
+  const lc=$("#listchips"); if(lc && noCatalogo) lc.innerHTML="";
+  inp.placeholder = noCatalogo ? "Buscar filme ou série no catálogo…" : "Pesquisar na tua biblioteca…";
+  inp.setAttribute("aria-label", noCatalogo ? "Buscar filme ou série no catálogo" : "Buscar filme ou série em inglês ou português");
+}
+function buscarCatalogoDaBarra(q){
+  q=String(q||"").trim();
+  const cq=$("#cat-q"); if(cq){ cq.value=q; if(q) cq.dataset.digitado="1"; else delete cq.dataset.digitado; }
+  if(!q){
+    cat = { modo:"alta", genero:null, itens:[], pagina:-1, fim:false, carregando:false, erro:"", busca:"", token:(cat.token||0)+1 };
+    renderCatalogo(); catCarregar(false); return;
+  }
+  cat = { modo:"busca", genero:null, itens:[], pagina:-1, fim:false, carregando:false, erro:"", busca:q, token:(cat.token||0)+1 };
+  renderCatalogo(); catCarregar(false);
 }
 
 /* ---------- navegação ---------- */
 function limparBusca(){
   query=""; const inp=$("#search");
   if(inp){ inp.value=""; inp.closest(".search").classList.remove("tem-texto"); }
+  if(tab==="catalogo"){ buscarCatalogoDaBarra(""); return; }
   render();
 }
 function irParaAba(nova){
@@ -3732,13 +3831,27 @@ campoBusca.addEventListener("input",e=>{
     e.target.closest(".search").classList.remove("tem-texto");
     clearTimeout(buscaTimer); buscaTimer=setTimeout(render,70); return;
   }
-  query=norm(e.target.value);
   e.target.closest(".search").classList.toggle("tem-texto", !!e.target.value);
+  if(tab==="catalogo"){
+    query="";
+    const q=e.target.value.trim();
+    clearTimeout(buscaTimer);
+    if(!q) buscaTimer=setTimeout(()=>buscarCatalogoDaBarra(""),250);
+    else if(q.length>=2) buscaTimer=setTimeout(()=>buscarCatalogoDaBarra(q),450);
+    return;
+  }
+  query=norm(e.target.value);
   clearTimeout(buscaTimer); buscaTimer=setTimeout(render,70);
 });
 /* busca fixa no topo (sticky): focar nao rola a pagina nem esconde a navegacao */
 campoBusca.addEventListener("keydown",e=>{
-  if(e.key==="Enter"){ e.preventDefault(); campoBusca.blur(); }
+  if(e.key==="Enter"){
+    e.preventDefault();
+    if(tab==="catalogo" && campoBusca.value.trim().length>=2){
+      clearTimeout(buscaTimer); buscarCatalogoDaBarra(campoBusca.value);
+    }
+    campoBusca.blur();
+  }
   if(e.key==="Escape" && campoBusca.value){ e.preventDefault(); limparBusca(); }
 });
 $("#search-clear").addEventListener("click",()=>{ limparBusca(); campoBusca.focus(); });
@@ -4539,7 +4652,7 @@ render();
   function passo(t){
     raf=null;
     var dt=Math.min((t-ultimoT)/1000,0.05)||0.016;ultimoT=t;
-    var k=190,c=19.5,sub=3,h=dt/sub;
+    var k=175,c=14.5,sub=3,h=dt/sub;
     for(var i=0;i<sub;i++){vel+=((alvo-x)*k-vel*c)*h;x+=vel*h;}
     if(Math.abs(alvo-x)<0.15&&Math.abs(vel)<3){x=alvo;vel=0;desenhar();return;}
     desenhar();raf=requestAnimationFrame(passo);
