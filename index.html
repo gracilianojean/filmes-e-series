@@ -1992,6 +1992,48 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
 .capa img.poster{background:transparent}
 .destaque-poster,.op-poster,.poster-prev,.detail-hero img,.hero-poster{background:#23264c!important}
 @media(prefers-reduced-motion:reduce){.cartaz-topo,.progresso{animation:none!important}}
+
+/* ===== Ozkari 3.19 (Jean: "as notas estao escuras") =====
+   Rotulo NOTA MEDIA estava azul escuro sobre azul (1,21:1): a regra
+   antiga html[data-tema=escuro] .stat-teal small com !important vencia
+   a correcao da 3.18 pela especificidade. Bloco final com
+   especificidade igual/maior varre contadores e labels pequenos. */
+html[data-tema="escuro"] .counts .stat-chip b{color:#f7f2dc!important}
+html[data-tema="escuro"] .counts .stat-chip small{color:#e6e7f6!important}
+html[data-tema="escuro"] .counts .stat-teal{background:#34386e!important}
+html[data-tema="escuro"] .counts .stat-teal b,
+html[data-tema="escuro"] .counts .stat-teal small,
+html[data-tema="escuro"] .counts .stat-chip .estrela-nota{color:#f7f2dc!important}
+/* labels pequenos de cards/chips/deck/folha/conta: creme/lavanda clara */
+html[data-tema="escuro"] .card-meta,html[data-tema="escuro"] .card-rede,
+html[data-tema="escuro"] .item .alt,html[data-tema="escuro"] .item .meta,
+html[data-tema="escuro"] .hero .halt,html[data-tema="escuro"] .destaque-meta,
+html[data-tema="escuro"] .op-ano,html[data-tema="escuro"] .hint,
+html[data-tema="escuro"] .hint-line,html[data-tema="escuro"] label,
+html[data-tema="escuro"] .meta-label,html[data-tema="escuro"] .bottom-note,
+html[data-tema="escuro"] .accountbar .status-sub,
+html[data-tema="escuro"] .oferta .otipo,html[data-tema="escuro"] .oferta .opreco,
+html[data-tema="escuro"] .sug .salt,html[data-tema="escuro"] .sug .smeta,
+html[data-tema="escuro"] .sug .sreason,html[data-tema="escuro"] .verify-notice p,
+html[data-tema="escuro"] .toggle button .fcount,
+html[data-tema="escuro"] .painel-sub,html[data-tema="escuro"] .painel-30,
+html[data-tema="escuro"] .banner-texto small{color:#dfe1f4!important}
+html[data-tema="escuro"] .card-rodape,html[data-tema="escuro"] .card-num,
+html[data-tema="escuro"] .card-meta .stars,
+html[data-tema="escuro"] .bottomnav button{color:#f2ecd5!important}
+html[data-tema="escuro"] .bottomnav button:not(.on){color:#d8daf2!important}
+/* contadores de secao/lista e botoes que herdavam texto escuro */
+html[data-tema="escuro"] .yearhead .n,html[data-tema="escuro"] .section-count{
+ background:#4a5090!important;color:#f2ecd5!important}
+html[data-tema="escuro"] .listcard .n{background:#34386e!important;color:#f2ecd5!important}
+html[data-tema="escuro"] .btn{background:#4a5090;color:#f2ecd5}
+html[data-tema="escuro"] .btn.ghost{background:#2e3262!important;color:#f2ecd5!important}
+html[data-tema="escuro"] .btn.danger{background:#3c417c!important;color:#f2ecd5!important}
+html[data-tema="escuro"] .cat-acoes .cat-quero{background:#d8d6e1!important;color:#23264c!important}
+html[data-tema="escuro"] .cat-acoes .cat-assistido,
+html[data-tema="escuro"] .cat-mais button{background:#4a5090!important;color:#f2ecd5!important}
+html[data-tema="escuro"] #sheet-opcoes .op-btn.ativo{background:#3c417c!important;color:#f2ecd5!important}
+html[data-tema="escuro"] .coracaozinho{color:#c9cbe7!important}
 </style>
 </head>
 <body>
