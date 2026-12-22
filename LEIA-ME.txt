@@ -1,8 +1,13 @@
-Ozkari · tracker de filmes e séries — site igual ao APK (3.9)
-Visual mescla do salve isso com os layouts que o Jean mandou: fundo
-oliva com halftone, folha creme, título serifado com destaque amarelo,
-círculos amarelo/menta, pílulas inclinadas, barra segmentada,
-cards numerados de borda preta, modo noturno discreto.
+Ozkari · tracker de filmes e séries — site igual ao APK (3.10)
+Cores que o Jean mandou, sem verde: fundo vinho/bordô profundo,
+folha creme quente, preto quente e rosa empoeirado de acento;
+painéis vinho, modo noturno vinho escuro. Ícone recolorido igual.
+Muito mais animações: título deslizando, estatísticas em cascata
+com contagem animada, barra segmentada brilhando, pílulas
+flutuando, círculos derivando, deck deslizável com cascata,
+varredura no chip ativo e empurrãozinho de dica, cards e posters
+entrando, folha de opções com mola e botões em cascata.
+Chip da nota média menor, cabendo com folga no celular.
 Ao tocar num filme/série abre a folha de opções: Assistir, Ver
 listas, Alterar Pôster, Amar, Salvar e Detalhes.
 Busca sempre abre vazia: link ou data:image/base64 de pôster que a
