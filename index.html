@@ -2236,6 +2236,19 @@ html[data-tema="escuro"] .coracaozinho{color:#c9cbe7!important}
 .elenco-papel{display:block;margin-top:2px;font-size:11.5px;line-height:1.3;color:#c9cbe7}
 .elenco-fonte{font-size:11px;color:#c9cbe7;margin:2px 0 0}
 @media (prefers-reduced-motion:reduce){.elenco-card{animation:none}}
+
+/* ===== 3.22: UMA barra de pesquisa so (verificacao ao vivo da 3.21
+   mostrou duas) + Elenco visivel na folha ===== */
+/* barra contextual antiga (.search) nunca mais aparece em aba nenhuma */
+.search{display:none!important}
+/* com Adicionar/Lista aberta, a busca da folha e a unica visivel:
+   o painel some atras dela em vez de somar uma segunda barra */
+body[data-folha="sheet-add"] #painel-buscar,
+body[data-folha="sheet-listadd"] #painel-buscar{display:none!important}
+/* Onde assistir + Elenco lado a lado, visiveis sem rolar a folha */
+.op-dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.op-dupla .op-detalhes{margin-top:0;min-height:52px;padding:10px 8px}
+#sheet-opcoes{overflow-y:auto}
 </style>
 </head>
 <body>
@@ -3487,6 +3500,7 @@ function openSheet(id){
   folhaAberta = id;
   $("#back").classList.add("open");
   document.body.classList.add("sheet-open");
+  document.body.dataset.folha = id;
   document.querySelectorAll(".sheet").forEach(s=>s.classList.toggle("open",s.id===id));
   const sh = document.getElementById(id);
   if(sh){ sh.scrollTop = 0; sh.style.transform = "";
@@ -3510,10 +3524,12 @@ function closeSheets(deHistorico){
     clearTimeout(fecharTimer);
     fecharTimer=setTimeout(()=>{ fecharTimer=null;
       if(sh) sh.classList.remove("open","closing");
-      back.classList.remove("open","closing"); },240);
+      back.classList.remove("open","closing");
+      if(!folhaAberta) delete document.body.dataset.folha; },240);
   } else {
     $("#back").classList.remove("open");
     document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("open"));
+    delete document.body.dataset.folha;
   }
   if(tinha && !deHistorico && history.state && history.state.ozkariSheet){
     voltandoHistorico = true; ignorarProximoPopstate = true; history.back();
@@ -3622,8 +3638,9 @@ function desenharOpcoes(){
       '<button class="op-btn'+(amado?" ativo":"")+'" id="op-amar" type="button" aria-pressed="'+amado+'">'+OP_ICONES.coracao+(amado?"Amado":"Amar")+'</button>'+
       '<button class="op-btn'+(salvo?" salvo":"")+'" id="op-salvar" type="button" aria-pressed="'+salvo+'">'+OP_ICONES.salvar+(assistido?"Na biblioteca":salvo?"Salvo":"Salvar")+'</button>'+
     '</div>'+
+    '<div class="op-dupla">'+
     '<button class="op-detalhes op-onde-btn" id="op-onde" type="button">▶ Onde assistir no Brasil</button>'+
-    '<button class="op-detalhes" id="op-elenco" type="button">Elenco e direção</button>'+
+    '<button class="op-detalhes" id="op-elenco" type="button">Elenco</button></div>'+
     '<button class="op-detalhes" id="op-detalhes" type="button">Detalhes — nota, quando assistiu, indicações…</button>'+
     '<div id="op-sub"></div>';
   $("#op-assistir").addEventListener("click",async()=>{
