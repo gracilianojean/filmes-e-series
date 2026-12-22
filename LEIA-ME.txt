@@ -1,6 +1,7 @@
-Ozkari · tracker de filmes e séries — site igual ao APK (3.10)
-Cores que o Jean mandou, sem verde: fundo vinho/bordô profundo,
-folha creme quente, preto quente e rosa empoeirado de acento;
+Ozkari · tracker de filmes e séries — site igual ao APK (3.11)
+Verde-oliva no lugar do vinho (pedido do Jean): fundo oliva,
+folha creme quente, preto quente, rosa empoeirado de acento
+e textura de nuvens halftone discreta (so a textura, sem azul).
 painéis vinho, modo noturno vinho escuro. Ícone recolorido igual.
 Muito mais animações: título deslizando, estatísticas em cascata
 com contagem animada, barra segmentada brilhando, pílulas
