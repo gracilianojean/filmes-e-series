@@ -3,8 +3,8 @@
  "short_name": "Ozkari",
  "start_url": ".",
  "display": "standalone",
- "background_color": "#5a6d1e",
- "theme_color": "#5a6d1e",
+ "background_color": "#67182b",
+ "theme_color": "#67182b",
  "icons": [
   {
    "src": "icon-192.png",

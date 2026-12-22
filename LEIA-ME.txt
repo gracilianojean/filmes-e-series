@@ -1,8 +1,11 @@
-Ozkari · tracker de filmes e séries — site igual ao APK (3.11)
-Verde-oliva no lugar do vinho (pedido do Jean): fundo oliva,
-folha creme quente, preto quente, rosa empoeirado de acento
-e textura de nuvens halftone discreta (so a textura, sem azul).
-painéis vinho, modo noturno vinho escuro. Ícone recolorido igual.
+Ozkari · tracker de filmes e séries — site igual ao APK (3.12)
+Só vinho com bege (pedido do Jean): tons e variações dessas duas
+cores apenas, sem verde, sem rosa e sem preto de tema; textura de
+nuvens halftone discreta mantida, tingida em vinho/bege. Modo
+noturno vinho escuro com textos bege. Ícone recolorido igual.
+Deck líquido igual ao Utiliê: bolha bege segue o dedo, soltar
+seleciona, toque simples funciona, some ao rolar pra baixo.
+Pôsteres certinhos preenchendo o card (2:3), nomes legíveis.
 Muito mais animações: título deslizando, estatísticas em cascata
 com contagem animada, barra segmentada brilhando, pílulas
 flutuando, círculos derivando, deck deslizável com cascata,
