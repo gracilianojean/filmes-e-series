@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-tema="claro">
+<html lang="pt-BR" data-tema="escuro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -1831,6 +1831,127 @@ input[type="search"]::-webkit-search-cancel-button{display:none;-webkit-appearan
 .listcard-wrap .listcard{flex:1;margin-top:0}
 .listcard-del{flex:none;border:2.5px solid var(--linha,#272a54);border-radius:16px;background:var(--superficie,#f3edd7);color:var(--tinta,#272a54);font:inherit;font-weight:800;font-size:13px;padding:0 14px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.dlg{animation:none}}
+
+/* ===== Ozkari 3.17 (Jean 23:00-23:03) =====
+   Titulo "Filmes e series" numa linha so, preenchendo a largura
+   sem vazio morto; so o modo escuro; contraste legivel auditado;
+   bolha do deck menor; mais animacoes leves. */
+:root,html[data-tema="escuro"]{
+ --petroleo:#4a5090;--petroleo-profundo:#212449;--petroleo-claro:#565ea6;
+ --rosa:#b6bae0;--rosa-claro:#d8d6e1;--rosa-palido:#3c417c;
+ --creme:#f2ecd5;--creme2:#d8d6e1;--preto-quente:#23264c;
+ --papel:#272a55;--superficie:#2e3262;--tinta:#f2ecd5;--tinta2:#d3d5ee;
+ --linha:#c9cbe7;--sombra-cor:#191c3d;--veu:rgba(25,28,61,.66);
+ --campo:#20234a;--chip:#2e3262;--erro:#e3e4f5;--ok:#e3e4f5;
+ --muted:#d3d5ee;--ink:#f2ecd5;
+}
+body{background:linear-gradient(180deg,#212449 0%,#2c2f5e 45%,#353a71 100%)!important;color:#f2ecd5!important}
+.wrap{background:var(--papel)!important;border-color:#8f95c9}
+/* topo: selo + pontinhos sem buraco */
+.cartaz{container-type:inline-size;margin-top:14px}
+.cartaz-topo{gap:6px;position:relative;z-index:1}
+.cartaz-eyebrow{color:#d3d5ee!important;font-size:13.5px}
+.cartaz .sub{background:#3c417c;color:#f2ecd5;border-color:#c9cbe7;font-size:11px;padding:1px 9px}
+.arco-calmo{right:2px;top:-2px;width:168px;height:52px}
+.arco-calmo i{width:8px;height:8px;background:#c9cbe7}
+.arco-calmo i:nth-child(1){left:0;top:40px}.arco-calmo i:nth-child(2){left:24px;top:24px}
+.arco-calmo i:nth-child(3){left:50px;top:12px;background:#f2ecd5}
+.arco-calmo i:nth-child(4){left:80px;top:5px}.arco-calmo i:nth-child(5){left:110px;top:7px;background:#9aa0d4}
+.arco-calmo i:nth-child(6){left:138px;top:17px}.arco-calmo i:nth-child(7){left:158px;top:32px;background:#f2ecd5}
+/* titulo numa linha so, ocupando a largura */
+.titulo-gigante{font-family:Georgia,"Times New Roman","Noto Serif",serif;display:flex;align-items:baseline;flex-wrap:nowrap;white-space:nowrap;
+ gap:.18em;padding-right:5px;margin:9px 0 0;line-height:1.1;letter-spacing:-.01em;color:#f2ecd5!important;
+ font-size:clamp(28px,11.4vw,62px);font-size:clamp(28px,12.6cqw,62px);
+ animation:tituloEntra317 .65s cubic-bezier(.2,1.25,.3,1) both}
+@keyframes tituloEntra317{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.titulo-gigante .bloco-amarelo{background:transparent;box-shadow:none;padding:0;border:0;color:#f2ecd5!important}
+.titulo-gigante .bloco-roxo{background:#b6bae0;color:#23264c;font-style:italic;
+ border:2.5px solid #d8d6e1;border-radius:10px;box-shadow:4px 4px 0 #191c3d;
+ padding:.01em .17em .05em;animation:destaqueDesliza317 .7s .16s cubic-bezier(.2,1.5,.3,1) both}
+@keyframes destaqueDesliza317{from{opacity:0;transform:translateX(30px) rotate(2deg) scale(.92)}
+ to{opacity:1;transform:none}}
+.progresso{margin-top:13px;border-color:#c9cbe7}
+.progresso-rotulo{color:#d3d5ee!important}
+/* contadores legiveis */
+.stat-chip{border-color:#8f95c9}
+.stat-limao{background:#34386e!important}.stat-lavanda{background:#313568!important}
+.stat-amarelo{background:#373c74!important}.stat-teal{background:#b6bae0!important}
+.stat-chip b{color:#f2ecd5!important}.stat-chip small{color:#dfe1f4!important}
+.stat-teal b,.stat-teal small{color:#23264c!important}
+/* contraste: secundarios, placeholder, descricoes */
+.hint,.hint-line,.salvar-redes,.status-sub,.op-ano,.card-rede,.bottom-note,
+.rail-hint,label,.meta-label,.sug .salt,.sug .smeta,.sug .sreason,
+.accountbar .status-sub,.dsec .hint-line{color:#d3d5ee!important}
+.hint b{color:#f2ecd5!important}
+input,textarea,select{color:#f2ecd5!important;background-color:var(--campo)}
+input::placeholder,textarea::placeholder{color:#c6c9ec!important;opacity:1!important}
+.search{background:var(--campo);border-color:#8f95c9}
+.search svg{stroke:#d3d5ee}
+.salvar-painel{background:#2e3262;color:#f2ecd5}
+.salvar-titulo{color:#f2ecd5}
+.aba-num{background:#b6bae0;color:#23264c}
+#cat-buscar-btn{background:#b6bae0;color:#23264c}
+#cat-clear{background:#3c417c!important;color:#f2ecd5!important;border-color:#c9cbe7}
+.barra-aba{background:#4a5090;color:#f2ecd5;border-color:#d8d6e1}
+.barra-preta .topo-btn{background:#f2ecd5;color:#23264c;border-color:#f2ecd5}
+.mini-pill{background:#2e3262;color:#f2ecd5;border-color:#c9cbe7}
+.mini-pill.gratis{background:#d8d6e1!important;color:#23264c!important}
+#btn-comprar{background:#4a5090;color:#f2ecd5!important}
+.apkdl{background:#3c417c;color:#f2ecd5}
+.accountbar .status-text{background:#3c417c;color:#f2ecd5}
+#account-status{color:#f2ecd5!important}
+.toggle .filter,.chips .chip,.cat-deck .chip{background:#2e3262;color:#e6e7f6;border-color:#8f95c9}
+.toggle .filter.on,.chips .chip.on,.cat-deck .chip.on{
+ background:linear-gradient(110deg,#454b8a 35%,#565ea6 50%,#454b8a 65%)!important;
+ background-size:220% 100%!important;color:#f2ecd5!important}
+.toggle button .fcount{opacity:1;color:#d3d5ee}
+.toggle button.on .fcount{color:#f2ecd5}
+/* cards, folha, onde assistir, listas, conta, toast */
+.item,.cat-card{color:#f2ecd5}
+.card-rodape,.card-num{color:#f2ecd5!important}
+#sheet-opcoes,.sheet{background:#2a2d5a!important;color:#f2ecd5!important}
+#sheet-opcoes .op-btn,#sheet-opcoes .op-detalhes{background:#34386e!important;color:#f2ecd5!important;border-color:#8f95c9}
+.op-assistir{background:#b6bae0!important;color:#23264c!important}
+.op-assistir.feito{background:#3c417c!important;color:#f2ecd5!important}
+.op-onde-btn{background:#4a5090!important;color:#f2ecd5!important}
+.oferta{background:#34386e!important;color:#f2ecd5!important;border-color:#8f95c9!important}
+.oferta .otipo,.oferta .opreco{color:#dfe1f4!important}
+.listcard,.listcard-del{background:#2e3262!important;color:#f2ecd5!important;border-color:#8f95c9}
+.dlg{background:#2e3262!important;color:#f2ecd5!important;border-color:#c9cbe7}
+.dlg input{background:var(--campo)!important;color:#f2ecd5!important;border-color:#8f95c9}
+.toast{background:#454b8a!important;color:#f2ecd5!important;border:2px solid #c9cbe7}
+button:disabled,.btn:disabled,.cat-mais button:disabled{opacity:1!important;
+ background:#34386e!important;color:#b9bde0!important}
+footer.rodape{color:#d3d5ee;border-top-color:#565ea6}
+.verify-notice{background:#34386e;color:#f2ecd5}
+.verify-notice p{color:#dfe1f4!important}
+/* deck menor: bolha nao cobre busca/conteudo */
+.bottomnav .inner{height:82px}
+.deck-forma path{fill:#212449;stroke:#8f95c9}
+.deck-bolha{top:21px;width:46px;height:46px;margin:-23px 0 0 -23px;
+ background:#d8d6e1;color:#2e3262;border-color:#f2ecd5;box-shadow:3px 3px 0 #191c3d}
+.deck-bolha svg{width:21px;height:21px}
+.bottomnav button{height:82px;min-height:82px;padding:34px 0 0;color:#d8daf2;font-size:9.5px}
+.bottomnav button svg{width:21px;height:21px}
+.bottomnav button.on,.bottomnav .inner.arrastando button.alvo{color:#f2ecd5}
+#btn-add svg{width:26px;height:26px;background:#f2ecd5;color:#3b407c}
+body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
+/* mais animacoes leves (transform/opacity) */
+.stat-chip{animation:contadorPop317 .6s cubic-bezier(.2,1.6,.3,1) both,chipBalanca 5s 1s ease-in-out infinite}
+@keyframes contadorPop317{from{opacity:0;transform:translateY(14px) scale(.9)}
+ 60%{opacity:1;transform:translateY(-3px) scale(1.05)}to{opacity:1;transform:none}}
+.oferta{animation:ondeEntra317 .5s cubic-bezier(.2,1.3,.35,1) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes ondeEntra317{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.badge-top{animation:seloGiraPulsa 2.8s ease-in-out infinite}
+@media(max-width:380px){
+ .barra-aba{display:none}
+ .stat-chip small{font-size:7.5px;letter-spacing:0}
+ .bottomnav button{font-size:8.5px}
+ .cartaz .sub{font-size:10.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .titulo-gigante,.titulo-gigante .bloco-roxo,.stat-chip,.oferta,.badge-top{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -1841,7 +1962,6 @@ input[type="search"]::-webkit-search-cancel-button{display:none;-webkit-appearan
    <span class="barra-aba">filmes e séries</span>
    <span class="barra-espaco"></span>
    <div class="bolinhas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-   <button class="topo-btn" id="temaBtn" aria-label="Alternar modo noturno"><svg viewBox="0 0 24 24"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></button>
    <button class="topo-btn" id="btn-dados" aria-label="Dados: conta, importar e exportar">Dados</button>
   </header>
   <div class="cartaz">
@@ -3399,8 +3519,8 @@ async function buscarOfertasOnde(t){
 }
 function ofertasHtml(ofertas, limitado, erroRede){
   if(ofertas && ofertas.length){
-    return '<div class="ofertas">'+ofertas.map(o=>
-      '<a class="oferta" '+
+    return '<div class="ofertas">'+ofertas.map((o,i)=>
+      '<a class="oferta" style="--i:'+i+'" '+
       (o.url?'href="'+esc(o.url)+'" target="_blank" rel="noopener"':'href="#" onclick="return false"')+'>'+
       (o.icone?'<img src="'+esc(o.icone)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':"")+
       '<span><span class="onome">'+esc(o.nome)+'</span>'+
@@ -4830,25 +4950,14 @@ render();
 </script>
 
 <script>
-/* Modo noturno discreto, igual ao salve isso: claro e o padrao */
+/* 3.17: so o segundo modo (escuro da captura do Jean).
+   Sem modo claro e sem botao: abre sempre escuro, mesmo com
+   preferencia antiga salva. */
 (function(){
-  var btn=document.getElementById("temaBtn"); if(!btn) return;
-  var lua='<svg viewBox="0 0 24 24"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg>';
-  var sol='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>';
-  function aplicar(t){
-    document.documentElement.dataset.tema = t==="escuro" ? "escuro" : "claro";
-    btn.innerHTML = t==="escuro" ? sol : lua;
-    btn.setAttribute("aria-label", t==="escuro" ? "Alternar para modo claro" : "Alternar modo noturno");
-    var mc=document.querySelector('meta[name="theme-color"]');
-    if(mc) mc.setAttribute("content", t==="escuro" ? "#272a55" : "#383d77");
-    try{ localStorage.setItem("ozkari-tema",t); }catch(e){}
-  }
-  var inicial="claro";
-  try{ var g=localStorage.getItem("ozkari-tema"); if(g==="escuro"||g==="dark") inicial="escuro"; }catch(e){}
-  aplicar(inicial);
-  btn.addEventListener("click",function(){
-    aplicar(document.documentElement.dataset.tema==="escuro" ? "claro" : "escuro");
-  });
+  document.documentElement.dataset.tema="escuro";
+  var mc=document.querySelector('meta[name="theme-color"]');
+  if(mc) mc.setAttribute("content","#212449");
+  try{ localStorage.setItem("ozkari-tema","escuro"); }catch(e){}
 })();
 </script>
 
@@ -4890,16 +4999,16 @@ render();
   function centro(i){return botoes[i].offsetLeft+botoes[i].offsetWidth/2;}
   function desenhar(){
     var W=deck.clientWidth||320;
-    forma.setAttribute("viewBox","0 0 "+W+" 88");
+    forma.setAttribute("viewBox","0 0 "+W+" 82");
     var estica=Math.min(Math.abs(vel)*0.055,17);
-    var hw=40+estica,prof=50+Math.min(estica*0.35,6);
-    var x1=Math.max(24,x-hw),x2=Math.min(W-24,x+hw);
+    var hw=38+estica,prof=47+Math.min(estica*0.35,6);
+    var x1=Math.max(26,x-hw),x2=Math.min(W-26,x+hw);
     caminho.setAttribute("d",
-      "M27 22 L"+x1.toFixed(1)+" 22 "+
-      "C"+(x-hw*0.62).toFixed(1)+" 22 "+(x-hw*0.58).toFixed(1)+" "+prof.toFixed(1)+" "+x.toFixed(1)+" "+prof.toFixed(1)+" "+
-      "C"+(x+hw*0.58).toFixed(1)+" "+prof.toFixed(1)+" "+(x+hw*0.62).toFixed(1)+" 22 "+x2.toFixed(1)+" 22 "+
-      "L"+(W-27)+" 22 A27 27 0 0 1 "+W+" 49 L"+W+" 61 A27 27 0 0 1 "+(W-27)+" 88 "+
-      "L27 88 A27 27 0 0 1 0 61 L0 49 A27 27 0 0 1 27 22 Z");
+      "M26 20 L"+x1.toFixed(1)+" 20 "+
+      "C"+(x-hw*0.62).toFixed(1)+" 20 "+(x-hw*0.58).toFixed(1)+" "+prof.toFixed(1)+" "+x.toFixed(1)+" "+prof.toFixed(1)+" "+
+      "C"+(x+hw*0.58).toFixed(1)+" "+prof.toFixed(1)+" "+(x+hw*0.62).toFixed(1)+" 20 "+x2.toFixed(1)+" 20 "+
+      "L"+(W-26)+" 20 A26 26 0 0 1 "+W+" 46 L"+W+" 56 A26 26 0 0 1 "+(W-26)+" 82 "+
+      "L26 82 A26 26 0 0 1 0 56 L0 46 A26 26 0 0 1 26 20 Z");
     var sx=1+Math.min(Math.abs(vel)*0.00045,0.3);
     var sy=1-Math.min(Math.abs(vel)*0.0003,0.18);
     var mergulho=Math.min(Math.abs(vel)*0.004,4);
