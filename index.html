@@ -1952,6 +1952,46 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
 @media(prefers-reduced-motion:reduce){
  .titulo-gigante,.titulo-gigante .bloco-roxo,.stat-chip,.oferta,.badge-top{animation:none!important}
 }
+
+/* ===== Ozkari 3.18 (Jean 23:11-23:12) =====
+   Sem titulo grande (ja esta na pilula ao lado de ozkari) e sem selo
+   repetido; topo limpo. Notas claras. Poster nunca com faixa branca. */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.barra-aba{display:inline-block!important;white-space:nowrap}
+.cartaz{margin-top:12px}
+.cartaz-topo{min-height:22px;animation:topoEntra318 .55s cubic-bezier(.2,1.25,.3,1) both}
+@keyframes topoEntra318{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.arco-calmo{top:-6px;height:40px}
+.progresso{margin-top:10px;animation:topoEntra318 .6s .08s cubic-bezier(.2,1.25,.3,1) both}
+.progresso-rotulo{margin-top:7px}
+.counts{margin-top:12px!important}
+@media(max-width:380px){
+ .barra-preta{gap:7px}
+ .barra-preta img.icone{width:32px;height:32px}
+ .marca-barra{font-size:17px}
+ .barra-aba{font-size:10.5px;padding:2px 8px}
+ .barra-preta .topo-btn{padding:6px 11px;font-size:13px}
+}
+/* notas claras: creme sobre azul-lavanda escuro, >=4,5:1 */
+.badge-top,.item .badge-top{background:#23264c!important;color:#f7f2dc!important;
+ border:2px solid #d8d6e1!important;font-size:11px!important;padding:3px 9px!important}
+.card-meta{color:#dfe1f4!important}
+.card-meta .stars{color:#f7f2dc!important;font-size:11.5px;letter-spacing:.08em}
+.stat-teal{background:#34386e!important}
+.stat-teal b,.stat-teal small{color:#f7f2dc!important}
+.stat-chip .estrela-nota{color:#f7f2dc!important}
+.hrate{background:#23264c!important;color:#f7f2dc!important;border:2px solid #d8d6e1}
+.badge{background:#23264c!important;color:#f7f2dc!important;border:2px solid #d8d6e1!important}
+.destaque-meta{color:#e6e7f6!important}
+#d-rating{color:#f7f2dc!important;background-color:#20234a!important;border:2px solid #8f95c9}
+#d-rating option{color:#23264c;background:#f2ecd5}
+/* poster inteiro, preenchimento nunca branco */
+.capa{background:linear-gradient(160deg,#2e3262,#23264c)!important}
+.capa::before{background-image:linear-gradient(rgba(35,38,76,.45),rgba(35,38,76,.45)),var(--poster,none);
+ background-size:cover;background-position:center;opacity:1}
+.capa img.poster{background:transparent}
+.destaque-poster,.op-poster,.poster-prev,.detail-hero img,.hero-poster{background:#23264c!important}
+@media(prefers-reduced-motion:reduce){.cartaz-topo,.progresso{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1965,8 +2005,8 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
    <button class="topo-btn" id="btn-dados" aria-label="Dados: conta, importar e exportar">Dados</button>
   </header>
   <div class="cartaz">
-   <div class="cartaz-topo"><span class="cartaz-eyebrow">tracker · catálogo · listas</span><span class="sub">ozkari · tracker de filmes e séries</span></div>
-   <h1 class="titulo-gigante"><span class="bloco bloco-amarelo">Filmes</span> e <span class="bloco bloco-roxo">séries</span></h1>
+   <h1 class="sr-only">Ozkari — filmes e séries</h1>
+   <div class="cartaz-topo"><span class="cartaz-eyebrow">tracker · catálogo · listas</span></div>
    <div class="progresso" aria-hidden="true"><span id="progresso-fill"></span></div>
    <div class="progresso-rotulo" id="progresso-rotulo"></div>
   </div>
@@ -2322,7 +2362,8 @@ function visible(){
     (!query || chaveBusca(t).includes(query)));
 }
 function capaFundo(url){
-  if(!url || /^(data|blob):/i.test(url)) return "";
+  if(!url) return "";
+  if(/^data:/i.test(url) && url.length>400000) return ""; /* importado gigante: fica o fundo azul-lavanda escuro, nunca branco */
   const u = String(url).replace(/["'()\\\s]/g, c=>encodeURIComponent(c));
   return ' style="--poster:url(\''+u+'\')"';
 }
