@@ -1,26 +1,18 @@
-Ozkari · tracker de filmes e séries — site igual ao APK (3.13)
-Cores calmas da referência do Jean: petróleo profundo, sage/menta
-em degradê e creme esverdeado claro, sem a cor antiga e sem a
-imagem/textura do céu. Modo noturno em petróleo bem escuro com
-textos creme/menta. Ícone recolorido igual.
-Deck líquido igual ao Utiliê: bolha creme segue o dedo, soltar
-seleciona, toque simples funciona, some ao rolar pra baixo.
-Pôsteres certinhos preenchendo o card (2:3), nomes legíveis.
-Muito mais animações: título deslizando, estatísticas em cascata
-com contagem animada, barra segmentada brilhando, pílulas
-flutuando, círculos derivando, deck deslizável com cascata,
-varredura no chip ativo e empurrãozinho de dica, cards e posters
-entrando, folha de opções com mola e botões em cascata.
-Chip da nota média menor, cabendo com folga no celular.
-Ao tocar num filme/série abre a folha de opções: Assistir, Ver
-listas, Alterar Pôster, Amar, Salvar e Detalhes.
-Busca sempre abre vazia: link ou data:image/base64 de pôster que a
-restauração do navegador jogue na busca é removido na hora (3.8).
-Catálogo real: séries do TVMaze com paginação longa, filmes em alta
-e por gênero da Apple Brasil, busca por título em PT/EN; adicionar
-direto para Assistidos ou Quero ver, sem duplicar.
-R$ 5/mês, 7 dias grátis, Comprar agora na entrada e durante o teste;
-depois, tela pausada com Pix de R$ 5. Login sincroniza a biblioteca
-de cada conta entre site e APK; conta nova nasce vazia, anos só na
-conta do Jean. Listas, indicações, onde assistir, importar/exportar.
-Botão no topo baixa o app Android (filmes-e-series.apk, só no site).
+Ozkari · tracker de filmes e séries — site igual ao APK (3.25)
+Layout editorial cinematográfico quente: papel creme #F4F0E6,
+texto verde-preto #17211C, terracota #C85A24 só em pontos,
+estrelas e foco. Serifada clássica nos títulos, contadores em
+4 colunas com linhas finas, cartões branco quente com pôster
+inteiro, etiqueta de estado (visto bege, por ver sálvia),
+busca única branca, chips pílula rolando de lado, deck claro
+líquido igual ao Utiliê, folha/modal branco quente.
+Preserva tudo: diário, listas por ano, desmarcar assistido,
+Adicionar compacta com Salvar visível, estatísticas, importar
+CSV do Letterboxd (uma vez, sem sincronizar), sorteio do
+Quero ver, compartilhar resumo, elenco com fotos, onde assistir
+no Brasil, chip do ano, deletar lista, catálogo real
+(TVMaze + Apple Brasil), pôsteres inteiros sem faixa branca.
+R$ 5/mês, 7 dias grátis, Comprar agora na entrada e durante o
+teste; acesso sem login mantido; conta nova nasce vazia, anos
+só na conta do Jean. Botão no topo baixa o app Android
+(filmes-e-series.apk, só no site).
