@@ -1,18 +1,7 @@
-Ozkari · tracker de filmes e séries — site igual ao APK (3.27)
-Layout editorial cinematográfico quente: papel creme #F4F0E6,
-texto verde-preto #17211C, terracota #C85A24 só em pontos,
-estrelas e foco. Serifada clássica nos títulos, contadores em
-4 colunas com linhas finas, cartões branco quente com pôster
-inteiro, etiqueta de estado (visto bege, por ver sálvia),
-busca única branca, chips pílula rolando de lado, deck claro
-líquido igual ao Utiliê, folha/modal branco quente.
-Preserva tudo: diário, listas por ano, desmarcar assistido,
-Adicionar compacta com Salvar visível, estatísticas, importar
-CSV do Letterboxd (uma vez, sem sincronizar), sorteio do
-Quero ver, compartilhar resumo, elenco com fotos, onde assistir
-no Brasil, chip do ano, deletar lista, catálogo real
-(TVMaze + Apple Brasil), pôsteres inteiros sem faixa branca.
-R$ 5/mês, 7 dias grátis, Comprar agora na entrada e durante o
-teste; acesso sem login mantido; conta nova nasce vazia, anos
-só na conta do Jean. Botão no topo baixa o app Android
-(filmes-e-series.apk, só no site).
+Ozkari · tracker de filmes e séries — site igual ao APK (3.28)
+Reversão pedida pelo Jean: volta exatamente a 3.24 de 2026-12-24
+(layout índigo escuro com névoa, OZKARI serifado, deck líquido),
+mantendo só correções invisíveis: letras da busca não somem,
+elenco PT/EN e onde assistir sem guardar resultado vazio.
+R$ 5/mês, 7 dias grátis, Comprar agora; acesso sem login;
+conta nova nasce vazia, anos só na conta do Jean.
