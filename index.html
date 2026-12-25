@@ -2951,7 +2951,7 @@ body{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important}
 .cta26{margin-top:24px;background:var(--tinta);color:var(--cartao);border:1px solid var(--tinta);
  border-radius:999px;min-height:48px;padding:12px 22px;font-size:15px;font-weight:700;
  font-family:var(--sans);cursor:pointer}
-.counts{margin:40px 0 0!important;padding:20px 0}
+.counts{margin:40px 0 0!important;padding:20px 0;display:grid!important;visibility:visible!important;opacity:1!important}
 .counts .stat-chip small{text-transform:uppercase;letter-spacing:.12em;font-size:9.5px}
 .estante26{margin-top:44px}
 .estante26 .eyebrow26{color:var(--terra)}
@@ -3038,7 +3038,7 @@ body{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important}
    <p>Guarda o que queres ver, marca o que já viste e dá nota ao que ficou contigo.</p>
    <button class="cta26" id="btn-add" type="button">+ Adicionar título</button>
   </section>
-  <div class="counts" id="counts"></div>
+  <div class="counts" id="counts"><span class="stat-chip"><b data-conta="0">0</b><small>na coleção</small></span><span class="stat-chip"><b data-conta="0">0</b><small>já assistidos</small></span><span class="stat-chip"><b data-conta="0">0</b><small>na lista</small></span><span class="stat-chip"><b data-conta="0">0</b><small>vistos este mês</small></span></div>
   <section class="estante26" aria-label="Estante">
    <div class="eyebrow26" id="estante-eyebrow">A tua coleção</div>
    <div class="estante-cab">
@@ -3505,28 +3505,95 @@ async function wdJson(url){
   return r.json();
 }
 async function wdEntidade(t){
-  const d = await wdJson("https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language=en&limit=10&search="+encodeURIComponent(t.title));
-  let best = null;
-  for(const x of (d.search||[])){
-    const desc = (x.description||"").toLowerCase();
-    let sc = 0;
-    if(/film|television series|anime/.test(desc)) sc += 3;
-    if(t.release_year && desc.includes(String(t.release_year))) sc += 3;
-    if(norm(x.label)===norm(t.title)) sc += 2;
-    if(!best || sc>best.sc) best = {sc, x};
+  const nomes = [...new Set([t.title, t.alt_title].filter(Boolean))];
+  const candidatos = new Map();
+  for(const nome of nomes){
+    for(const lang of ["en","pt"]){
+      let d;
+      try{ d = await wdJson("https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language="+lang+"&uselang="+lang+"&limit=10&search="+encodeURIComponent(nome)); }
+      catch(e){ continue; }
+      for(const x of (d.search||[])){
+        const desc = (x.description||"").toLowerCase();
+        let sc = 0;
+        if(/film|filme|television series|tv series|série de televisão|serie de televisao|anime/.test(desc)) sc += 3;
+        if(t.release_year && desc.includes(String(t.release_year))) sc += 3;
+        if(nomes.some(n=>norm(x.label)===norm(n))) sc += 4;
+        if(x.aliases && x.aliases.some(a=>nomes.some(n=>norm(a)===norm(n)))) sc += 3;
+        const atual = candidatos.get(x.id);
+        if(!atual || sc>atual.sc) candidatos.set(x.id,{sc,x});
+      }
+    }
   }
-  if(!best || best.sc<3) return null;
-  const qid = best.x.id;
-  const e = await wdJson("https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=claims&ids="+qid);
-  const c = (e.entities[qid]||{}).claims || {};
-  const vals = p => (c[p]||[]).map(v=>v.mainsnak&&v.mainsnak.datavalue&&v.mainsnak.datavalue.value&&v.mainsnak.datavalue.value.id).filter(Boolean);
-  const elenco = (c.P161||[]).map(v=>{
-    const id = v.mainsnak&&v.mainsnak.datavalue&&v.mainsnak.datavalue.value&&v.mainsnak.datavalue.value.id;
-    const q = v.qualifiers&&v.qualifiers.P453&&v.qualifiers.P453[0];
-    const personagemId = q&&q.datavalue&&q.datavalue.value&&q.datavalue.value.id;
-    return id ? {id, personagemId:personagemId||null} : null;
-  }).filter(Boolean);
-  return {qid, diretores:vals("P57"), generos:vals("P136"), elenco};
+  const ordenados = [...candidatos.values()].sort((a,b)=>b.sc-a.sc).slice(0,6);
+  let best = null;
+  for(const cand of ordenados){
+    if(cand.sc<3) continue;
+    const qid = cand.x.id;
+    let e;
+    try{ e = await wdJson("https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=claims|labels|aliases&languages=pt|en&ids="+qid); }
+    catch(err){ continue; }
+    const ent = e.entities[qid]||{}, c = ent.claims||{};
+    const vals = p => (c[p]||[]).map(v=>v.mainsnak&&v.mainsnak.datavalue&&v.mainsnak.datavalue.value&&v.mainsnak.datavalue.value.id).filter(Boolean);
+    const elenco = (c.P161||[]).map(v=>{
+      const id = v.mainsnak&&v.mainsnak.datavalue&&v.mainsnak.datavalue.value&&v.mainsnak.datavalue.value.id;
+      const q = v.qualifiers&&v.qualifiers.P453&&v.qualifiers.P453[0];
+      const personagemId = q&&q.datavalue&&q.datavalue.value&&q.datavalue.value.id;
+      return id ? {id, personagemId:personagemId||null} : null;
+    }).filter(Boolean);
+    let sc = cand.sc;
+    const tipos = vals("P31");
+    if(tipos.some(x=>["Q11424","Q20650540","Q5398426","Q24862","Q15416"].includes(x))) sc += 4;
+    const datas = (c.P577||[]).map(v=>v.mainsnak&&v.mainsnak.datavalue&&v.mainsnak.datavalue.value&&v.mainsnak.datavalue.value.time).filter(Boolean);
+    if(t.release_year && datas.length){
+      const dif = Math.min(...datas.map(d=>Math.abs(+String(d).slice(1,5)-t.release_year)));
+      sc += dif===0 ? 4 : dif===1 ? 2 : -5;
+    }
+    const rotulos = [];
+    if(ent.labels) for(const l of Object.values(ent.labels)) if(l.value) rotulos.push(l.value);
+    if(ent.aliases) for(const lista of Object.values(ent.aliases)) for(const a of lista) if(a.value) rotulos.push(a.value);
+    if(rotulos.some(r=>nomes.some(n=>norm(r)===norm(n)))) sc += 4;
+    if(elenco.length) sc += 2;
+    if(vals("P57").length) sc += 1;
+    const dados = {qid, diretores:vals("P57"), generos:vals("P136"), elenco};
+    if(!best || sc>best.sc) best = {sc, dados};
+    if(best.sc>=14 && best.dados.elenco.length) break;
+  }
+  if(best && best.sc>=7) return best.dados;
+  return null;
+}
+async function wdPorImdb(t){
+  /* reserva: IMDb suggestion da o tt-id; Wikidata P345 confirma a entidade */
+  const nomes = [...new Set([t.title, t.alt_title].filter(Boolean))];
+  for(const nome of nomes){
+    let d;
+    try{
+      const r = await fetch("https://v3.sg.media-imdb.com/suggestion/x/"+encodeURIComponent(norm(nome).replace(/\s+/g,"_"))+".json");
+      if(!r.ok) continue;
+      d = await r.json();
+    }catch(e){ continue; }
+    const item = (d.d||[]).find(x=>/^tt\d+$/.test(x.id||"") &&
+      nomes.some(n=>norm(x.l)===norm(n)) &&
+      (!t.release_year || !x.y || Math.abs(x.y-t.release_year)<=1));
+    if(!item) continue;
+    try{
+      const rows = await wdSparql('SELECT ?item WHERE { ?item wdt:P345 "'+item.id+'" } LIMIT 1');
+      const uri = rows[0] && rows[0].item && rows[0].item.value;
+      const qid = uri && uri.split("/").pop();
+      if(!qid) continue;
+      const e = await wdJson("https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=claims&ids="+qid);
+      const c = (e.entities[qid]||{}).claims||{};
+      const vals = p => (c[p]||[]).map(v=>v.mainsnak&&v.mainsnak.datavalue&&v.mainsnak.datavalue.value&&v.mainsnak.datavalue.value.id).filter(Boolean);
+      const elenco = (c.P161||[]).map(v=>{
+        const id = v.mainsnak&&v.mainsnak.datavalue&&v.mainsnak.datavalue.value&&v.mainsnak.datavalue.value.id;
+        const q = v.qualifiers&&v.qualifiers.P453&&v.qualifiers.P453[0];
+        const personagemId = q&&q.datavalue&&q.datavalue.value&&q.datavalue.value.id;
+        return id ? {id, personagemId:personagemId||null} : null;
+      }).filter(Boolean);
+      if(elenco.length || vals("P57").length)
+        return {qid, diretores:vals("P57"), generos:vals("P136"), elenco};
+    }catch(e){ continue; }
+  }
+  return null;
 }
 async function wdSparql(q){
   const d = await wdJson("https://query.wikidata.org/sparql?format=json&query="+encodeURIComponent(q));
@@ -4650,21 +4717,33 @@ const TIPO_OFERTA = {FLATRATE:"Assinatura",FREE:"Grátis",ADS:"Grátis com anún
   RENT:"Alugar",BUY:"Comprar",CINEMA:"Cinema"};
 const ORDEM_OFERTA = {FLATRATE:0,FREE:1,ADS:2,RENT:3,BUY:4,CINEMA:5};
 async function ondeAssistirJW(t){
-  const r = await fetch("https://apis.justwatch.com/graphql",{method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({query:JW_QUERY,variables:{f:{searchQuery:t.title},c:"BR",l:"pt"}})});
-  if(!r.ok) throw new Error("JustWatch "+r.status);
-  const d = await r.json();
-  let best = null;
-  for(const e of (d.data&&d.data.searchTitles&&d.data.searchTitles.edges)||[]){
-    const n = e.node, c = n.content||{};
-    let sc = 0;
-    if((t.kind==="serie") === (n.objectType==="SHOW")) sc += 3;
-    if(t.release_year && c.originalReleaseYear && Math.abs(c.originalReleaseYear-t.release_year)<=1) sc += 3;
-    if(norm(c.title)===norm(t.title) || (t.alt_title && norm(c.title)===norm(t.alt_title))) sc += 4;
-    if(!best || sc>best.sc) best = {sc, n};
+  const nomes = [...new Set([t.title, t.alt_title].filter(Boolean))];
+  let best = null, ultimoErro = null, respondeu = false;
+  for(const nome of nomes){
+    let d;
+    try{
+      const r = await fetch("https://apis.justwatch.com/graphql",{method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({query:JW_QUERY,variables:{f:{searchQuery:nome},c:"BR",l:"pt"}})});
+      if(!r.ok) throw new Error("JustWatch "+r.status);
+      d = await r.json(); respondeu = true;
+    }catch(e){ ultimoErro = e; continue; }
+    for(const e of (d.data&&d.data.searchTitles&&d.data.searchTitles.edges)||[]){
+      const n = e.node, c = n.content||{};
+      let sc = 0;
+      if((t.kind==="serie") === (n.objectType==="SHOW")) sc += 3; else sc -= 4;
+      if(t.release_year && c.originalReleaseYear){
+        const dif = Math.abs(c.originalReleaseYear-t.release_year);
+        sc += dif===0 ? 4 : dif===1 ? 2 : -4;
+      }
+      if(norm(c.title)===norm(t.title) || (t.alt_title && norm(c.title)===norm(t.alt_title))) sc += 5;
+      else if(norm(c.title).startsWith(norm(t.title)) || norm(t.title).startsWith(norm(c.title))) sc += 1;
+      if(!best || sc>best.sc) best = {sc, n};
+    }
+    if(best && best.sc>=11) break;
   }
-  if(!best || best.sc<6) return [];
+  if(!respondeu && ultimoErro) throw ultimoErro;
+  if(!best || best.sc<7) return [];
   const vistos = new Map();
   for(const o of best.n.offers||[]){
     if(!o.package || !TIPO_OFERTA[o.monetizationType]) continue;
@@ -4683,11 +4762,12 @@ async function ondeAssistirApple(t){
   // reserva no navegador (JustWatch pode ser bloqueado por CORS no site):
   // iTunes BR, so aluguel/compra na Apple TV Store, com preco real
   const media = t.kind==="serie" ? "tvShow" : "movie";
-  const r = await fetch("https://itunes.apple.com/search?term="+encodeURIComponent(t.title)+
-    "&media="+media+"&limit=8&country=BR");
-  if(!r.ok) return [];
-  const d = await r.json();
   const ofertas = [];
+  for(const nomeBusca of [...new Set([t.title, t.alt_title].filter(Boolean))]){
+  const r = await fetch("https://itunes.apple.com/search?term="+encodeURIComponent(nomeBusca)+
+    "&media="+media+"&limit=8&country=BR");
+  if(!r.ok) continue;
+  const d = await r.json();
   for(const x of d.results||[]){
     const nome = x.trackName||x.collectionName||"";
     const ano = x.releaseDate ? +x.releaseDate.slice(0,4) : null;
@@ -4700,6 +4780,8 @@ async function ondeAssistirApple(t){
     if(compra!=null) ofertas.push({nome:"Apple TV Store",tipo:"BUY",
       preco:compra,precoTexto:fmt(compra),url:x.trackViewUrl||x.collectionViewUrl||"",icone:""});
     if(ofertas.length) break;
+  }
+  if(ofertas.length) break;
   }
   return ofertas;
 }
@@ -4770,7 +4852,7 @@ async function indicacoesDoTitulo(t){
   return comPoster;
 }
 async function buscarOfertasOnde(t){
-  const chaveCache = "filmes-series-onde-"+norm(t.title)+"-"+(t.release_year||"");
+  const chaveCache = "filmes-series-onde-v2-"+norm(t.title)+"-"+(t.release_year||"");
   try{
     const cache = JSON.parse(localStorage.getItem(chaveCache)||"null");
     if(cache && Date.now()-cache.ts < 3*864e5 && Array.isArray(cache.ofertas))
@@ -4778,12 +4860,12 @@ async function buscarOfertasOnde(t){
   }catch(e){}
   let ofertas=null, limitado=false, erroRede=false;
   try{ ofertas = await ondeAssistirJW(t); }
-  catch(e){
-    limitado = true;
-    try{ ofertas = await ondeAssistirApple(t); }
-    catch(e2){ ofertas = []; erroRede = true; }
+  catch(e){ limitado = true; ofertas = []; }
+  if(!ofertas || !ofertas.length){
+    try{ const apple = await ondeAssistirApple(t); if(apple.length) ofertas = apple; }
+    catch(e2){ if(limitado){ ofertas = []; erroRede = true; } }
   }
-  if(ofertas && ofertas.length || !limitado){
+  if(ofertas && ofertas.length){
     try{ localStorage.setItem(chaveCache, JSON.stringify({ts:Date.now(), ofertas})); }catch(e){}
   }
   return {ofertas:ofertas||[], limitado, erroRede};
@@ -6791,8 +6873,10 @@ async function elencoTVMaze(alvo){
 }
 async function elencoWikidata(alvo){
   let ent = await wdEntidade(alvo);
-  if(!ent && alvo.alt_title && norm(alvo.alt_title)!==norm(alvo.title))
-    ent = await wdEntidade({...alvo, title:alvo.alt_title});
+  if(!ent || !(ent.elenco||[]).length){
+    const viaImdb = await wdPorImdb(alvo).catch(()=>null);
+    if(viaImdb && ((viaImdb.elenco||[]).length || !ent)) ent = viaImdb;
+  }
   if(!ent) return null;
   const cast = (ent.elenco||[]).slice(0,14);
   const dirs = (ent.diretores||[]).slice(0,4);
@@ -6823,7 +6907,7 @@ async function elencoWikidata(alvo){
 async function buscarElenco(alvo){
   const chave = norm(alvo.title)+"|"+(alvo.release_year||"")+"|"+(alvo.kind||"");
   try{
-    const cache = JSON.parse(localStorage.getItem("filmes-series-elenco-v1")||"{}");
+    const cache = JSON.parse(localStorage.getItem("filmes-series-elenco-v2")||"{}");
     const hit = cache[chave];
     if(hit && Date.now()-hit.em < 7*24*3600*1000) return hit.dados;
   }catch(e){}
@@ -6838,12 +6922,12 @@ async function buscarElenco(alvo){
     try{ dados = await elencoTVMaze(alvo); }catch(e){ erro = erro||e; }
   }
   if(!dados && erro) throw erro;
-  try{
-    const cache = JSON.parse(localStorage.getItem("filmes-series-elenco-v1")||"{}");
+  if(dados) try{
+    const cache = JSON.parse(localStorage.getItem("filmes-series-elenco-v2")||"{}");
     cache[chave] = {em:Date.now(), dados};
     const chaves = Object.keys(cache);
     if(chaves.length>60) for(const k of chaves.slice(0,chaves.length-60)) delete cache[k];
-    localStorage.setItem("filmes-series-elenco-v1", JSON.stringify(cache));
+    localStorage.setItem("filmes-series-elenco-v2", JSON.stringify(cache));
   }catch(e){}
   return dados;
 }

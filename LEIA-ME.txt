@@ -1,4 +1,4 @@
-Ozkari · tracker de filmes e séries — site igual ao APK (3.26)
+Ozkari · tracker de filmes e séries — site igual ao APK (3.27)
 Layout editorial cinematográfico quente: papel creme #F4F0E6,
 texto verde-preto #17211C, terracota #C85A24 só em pontos,
 estrelas e foco. Serifada clássica nos títulos, contadores em
