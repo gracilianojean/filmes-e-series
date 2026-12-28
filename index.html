@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#070D18">
 <title>Ozkari · tracker de filmes e séries</title>
-<meta name="description" content="Ozkari — tracker de filmes e séries: assistidos, quero ver, listas e indicações. 7 dias grátis, depois R$ 5/mês.">
+<meta name="description" content="Ozkari — tracker de filmes e séries: assistidos, quero ver, listas e indicações. Grátis, com login opcional para sincronizar.">
 <meta name="application-name" content="Ozkari">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ozkari">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Ozkari · tracker de filmes e séries">
-<meta property="og:description" content="Assistidos, quero ver, listas, indicações e catálogo de filmes e séries. 7 dias grátis, depois R$ 5/mês.">
+<meta property="og:description" content="Assistidos, quero ver, listas, indicações e catálogo de filmes e séries. Grátis, com login opcional para sincronizar.">
 <meta property="og:url" content="https://gracilianojean.github.io/filmes-e-series/">
 <meta property="og:image" content="https://gracilianojean.github.io/filmes-e-series/og-ozkari.png">
 <meta property="og:image:width" content="1200">
@@ -254,12 +254,8 @@ label{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-tra
 .listcard:nth-of-type(3n){background:var(--butter)}
 .listcard .lname2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:21px;flex:1;line-height:1}
 .listcard .n{background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 11px;font-weight:900;font-size:12.5px}
-.comprar-qr{background:#C7D6E4;border:1px solid var(--line);border-radius:18px;padding:12px;width:216px;height:216px;margin:14px auto;display:block}
-.comprar-qr svg{width:100%;height:100%;display:block}
-.pausado{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;overflow-y:auto;padding:calc(28px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom))}
-.pausado.open{display:block}
-.pausado .caixa{max-width:440px;margin:0 auto;text-align:center}
-.pausado h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:44px;line-height:1;margin:6px 0}
+.apoie-qr{background:#C7D6E4;border:1px solid var(--line);border-radius:18px;padding:12px;width:216px;height:216px;margin:14px auto;display:block}
+.apoie-qr svg{width:100%;height:100%;display:block}
 .pix-chave{display:block;padding:11px 12px;border-radius:12px;border:1px dashed var(--line);background:#C7D6E4;color:var(--ink);font-size:13px;font-weight:700;overflow-wrap:anywhere;user-select:all;margin:10px 0}
 .admin-sub{display:flex;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-top:8px;text-align:left}
 .admin-sub .quem{flex:1;min-width:0}
@@ -417,7 +413,7 @@ label{font-size:8px;font-weight:950;letter-spacing:.1em;margin:14px 0 5px}
 .listcard{border-radius:3px;border:1.5px solid var(--line);position:relative;overflow:hidden;padding:15px 24px 15px 14px}
 .listcard::after{content:"";position:absolute;right:0;top:0;width:8px;height:100%;background:var(--red)}
 .listcard .n{background:transparent;color:var(--ink);border-radius:0;font-family:var(--display);font-size:17px}
-.comprar-qr{border-radius:0}
+.apoie-qr{border-radius:0}
 .pix-chave{border-radius:0;background:var(--paper)}
 .admin-sub{border-radius:0;background:var(--paper)}
 .loginbar{border-radius:0;background:var(--paper);padding:8px 8px 8px 12px}
@@ -687,15 +683,13 @@ label{color:#7FA0BC;font-size:11px;text-transform:uppercase;letter-spacing:.08em
 .listcard .lname2{font-size:19px;font-weight:800;text-transform:none;font-family:inherit}
 .listcard .n{background:#33506E;color:#101E33;border-radius:999px;font-family:inherit;font-size:12.5px;padding:3px 12px}
 .listbar .lname{color:#C7D6E4}
-.comprar-qr{border:0;border-radius:20px}
+.apoie-qr{border:0;border-radius:20px}
 .pix-chave{border:1px dashed #16283F;border-radius:14px;background:#101E33;color:#C7D6E4}
 .admin-sub{background:#101E33;border:0;border-radius:16px;color:#C7D6E4}
 .admin-sub .quem span{color:#7FA0BC}
 .loginbar{background:#101E33;border:0;border-radius:999px;color:#7FA0BC;padding:6px 6px 6px 16px}
 .loginbar b{color:#C7D6E4}
 .toast{background:#C7D6E4;color:#101E33;border-radius:999px;font-size:13.5px}
-.pausado{background:#101E33;color:#C7D6E4}
-.pausado h2{font-family:inherit;text-transform:none;font-weight:800}
 .stars{color:#33506E}
 @media(max-width:380px){.capsule-title{font-size:18px}.capsule .headbtn{padding:0 14px;font-size:13.5px}.capsule .add-btn{width:46px;height:46px}.play-circle{width:40px;height:40px}.toggle .filter{font-size:13px}}
 
@@ -763,7 +757,7 @@ body{margin:0;background:var(--papel)!important;color:var(--tinta)!important;
 .counts b{font-size:12px}
 .counts .sublinhado{padding:0 4px;background:linear-gradient(transparent 62%,var(--amarelo) 62%,var(--amarelo) 92%,transparent 92%);color:var(--tinta)}
 .counts .estrela-contagem{color:var(--amarelo);font-size:17px;line-height:1}
-/* linha do selo / conta / comprar */
+/* linha do selo / conta / apoie */
 .linha-selo{display:flex;align-items:center;gap:8px;margin:10px 2px 0;flex-wrap:wrap}
 .linha-selo .sub{display:inline-block;font-size:12.5px;font-weight:900;color:#101E33;background:var(--limao);
  border:2px solid var(--linha);border-radius:999px;padding:2px 11px;line-height:1.5;white-space:nowrap;box-shadow:2px 2px 0 var(--sombra-cor)}
@@ -778,7 +772,7 @@ body{margin:0;background:var(--papel)!important;color:var(--tinta)!important;
  display:inline-flex;align-items:center;gap:5px;text-decoration:none;cursor:pointer;font-family:inherit;transition:transform .15s}
 .mini-pill:active{transform:scale(.93)}
 .mini-pill.gratis{background:var(--amarelo)!important;color:#101E33!important}
-#btn-comprar{background:var(--coral)!important;color:#101E33!important}
+#btn-apoie{background:var(--coral)!important;color:#101E33!important}
 .mini-pill.apkdl{padding:2px 8px;font-size:10.5px;min-height:24px;border-width:1.5px!important;
  box-shadow:1.5px 1.5px 0 var(--sombra-cor);animation:balancaBaixar 2.8s ease-in-out infinite}
 .mini-pill svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -912,7 +906,7 @@ body{margin:0;background:var(--papel)!important;color:var(--tinta)!important;
 .btn:active{transform:scale(.96)}
 .btn.block{display:flex;width:100%;margin-top:10px}
 .btn.ghost{background:var(--chip)!important}
-#login-gratis,#add-save,#login-comprar{background:var(--coral)!important;color:#101E33!important}
+#add-save,#login-enter{background:var(--coral)!important;color:#101E33!important}
 .btn.danger{background:var(--pessego)!important;color:#101E33!important}
 .sheet-back,.sheet-backdrop{background:var(--veu)!important}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--superficie)!important;color:var(--tinta)!important;
@@ -954,7 +948,7 @@ body{margin:0;background:var(--papel)!important;color:var(--tinta)!important;
 .oferta{background:var(--superficie)!important;border:2.5px solid var(--linha)!important;border-radius:16px;
  box-shadow:3px 3px 0 var(--sombra-cor);color:var(--tinta)!important}
 .oferta .otipo{color:var(--tinta2)!important}.oferta .opreco{color:var(--tinta)!important;font-weight:900}
-.comprar-qr{background:#C7D6E4;border:2.5px solid var(--linha)!important;border-radius:16px;padding:10px;
+.apoie-qr{background:#C7D6E4;border:2.5px solid var(--linha)!important;border-radius:16px;padding:10px;
  width:210px;height:210px;margin:14px auto;box-shadow:4px 4px 0 var(--sombra-cor)}
 .pix-chave{display:block;border:2.5px dashed var(--linha)!important;border-radius:14px;background:var(--superficie)!important;
  color:var(--tinta)!important;padding:10px;font-weight:800;font-size:13px;word-break:break-all;text-align:center;margin-top:10px}
@@ -964,9 +958,6 @@ body{margin:0;background:var(--papel)!important;color:var(--tinta)!important;
 .admin-sub{background:var(--superficie)!important;border:2.5px solid var(--linha)!important;border-radius:16px;
  box-shadow:3px 3px 0 var(--sombra-cor);color:var(--tinta)!important}
 .admin-sub .quem span{color:var(--tinta2)!important}
-.pausado{background:var(--papel)!important;color:var(--tinta)!important}
-.pausado .caixa{background:var(--superficie);border:3px solid var(--linha);border-radius:20px;
- box-shadow:6px 6px 0 var(--sombra-cor);padding:22px 20px;animation:entraPainel .5s cubic-bezier(.2,1.4,.4,1) both}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;
  transform:translate(-50%,80px);background:var(--tinta)!important;color:var(--papel)!important;
  border:2.5px solid var(--linha);border-radius:999px;padding:9px 16px;font-weight:800;font-size:13.5px;
@@ -1232,7 +1223,7 @@ html[data-tema="escuro"] .wrap::before{opacity:.16}
 .toprow .mini-pill:nth-child(odd){transform:rotate(-1.6deg)}
 .toprow .mini-pill:nth-child(even){transform:rotate(1.2deg)}
 .mini-pill.gratis{background:var(--amarelo-vivo);color:#101E33}
-#btn-comprar{background:var(--menta);color:#101E33}
+#btn-apoie{background:var(--menta);color:#101E33}
 .salvar-painel{border:2.5px solid var(--linha)}
 .salvar-titulo{font-family:var(--serif);font-size:24px;text-transform:none}
 .salvar-redes{font-family:var(--serif);font-style:italic;font-size:14px}
@@ -1415,14 +1406,12 @@ html[data-tema="escuro"] .stat-chip b{color:#C7D6E4!important}
 html[data-tema="escuro"] .stat-teal{background:var(--rosa)}
 html[data-tema="escuro"] .stat-teal b,html[data-tema="escuro"] .stat-teal small{color:#101E33!important}
 @media(max-width:380px){.stat-chip b{font-size:19px}.counts{gap:6px}}
-/* pilulas inclinadas flutuando + pulso discreto no comprar/teste */
+/* pilulas inclinadas flutuando */
 .toprow .mini-pill{animation:flutuaPilula 3.6s ease-in-out infinite alternate}
 .toprow .mini-pill:nth-child(even){animation-delay:.7s}
 @keyframes flutuaPilula{from{transform:translateY(0) rotate(-1.4deg)}to{transform:translateY(-3px) rotate(1.2deg)}}
 .mini-pill.gratis{background:var(--rosa-claro);color:var(--preto-quente)}
-#btn-comprar{background:var(--petroleo);color:var(--creme)!important;animation:pulsoComprar 2.4s ease-in-out infinite}
-@keyframes pulsoComprar{0%,100%{box-shadow:3px 3px 0 var(--sombra-cor),0 0 0 0 rgba(22,40,63,.45)}
- 55%{box-shadow:3px 3px 0 var(--sombra-cor),0 0 0 7px rgba(22,40,63,0)}}
+#btn-apoie{background:var(--petroleo);color:var(--creme)!important}
 .accountbar .status-text{background:var(--rosa-palido);color:var(--preto-quente)}
 .accountbar .status-sub{color:var(--preto-quente)!important}
 html[data-tema="escuro"] .accountbar .status-text{color:#C7D6E4}
@@ -1484,7 +1473,7 @@ html[data-tema="escuro"] .banner-catalogo{background:linear-gradient(120deg,#162
  background:radial-gradient(circle at center,rgba(127,160,188,.55),transparent 65%);
  opacity:0;transform:scale(.4);pointer-events:none}
 .btn:active::after,.op-btn:active::after{opacity:1;transform:scale(1.15);transition:transform .35s,opacity .35s}
-#login-gratis,#add-save,#login-comprar{background:var(--petroleo)!important;color:var(--creme)!important}
+#add-save,#login-enter{background:var(--petroleo)!important;color:var(--creme)!important}
 .btn.danger{background:var(--rosa-palido)!important;color:var(--petroleo)!important}
 .badge{background:var(--petroleo)!important;color:var(--creme)!important}
 .detail-hero{background:var(--rosa-palido)!important}
@@ -1727,8 +1716,6 @@ body{background-size:100% 220%!important;animation:degradeRespira 16s ease-in-ou
  animation:coracaoSobe 1.15s ease-out forwards}
 @keyframes coracaoSobe{from{opacity:1;transform:translate(0,0) scale(.7) rotate(0)}
  to{opacity:0;transform:translate(var(--dx,0),-74px) scale(1.25) rotate(var(--rot,12deg))}}
-#btn-comprar{animation:pulsoComprar2 2.4s ease-in-out infinite}
-@keyframes pulsoComprar2{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 .toast{animation:toastEntra .45s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes toastEntra{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
 input[type="search"]:focus{outline:2.5px solid #5B7F9E;outline-offset:1px;animation:bordaBusca 1.6s ease-in-out infinite}
@@ -1812,7 +1799,7 @@ input[type="search"]::-webkit-search-cancel-button{display:none;-webkit-appearan
 #cat-clear:active{transform:scale(.92)}
 @media(prefers-reduced-motion:reduce){
  body,.arco-calmo i,.titulo-gigante .bloco::after,.stat-chip,.progresso span::after,
- .rail .item,.grid .item,.cat-card,.badge-top,.heart-badge,#btn-comprar,.toast,
+ .rail .item,.grid .item,.cat-card,.badge-top,.heart-badge,#btn-apoie,.toast,
  input[type="search"]:focus,#main.animar{animation:none!important}
  .coracaozinho{display:none}
 }
@@ -1896,7 +1883,7 @@ input::placeholder,textarea::placeholder{color:#A9BFD2!important;opacity:1!impor
 .barra-preta .topo-btn{background:#C7D6E4;color:#101E33;border-color:#C7D6E4}
 .mini-pill{background:#16283F;color:#C7D6E4;border-color:#A9BFD2}
 .mini-pill.gratis{background:#C7D6E4!important;color:#101E33!important}
-#btn-comprar{background:#1F344D;color:#C7D6E4!important}
+#btn-apoie{background:#1F344D;color:#C7D6E4!important}
 .apkdl{background:#1F344D;color:#C7D6E4}
 .accountbar .status-text{background:#1F344D;color:#C7D6E4}
 #account-status{color:#C7D6E4!important}
@@ -2343,7 +2330,7 @@ label{color:var(--texto2)!important;letter-spacing:.16em}
 .mini-pill{background:rgba(13,26,46,.9)!important;color:var(--ivory)!important;border:1px solid var(--borda)!important;
  box-shadow:0 6px 16px rgba(0,0,0,.35)!important}
 .mini-pill.gratis{background:var(--ivory)!important;color:#0B1526!important;border-color:var(--ivory)!important}
-#btn-comprar{border-color:var(--amber)!important;color:var(--amber)!important;background:rgba(223,126,46,.08)!important}
+#btn-apoie{border-color:var(--amber)!important;color:var(--amber)!important;background:rgba(223,126,46,.08)!important}
 .apkdl svg{stroke:var(--rain)!important}
 /* toggle e chips estilosos adaptados */
 .toggle{background:rgba(7,13,24,.75)!important;border:1px solid var(--borda)!important}
@@ -2450,7 +2437,7 @@ label{color:var(--texto2)!important;letter-spacing:.16em}
 .sorteio-caixa{background:linear-gradient(180deg,#0E1B30,#070D18)!important;border:1px solid var(--rain)!important;color:var(--ivory)!important}
 .sorteio-caixa .s-titulo{font-family:var(--serif)!important}
 .sorteio-caixa .s-sub{color:var(--texto2)!important}
-.comprar-qr{background:var(--ivory)!important;border:1px solid var(--borda)!important}
+.apoie-qr{background:var(--ivory)!important;border:1px solid var(--borda)!important}
 .pix-chave{background:#081221!important;color:var(--ivory)!important;border:1px solid var(--borda)!important}
 /* elenco com fotos */
 .elenco-sec h4{color:var(--texto3)!important;letter-spacing:.3em!important}
@@ -2484,7 +2471,7 @@ label{color:var(--texto2)!important;letter-spacing:.16em}
 .section-head .section-count{color:var(--texto3)!important}
 .op-btn.salvo,.op-btn:disabled{color:var(--texto2)!important;border-color:var(--borda)!important;opacity:1!important}
 #sheet-opcoes .op-btn.ativo{color:#F09A4A!important}
-#add-save,#login-gratis,#login-comprar{background:var(--ivory)!important;color:#0B1526!important;border:1px solid var(--ivory)!important}
+#add-save,#login-enter{background:var(--ivory)!important;color:#0B1526!important;border:1px solid var(--ivory)!important}
 .destaque-card{background:linear-gradient(180deg,#0D1A2E,#0A1424)!important;border:1px solid var(--borda)!important;
  border-radius:14px!important;box-shadow:0 12px 26px rgba(0,0,0,.45)!important;color:var(--ivory)!important}
 .destaque-poster{border:1px solid var(--borda)!important;background:linear-gradient(160deg,#16283F,#070D18)}
@@ -2515,6 +2502,7 @@ label{color:var(--texto2)!important;letter-spacing:.16em}
 
 .op-voltar{background:#0D1A2E!important;color:var(--ivory)!important;border:1px solid var(--borda)!important;border-radius:999px;padding:8px 16px;font-weight:800}
 .card-meta .stars,.meta .stars,.hchip .stars{color:var(--amber)!important}
+.rodape-apoie{background:none;border:0;padding:4px 2px;font:inherit;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber,#DF7E2E);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -2538,7 +2526,7 @@ label{color:var(--texto2)!important;letter-spacing:.16em}
   </div>
   <div class="counts" id="counts"></div>
   <div class="accountbar" id="accountbar">
-    <span class="status-text"><span id="account-status">Sem login</span><span class="status-sub" id="account-sub">7 dias grátis, depois R$ 5/mês.</span></span><span class="status-count" id="status-arrow" aria-hidden="true" hidden></span>
+    <span class="status-text"><span id="account-status">Sem conta</span><span class="status-sub" id="account-sub">Grátis · login opcional.</span></span><span class="status-count" id="status-arrow" aria-hidden="true" hidden></span>
     <button class="btn account-btn" id="btn-account" type="button">Entrar</button>
   </div>
   <div class="verify-notice" id="verify-notice" hidden>
@@ -2551,8 +2539,7 @@ label{color:var(--texto2)!important;letter-spacing:.16em}
     <p id="verify-msg" role="status"></p>
   </div>
   <div class="toprow">
-    <button class="mini-pill gratis" id="btn-gratis" type="button">Começar 7 dias grátis</button>
-    <button class="mini-pill" id="btn-comprar" type="button">Comprar agora · R$ 5/mês</button>
+    <button class="mini-pill" id="btn-apoie" type="button">Apoie o projeto</button>
     <a class="mini-pill apkdl" id="apk-download" href="filmes-e-series.apk" download><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>Baixar o aplicativo</a>
   </div>
   <section class="salvar-painel" id="painel-buscar">
@@ -2578,7 +2565,7 @@ label{color:var(--texto2)!important;letter-spacing:.16em}
   <div class="chips" id="yearchips" aria-label="Ir para o ano"></div>
   <main id="main"></main>
   <p class="bottom-note">Toca num pôster para abrir. Nos trilhos e nos chips, desliza de lado para ver os outros.</p>
-  <footer class="rodape"><span class="marca">ozkari</span><span class="frase">filmes e séries em pastas</span></footer>
+  <footer class="rodape"><span class="marca">ozkari</span><span class="frase">filmes e séries em pastas</span><button class="rodape-apoie" id="rodape-apoie" type="button">apoie o projeto</button></footer>
 </div>
 <nav class="bottomnav"><div class="inner">
   <button id="tab-watched" class="on"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>Assistidos</button>
@@ -2655,12 +2642,11 @@ label{color:var(--texto2)!important;letter-spacing:.16em}
     <input id="login-email" type="email" autocomplete="email" placeholder="teu@email.com">
     <label for="login-pass">Senha</label>
     <input id="login-pass" type="password" autocomplete="current-password">
-    <button class="btn block" id="login-gratis" type="button">Começar 7 dias grátis</button>
-    <button class="btn block ghost" id="login-enter">Entrar</button>
+    <button class="btn block" id="login-enter">Entrar</button>
     <button class="btn block ghost" id="login-create">Criar conta</button>
     <button class="btn block ghost" id="login-forgot">Esqueci a senha</button>
-    <button class="btn block" id="login-comprar">Comprar agora · R$ 5/mês</button>
-    <p class="hint">Conta nova tem 7 dias grátis. Depois, R$ 5/mês via Pix.</p>
+    <button class="btn block ghost" id="login-apoie" type="button">Apoie o projeto</button>
+    <p class="hint">Grátis, sem assinatura — apoiar é opcional e não muda o teu acesso.</p>
   </div>
   <div id="login-logged" hidden>
     <p class="hint" id="login-who"></p>
@@ -2695,12 +2681,6 @@ label{color:var(--texto2)!important;letter-spacing:.16em}
   <h2 style="margin-top:20px">Compartilhar</h2>
   <p class="hint">Gera um resumo pra compartilhar pelo aparelho. Tu escolhes o que entra — e-mail nunca entra.</p>
   <button class="btn block ghost" id="btn-compartilhar" type="button">Compartilhar resumo</button>
-  <div id="admin-panel" hidden>
-    <h2 style="margin-top:22px">Assinantes</h2>
-    <p class="hint">Ative quem pagou o Pix de R$ 5. Os 30 dias somam depois do teste grátis ou do período já pago. Você vê só as assinaturas, nunca a biblioteca dos clientes.</p>
-    <button class="btn block ghost" id="admin-refresh">Atualizar lista</button>
-    <div id="admin-list"></div>
-  </div>
 </section>
 
 
@@ -2717,33 +2697,17 @@ label{color:var(--texto2)!important;letter-spacing:.16em}
   <button class="btn block ghost" id="comp-copiar" type="button">Copiar texto</button>
 </section>
 
-<section class="sheet" id="sheet-comprar" aria-label="Comprar agora">
+<section class="sheet" id="sheet-apoie" aria-label="Apoie o projeto">
   <button class="close" data-close aria-label="Fechar">✕</button>
-  <h2>Comprar agora</h2>
-  <p class="hint" id="comprar-texto">Ozkari por <b>R$ 5/mês</b>, com 7 dias grátis para conta nova. Pague o Pix abaixo e avise o Jean — ele ativa a tua conta e os 30 dias somam depois dos dias grátis que restarem.</p>
-  <div class="comprar-qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 47 47" shape-rendering="crispEdges"><path fill="#E4EAF0" d="M0 0h47v47H0z"/><path stroke="#070D18" d="M1 1.5h7m2 0h1m5 0h1m3 0h1m1 0h5m1 0h1m1 0h3m1 0h1m2 0h1m1 0h7M1 2.5h1m5 0h1m4 0h2m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m3 0h1m5 0h1m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m2 0h2m1 0h2m4 0h1m2 0h1m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h2m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m1 0h12m2 0h3m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m1 0h1m4 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h2m5 0h6m3 0h1m2 0h1m2 0h1m2 0h1m2 0h1M1 9.5h1m1 0h5m4 0h3m1 0h2m1 0h11m1 0h1m1 0h1m1 0h1m1 0h1m1 0h5M1 10.5h2m2 0h1m3 0h1m3 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m2 0h3m4 0h2M1 11.5h2m1 0h2m1 0h3m3 0h1m1 0h2m5 0h1m2 0h1m2 0h1m2 0h2m4 0h1m4 0h1M2 12.5h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h3m1 0h2m1 0h2m6 0h1m2 0h4m1 0h2m2 0h1M4 13.5h2m1 0h1m1 0h2m1 0h8m1 0h3m1 0h3m2 0h1m1 0h1m2 0h2m1 0h6M1 14.5h2m2 0h2m1 0h3m1 0h2m1 0h2m1 0h1m1 0h3m1 0h2m2 0h1m3 0h3m1 0h2m2 0h1m2 0h1M1 15.5h2m1 0h2m1 0h8m1 0h1m4 0h2m3 0h2m5 0h1m1 0h2m2 0h4M2 16.5h2m1 0h1m11 0h1m1 0h1m2 0h1m1 0h2m3 0h1m1 0h5m1 0h3m1 0h1m1 0h2M1 17.5h1m3 0h1m1 0h4m2 0h5m2 0h1m1 0h1m1 0h2m3 0h2m2 0h2m1 0h2m1 0h1m1 0h1M9 18.5h1m1 0h2m4 0h1m1 0h5m1 0h1m2 0h1m2 0h5m1 0h3M1 19.5h1m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m2 0h2m2 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m4 0h2M1 20.5h1m2 0h2m3 0h3m1 0h1m1 0h1m2 0h3m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m2 0h2M2 21.5h1m1 0h7m1 0h2m1 0h2m2 0h7m4 0h1m1 0h3m2 0h7M2 22.5h2m1 0h1m3 0h1m4 0h3m2 0h3m3 0h3m1 0h3m1 0h2m2 0h1m3 0h1m1 0h1M5 23.5h1m1 0h1m1 0h4m3 0h1m1 0h1m2 0h1m1 0h1m1 0h4m2 0h1m1 0h2m2 0h1m1 0h1m1 0h2M1 24.5h1m3 0h1m3 0h3m1 0h4m3 0h2m3 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h3M2 25.5h1m1 0h7m1 0h5m1 0h1m2 0h7m2 0h1m2 0h1m3 0h5m3 0h1M1 26.5h1m3 0h1m3 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h2m2 0h2m3 0h1m1 0h1m4 0h2M1 27.5h3m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m2 0h2m2 0h1m2 0h1m1 0h1m4 0h1m3 0h1m1 0h2m2 0h1M3 28.5h4m1 0h4m1 0h2m1 0h1m3 0h1m6 0h3m2 0h1m1 0h8m2 0h2M2 29.5h3m2 0h1m2 0h5m2 0h3m4 0h8m3 0h4m3 0h2M2 30.5h1m3 0h1m1 0h1m1 0h4m1 0h2m6 0h1m1 0h2m1 0h1m2 0h5m1 0h5m1 0h1M1 31.5h7m1 0h2m2 0h1m1 0h1m11 0h1m5 0h1m2 0h2m5 0h1M3 32.5h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m2 0h1m1 0h3m4 0h1m1 0h3m1 0h3m1 0h3m1 0h1m1 0h1M1 33.5h3m1 0h3m3 0h2m2 0h3m1 0h1m5 0h1m2 0h3m1 0h1m3 0h1m2 0h3m1 0h3M1 34.5h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h10m3 0h1M5 35.5h1m1 0h1m1 0h5m4 0h3m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2m2 0h2m1 0h1m4 0h1M2 36.5h4m3 0h2m1 0h1m1 0h8m1 0h3m3 0h1m6 0h4m1 0h1m1 0h1m1 0h1M1 37.5h1m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h8m1 0h1m2 0h1m5 0h6m1 0h1M9 38.5h1m1 0h1m1 0h2m1 0h2m1 0h3m3 0h1m3 0h1m1 0h1m1 0h2m1 0h2m3 0h4M1 39.5h7m2 0h3m2 0h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M1 40.5h1m5 0h1m1 0h1m2 0h3m1 0h4m1 0h1m3 0h1m5 0h1m2 0h1m2 0h1m3 0h1m1 0h3M1 41.5h1m1 0h3m1 0h1m1 0h3m2 0h5m2 0h6m1 0h1m1 0h2m3 0h1m1 0h5m1 0h1M1 42.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h4m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1M1 43.5h1m1 0h3m1 0h1m1 0h5m4 0h1m3 0h1m1 0h1m3 0h2m1 0h1m1 0h1m1 0h3m2 0h3M1 44.5h1m5 0h1m2 0h1m1 0h3m1 0h5m1 0h1m2 0h1m1 0h5m2 0h1m2 0h1m2 0h2m1 0h2M1 45.5h7m1 0h1m1 0h1m1 0h1m2 0h5m2 0h1m1 0h4m1 0h2m3 0h2m1 0h3m2 0h1"/></svg></div>
-  <p class="hint" style="text-align:center">Pix de R$ 5,00 · JEAN GRACILIANO · Banco Inter</p>
+  <h2>Apoie o projeto</h2>
+  <p class="hint" id="apoie-texto">O Ozkari é <b>grátis</b> para todo mundo, sem assinatura. Se quiseres apoiar o projeto, faz um Pix de <b>qualquer valor</b> para a chave abaixo — é opcional e não muda nada no teu acesso.</p>
+  <div class="apoie-qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 51 51" shape-rendering="crispEdges"><path fill="#E4EAF0" d="M0 0h51v51H0z"/><path stroke="#070D18" d="M1 1.5h7m3 0h1m3 0h3m3 0h1m1 0h7m1 0h2m2 0h1m1 0h1m3 0h1m1 0h7m-49 1h1m5 0h1m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1m1 0h5m3 0h1m4 0h1m2 0h3m1 0h1m5 0h1m-49 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h3m3 0h1m2 0h1m2 0h2m2 0h2m1 0h1m2 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-49 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m3 0h3m1 0h1m1 0h1m1 0h3m2 0h2m2 0h2m2 0h1m2 0h1m1 0h3m1 0h1m-49 1h1m1 0h3m1 0h1m3 0h2m1 0h4m1 0h1m2 0h6m2 0h5m1 0h3m4 0h1m1 0h3m1 0h1m-49 1h1m5 0h1m3 0h4m5 0h1m2 0h1m3 0h1m1 0h1m2 0h1m2 0h5m3 0h1m5 0h1m-49 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-41 1h2m1 0h1m2 0h1m6 0h2m3 0h1m1 0h1m1 0h1m1 0h1m6 0h1m-40 1h1m5 0h1m1 0h5m1 0h2m2 0h1m3 0h5m2 0h3m3 0h2m1 0h1m1 0h3m2 0h3m-48 1h1m2 0h2m3 0h1m5 0h1m4 0h2m1 0h3m1 0h2m1 0h10m1 0h1m1 0h1m3 0h2m-43 1h2m3 0h1m1 0h2m3 0h1m2 0h2m2 0h3m1 0h1m2 0h4m3 0h1m2 0h1m3 0h1m1 0h2m-49 1h2m1 0h2m3 0h3m1 0h1m5 0h3m2 0h1m1 0h4m1 0h1m1 0h1m1 0h2m3 0h1m2 0h3m2 0h1m-48 1h4m2 0h4m1 0h3m2 0h1m1 0h3m2 0h2m1 0h1m1 0h2m2 0h2m2 0h2m1 0h2m1 0h3m2 0h2m-48 1h2m5 0h2m2 0h1m1 0h3m1 0h4m5 0h1m1 0h2m1 0h2m3 0h1m1 0h1m2 0h1m1 0h1m1 0h2m-48 1h1m1 0h2m1 0h2m5 0h1m4 0h1m2 0h2m1 0h6m1 0h4m2 0h2m1 0h3m1 0h1m4 0h1m-46 1h3m1 0h2m2 0h2m1 0h1m1 0h4m2 0h2m2 0h2m3 0h4m1 0h1m1 0h1m1 0h2m3 0h2m1 0h1m-49 1h7m1 0h2m3 0h1m4 0h1m2 0h1m2 0h2m1 0h1m1 0h3m3 0h3m2 0h1m2 0h1m1 0h1m2 0h1m-47 1h2m1 0h1m2 0h3m6 0h3m2 0h1m1 0h2m1 0h5m1 0h1m2 0h1m2 0h1m1 0h3m4 0h1m-48 1h3m1 0h2m3 0h5m2 0h2m1 0h2m1 0h8m1 0h1m1 0h1m9 0h3m1 0h1m-49 1h2m2 0h1m3 0h1m1 0h4m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m4 0h1m2 0h3m3 0h1m1 0h4m2 0h2m-48 1h1m1 0h2m1 0h7m5 0h5m1 0h1m4 0h1m1 0h1m1 0h2m1 0h1m3 0h3m3 0h3m-48 1h2m2 0h1m1 0h2m1 0h3m1 0h5m1 0h1m1 0h2m2 0h1m1 0h3m1 0h5m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-48 1h2m2 0h5m1 0h3m2 0h1m5 0h6m1 0h1m4 0h2m1 0h3m1 0h7m1 0h1m-48 1h1m2 0h1m3 0h1m1 0h1m1 0h2m2 0h1m5 0h1m3 0h1m1 0h1m3 0h3m5 0h1m3 0h2m1 0h1m-47 1h1m2 0h1m1 0h1m1 0h8m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m-47 1h3m3 0h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h1m3 0h8m2 0h2m2 0h1m3 0h1m-45 1h1m1 0h1m1 0h5m1 0h2m5 0h2m1 0h1m1 0h6m3 0h1m1 0h3m2 0h1m1 0h5m1 0h3m-48 1h2m1 0h2m2 0h1m2 0h1m4 0h4m4 0h2m4 0h1m2 0h2m3 0h4m2 0h1m1 0h3m-48 1h6m1 0h1m1 0h2m3 0h2m1 0h2m1 0h1m1 0h1m5 0h2m4 0h2m1 0h2m2 0h3m1 0h1m1 0h1m-46 1h3m3 0h1m3 0h1m3 0h1m6 0h1m4 0h2m1 0h2m2 0h1m4 0h2m4 0h1m-48 1h3m1 0h1m1 0h2m2 0h5m1 0h2m2 0h1m1 0h2m1 0h6m1 0h3m1 0h1m2 0h1m1 0h3m2 0h3m-49 1h2m1 0h3m1 0h1m1 0h1m2 0h2m4 0h1m3 0h1m1 0h7m5 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-47 1h2m3 0h4m4 0h1m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h6m2 0h3m3 0h1m-49 1h2m1 0h1m1 0h1m1 0h4m1 0h1m2 0h2m1 0h3m1 0h1m1 0h3m2 0h3m1 0h6m1 0h1m3 0h1m1 0h1m1 0h1m-47 1h1m3 0h1m1 0h1m2 0h2m1 0h2m1 0h5m1 0h1m5 0h2m2 0h1m5 0h1m2 0h1m2 0h1m1 0h2m-47 1h1m6 0h1m2 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h2m3 0h1m1 0h2m1 0h1m3 0h3m2 0h1m3 0h1m-49 1h1m2 0h1m1 0h2m1 0h2m1 0h2m1 0h1m1 0h3m2 0h1m6 0h2m1 0h2m2 0h5m2 0h2m4 0h1m-47 1h1m1 0h2m2 0h1m3 0h1m1 0h2m1 0h1m4 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h2m2 0h2m1 0h2m3 0h1m-47 1h1m3 0h4m1 0h3m1 0h4m4 0h1m2 0h1m1 0h2m2 0h4m2 0h2m1 0h4m4 0h1m-48 1h3m5 0h1m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m4 0h3m2 0h1m1 0h4m-49 1h3m3 0h3m2 0h1m1 0h1m1 0h1m2 0h1m1 0h7m3 0h2m2 0h15m-41 1h6m2 0h2m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h1m3 0h1m1 0h1m-47 1h7m5 0h1m4 0h1m2 0h3m1 0h1m1 0h1m2 0h1m1 0h5m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-49 1h1m5 0h1m2 0h5m1 0h3m4 0h1m3 0h3m1 0h3m2 0h1m1 0h1m1 0h2m3 0h1m2 0h1m-48 1h1m1 0h3m1 0h1m4 0h2m1 0h1m3 0h1m2 0h6m2 0h1m1 0h1m4 0h2m1 0h6m1 0h1m1 0h1m-49 1h1m1 0h3m1 0h1m4 0h5m3 0h1m1 0h1m1 0h1m1 0h2m2 0h3m1 0h4m1 0h2m3 0h1m2 0h3m-49 1h1m1 0h3m1 0h1m2 0h2m4 0h1m4 0h3m1 0h1m1 0h1m1 0h1m1 0h4m2 0h4m2 0h1m3 0h1m-47 1h1m5 0h1m6 0h3m1 0h4m2 0h2m2 0h2m1 0h2m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m3 0h1m-49 1h7m1 0h1m1 0h1m3 0h2m1 0h1m1 0h2m1 0h3m2 0h2m3 0h1m1 0h1m1 0h2m2 0h1m2 0h2m3 0h1"/></svg></div>
+  <p class="hint" style="text-align:center">Pix de qualquer valor · JEAN GRACILIANO · Banco Inter</p>
   <span class="pix-chave">jeansacramentograciliano@gmail.com</span>
-  <button class="btn block" id="comprar-copiar-chave">Copiar chave Pix</button>
-  <button class="btn block ghost" id="comprar-copiar-codigo">Copiar código Pix</button>
-  <p class="hint" id="comprar-conta"></p>
-  <button class="btn block ghost" id="comprar-criar-conta" type="button" hidden>Criar conta — manter títulos do teste</button>
+  <button class="btn block" id="apoie-copiar-chave">Copiar chave Pix</button>
+  <button class="btn block ghost" id="apoie-copiar-codigo">Copiar código Pix</button>
 </section>
 
-<div class="pausado" id="pausado" role="dialog" aria-label="Acesso pausado">
-  <div class="caixa">
-    <h2>Acesso pausado</h2>
-    <p class="hint" id="pausado-texto">Teu período grátis acabou. Para continuar usando o Filmes e Séries, pague R$ 5/mês via Pix e avise o Jean — ele ativa a tua conta.</p>
-    <div class="comprar-qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 47 47" shape-rendering="crispEdges"><path fill="#E4EAF0" d="M0 0h47v47H0z"/><path stroke="#070D18" d="M1 1.5h7m2 0h1m5 0h1m3 0h1m1 0h5m1 0h1m1 0h3m1 0h1m2 0h1m1 0h7M1 2.5h1m5 0h1m4 0h2m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m3 0h1m5 0h1m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m2 0h2m1 0h2m4 0h1m2 0h1m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h2m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h3m1 0h12m2 0h3m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m1 0h1m4 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h2m5 0h6m3 0h1m2 0h1m2 0h1m2 0h1m2 0h1M1 9.5h1m1 0h5m4 0h3m1 0h2m1 0h11m1 0h1m1 0h1m1 0h1m1 0h1m1 0h5M1 10.5h2m2 0h1m3 0h1m3 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m2 0h3m4 0h2M1 11.5h2m1 0h2m1 0h3m3 0h1m1 0h2m5 0h1m2 0h1m2 0h1m2 0h2m4 0h1m4 0h1M2 12.5h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h3m1 0h2m1 0h2m6 0h1m2 0h4m1 0h2m2 0h1M4 13.5h2m1 0h1m1 0h2m1 0h8m1 0h3m1 0h3m2 0h1m1 0h1m2 0h2m1 0h6M1 14.5h2m2 0h2m1 0h3m1 0h2m1 0h2m1 0h1m1 0h3m1 0h2m2 0h1m3 0h3m1 0h2m2 0h1m2 0h1M1 15.5h2m1 0h2m1 0h8m1 0h1m4 0h2m3 0h2m5 0h1m1 0h2m2 0h4M2 16.5h2m1 0h1m11 0h1m1 0h1m2 0h1m1 0h2m3 0h1m1 0h5m1 0h3m1 0h1m1 0h2M1 17.5h1m3 0h1m1 0h4m2 0h5m2 0h1m1 0h1m1 0h2m3 0h2m2 0h2m1 0h2m1 0h1m1 0h1M9 18.5h1m1 0h2m4 0h1m1 0h5m1 0h1m2 0h1m2 0h5m1 0h3M1 19.5h1m3 0h4m1 0h2m1 0h1m1 0h1m1 0h1m2 0h2m2 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m4 0h2M1 20.5h1m2 0h2m3 0h3m1 0h1m1 0h1m2 0h3m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m2 0h2M2 21.5h1m1 0h7m1 0h2m1 0h2m2 0h7m4 0h1m1 0h3m2 0h7M2 22.5h2m1 0h1m3 0h1m4 0h3m2 0h3m3 0h3m1 0h3m1 0h2m2 0h1m3 0h1m1 0h1M5 23.5h1m1 0h1m1 0h4m3 0h1m1 0h1m2 0h1m1 0h1m1 0h4m2 0h1m1 0h2m2 0h1m1 0h1m1 0h2M1 24.5h1m3 0h1m3 0h3m1 0h4m3 0h2m3 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h3M2 25.5h1m1 0h7m1 0h5m1 0h1m2 0h7m2 0h1m2 0h1m3 0h5m3 0h1M1 26.5h1m3 0h1m3 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h2m2 0h2m3 0h1m1 0h1m4 0h2M1 27.5h3m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m2 0h2m2 0h1m2 0h1m1 0h1m4 0h1m3 0h1m1 0h2m2 0h1M3 28.5h4m1 0h4m1 0h2m1 0h1m3 0h1m6 0h3m2 0h1m1 0h8m2 0h2M2 29.5h3m2 0h1m2 0h5m2 0h3m4 0h8m3 0h4m3 0h2M2 30.5h1m3 0h1m1 0h1m1 0h4m1 0h2m6 0h1m1 0h2m1 0h1m2 0h5m1 0h5m1 0h1M1 31.5h7m1 0h2m2 0h1m1 0h1m11 0h1m5 0h1m2 0h2m5 0h1M3 32.5h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m2 0h1m1 0h3m4 0h1m1 0h3m1 0h3m1 0h3m1 0h1m1 0h1M1 33.5h3m1 0h3m3 0h2m2 0h3m1 0h1m5 0h1m2 0h3m1 0h1m3 0h1m2 0h3m1 0h3M1 34.5h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h10m3 0h1M5 35.5h1m1 0h1m1 0h5m4 0h3m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2m2 0h2m1 0h1m4 0h1M2 36.5h4m3 0h2m1 0h1m1 0h8m1 0h3m3 0h1m6 0h4m1 0h1m1 0h1m1 0h1M1 37.5h1m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h8m1 0h1m2 0h1m5 0h6m1 0h1M9 38.5h1m1 0h1m1 0h2m1 0h2m1 0h3m3 0h1m3 0h1m1 0h1m1 0h2m1 0h2m3 0h4M1 39.5h7m2 0h3m2 0h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M1 40.5h1m5 0h1m1 0h1m2 0h3m1 0h4m1 0h1m3 0h1m5 0h1m2 0h1m2 0h1m3 0h1m1 0h3M1 41.5h1m1 0h3m1 0h1m1 0h3m2 0h5m2 0h6m1 0h1m1 0h2m3 0h1m1 0h5m1 0h1M1 42.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h4m2 0h3m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1M1 43.5h1m1 0h3m1 0h1m1 0h5m4 0h1m3 0h1m1 0h1m3 0h2m1 0h1m1 0h1m1 0h3m2 0h3M1 44.5h1m5 0h1m2 0h1m1 0h3m1 0h5m1 0h1m2 0h1m1 0h5m2 0h1m2 0h1m2 0h2m1 0h2M1 45.5h7m1 0h1m1 0h1m1 0h1m2 0h5m2 0h1m1 0h4m1 0h2m3 0h2m1 0h3m2 0h1"/></svg></div>
-    <p class="hint">Pix de R$ 5,00 · JEAN GRACILIANO · Banco Inter</p>
-    <span class="pix-chave">jeansacramentograciliano@gmail.com</span>
-    <button class="btn block" id="pausado-copiar-chave">Copiar chave Pix</button>
-    <button class="btn block ghost" id="pausado-copiar-codigo">Copiar código Pix</button>
-    <p class="hint" id="pausado-conta"></p>
-    <button class="btn block" id="pausado-ja-paguei">Já paguei — verificar</button>
-    <button class="btn block ghost" id="pausado-sair">Sair da conta</button>
-  </div>
-</div>
 
 <div class="dlg-back" id="dlg-back" role="dialog" aria-modal="true" aria-labelledby="dlg-titulo">
   <div class="dlg">
@@ -2760,10 +2724,13 @@ label{color:var(--texto2)!important;letter-spacing:.16em}
 
 <script>
 "use strict";
-/* Vendavel (R$ 5/mes, 7 dias gratis): a biblioteca do Jean NAO vai
+/* 3.29: gratis para todo mundo + Apoie o projeto (Pix livre) e login
+   OPCIONAL (preferencia do Jean, 2026-12-28): sem conta usa tudo local
+   neste aparelho; com conta sincroniza. A biblioteca do Jean NAO vai
    embutida no site/APK (SEED vazio) e cada conta tem o seu armazenamento
-   local proprio. Conta nova nasce com a biblioteca vazia; a biblioteca
-   antiga deste aparelho (chave v1) so migra para a conta do Jean. */
+   local proprio. Usuario novo nasce com a biblioteca vazia; a biblioteca
+   antiga deste aparelho (chave v1) so migra para a conta do Jean, e os
+   anos so aparecem na conta dele. */
 const SEED = [];
 const LS_KEY = "filmes-series-v1";
 const EMAIL_DONO = "jeansacramentograciliano@gmail.com";
@@ -5264,7 +5231,7 @@ function juntarListasImportadas(listasImp, titulosImp, silencioso){
 /* ---------- login + sincronização (Firebase Auth + Firestore, REST) ---------- */
 const FB = { apiKey: "AIzaSyCd46Y089pFeztD747HfHt7BchY-tQDqBM", projectId: "filmes-e-series-db168" };
 const FB_OK = FB.apiKey && !FB.apiKey.startsWith("__");
-const AUTH = { uid:null, email:null, anon:false, anonFalhou:false, deviceHash:null, emailVerified:false, emailVerifiedKnown:false, idToken:null, refreshToken:null, tokenExp:0, trialUntil:null, paidUntil:null, disabled:false, subExists:false, planKnown:false, trialBlocked:false };
+const AUTH = { uid:null, email:null, anon:false, emailVerified:false, emailVerifiedKnown:false, idToken:null, refreshToken:null, tokenExp:0 };
 const ehAnonimo = () => !!(AUTH.refreshToken && AUTH.anon && !AUTH.email);
 try { const s0 = JSON.parse(localStorage.getItem("filmes-series-session")||"null");
   if (s0) { AUTH.refreshToken=s0.refreshToken; AUTH.uid=s0.uid; AUTH.email=s0.email||null;
@@ -5369,7 +5336,7 @@ function juntarBibliotecas(nuvem){
 }
 async function sincronizar(silencioso){
   if (!FB_OK || !AUTH.refreshToken || syncing) return;
-  if (AUTH.planKnown && !acesso().ok){ atualizarPausado(); return; }
+  if (!acesso().ok) return; /* so o dono sem e-mail confirmado nao sincroniza */
   syncing = true;
   try {
     const nuvem = await baixarNuvem();
@@ -5391,27 +5358,15 @@ async function consultarUsuario(){
   AUTH.emailVerified = !!u.emailVerified; AUTH.emailVerifiedKnown = true;
 }
 
-/* ---------- assinatura: R$ 5/mes, 7 dias gratis SEM login (3.23), anti-abuso por aparelho ----------
-   Mesmo modelo do Mevl Financas / Levsz. Dono verificado gratis para
-   sempre. Teste criado uma vez, amarrado ao registro do aparelho
-   (deviceTrials/{hash}, so o hash). Segunda conta no mesmo aparelho
-   nasce pausada (trialBlocked). Limite honesto: outro aparelho, reset
-   de fabrica ou limpar o navegador contornam a trava do teste. */
-const DIA_MS = 864e5;
-const ehDonoVerificado = () => ehEmailDono(AUTH.email) && AUTH.emailVerified;
+/* ---------- acesso livre (3.29): gratis, sem teste nem assinatura ----------
+   Login e opcional: sem conta, tudo local; com conta, sincroniza.
+   Unico bloqueio que resta e de protecao do dono: a conta do Jean so
+   baixa/sincroniza a biblioteca dele com o e-mail confirmado. */
 function acesso(){
-  if(ehDonoVerificado()) return {ok:true,tipo:"dono",dias:0};
+  if(ehDonoVerificado()) return {ok:true,tipo:"dono"};
   if(AUTH.refreshToken && ehEmailDono(AUTH.email) && AUTH.emailVerifiedKnown && !AUTH.emailVerified)
-    return {ok:false,tipo:"confirmar",dias:0};
-  const agora = Date.now();
-  if(AUTH.disabled) return {ok:false,tipo:"pausado",dias:0};
-  if(AUTH.trialUntil && AUTH.trialUntil>agora)
-    return {ok:true,tipo:"teste",dias:Math.ceil((AUTH.trialUntil-agora)/DIA_MS),
-      pagoAte:AUTH.paidUntil&&AUTH.paidUntil>AUTH.trialUntil?AUTH.paidUntil:null};
-  if(AUTH.paidUntil && AUTH.paidUntil>agora)
-    return {ok:true,tipo:"pago",dias:Math.ceil((AUTH.paidUntil-agora)/DIA_MS),pagoAte:AUTH.paidUntil};
-  if(AUTH.trialBlocked) return {ok:false,tipo:"aparelho",dias:0};
-  return {ok:false,tipo:"pausado",dias:0};
+    return {ok:false,tipo:"confirmar"};
+  return {ok:true,tipo:"livre"};
 }
 function encVal(v){
   if(v==null) return {nullValue:null};
@@ -5439,16 +5394,6 @@ function patchDoc(caminho,obj){
 async function getDoc(caminho){
   try { return decDoc(await fsFetch("GET", caminho)); }
   catch(e){ if(e.status===404) return null; throw e; }
-}
-async function listDocs(caminho){
-  const todos=[]; let token=null;
-  do {
-    const q="?pageSize=1000"+(token?"&pageToken="+encodeURIComponent(token):"");
-    const d = await fsFetch("GET", caminho+q);
-    (d.documents||[]).forEach(doc=>todos.push(decDoc(doc)));
-    token = d.nextPageToken || null;
-  } while(token);
-  return todos;
 }
 /* acesso-painel: ultimo acesso em access/{uid} (email, firstAccess,
    lastAccess, source) p/ o painel do Jean. Silencioso: nunca bloqueia
@@ -5487,108 +5432,8 @@ function registrarAcesso(soAgendar){
   }catch(e){}
 }
 /* /acesso-painel */
-async function conferirAssinatura(){
-  const sub = await getDoc("/subscriptions/"+encodeURIComponent(AUTH.uid));
-  AUTH.subExists = !!sub;
-  AUTH.paidUntil = sub&&typeof sub.paidUntil==="number" ? sub.paidUntil : null;
-  AUTH.trialUntil = sub&&typeof sub.trialUntil==="number" ? sub.trialUntil : null;
-  AUTH.disabled = !!(sub&&sub.disabled);
-  AUTH.trialBlocked = !!(sub&&sub.trialBlocked);
-  AUTH.deviceHash = sub&&typeof sub.deviceHash==="string" ? sub.deviceHash : AUTH.deviceHash;
-  AUTH.planKnown = true;
-  return acesso().ok;
-}
-function sha256Hex(texto){
-  if(window.crypto && crypto.subtle && crypto.subtle.digest){
-    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto))
-      .then(buf=>Array.from(new Uint8Array(buf),b=>("0"+b.toString(16)).slice(-2)).join(""));
-  }
-  let saida="", semente=String(texto);
-  while(saida.length<64){
-    let h1=0x811c9dc5, h2=0x01000193;
-    for(let i=0;i<semente.length;i++){
-      h1=Math.imul(h1^semente.charCodeAt(i),0x01000193)>>>0;
-      h2=Math.imul(h2+semente.charCodeAt(i),31)>>>0;
-    }
-    saida += ("0000000"+h1.toString(16)).slice(-8)+("0000000"+h2.toString(16)).slice(-8);
-    semente = semente+":"+saida;
-  }
-  return Promise.resolve(saida.slice(0,64));
-}
-function idInstalacao(){
-  let id=null;
-  try{ id=JSON.parse(localStorage.getItem("filmes-series-installation-id")||"null"); }catch(e){}
-  if(!id || typeof id!=="string"){
-    try{ id=crypto.randomUUID(); }catch(e){
-      id="inst-"+Date.now()+"-"+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
-    }
-    try{ localStorage.setItem("filmes-series-installation-id", JSON.stringify(id)); }catch(e){}
-  }
-  return id;
-}
-let aparelhoPromise=null;
-function identidadeAparelho(){
-  if(aparelhoPromise) return aparelhoPromise;
-  aparelhoPromise = Promise.resolve().then(()=>{
-    const ponte = window.AndroidBridge;
-    if(ponte && typeof ponte.deviceHash==="function"){
-      let h=""; try{ h=String(ponte.deviceHash()||""); }catch(e){ h=""; }
-      if(/^[a-f0-9]{64}$/.test(h)) return {hash:h, source:"android"};
-    }
-    const nav=navigator||{}, tela=screen||{};
-    let fuso=""; try{ fuso=Intl.DateTimeFormat().resolvedOptions().timeZone||""; }catch(e){}
-    const impressao=[idInstalacao(),nav.userAgent||"",nav.language||"",
-      nav.platform||"",tela.width||"",tela.height||"",fuso,
-      nav.hardwareConcurrency||""].join("|");
-    return sha256Hex("filmes-series-trial-web-v1|"+impressao)
-      .then(hash=>({hash, source:"web"}));
-  });
-  return aparelhoPromise;
-}
-const aparelhoPath = hash => "/deviceTrials/"+encodeURIComponent(hash);
-async function estadoAparelho(id){
-  try {
-    const reg = await getDoc(aparelhoPath(id.hash));
-    if(!reg) return "absent";
-    return reg.uid===AUTH.uid ? "mine" : "other";
-  } catch(e){
-    if(e.status===403) return "other";
-    throw e;
-  }
-}
-async function garantirTeste(){
-  if(AUTH.subExists || ehDonoVerificado()) return acesso().ok;
-  const id = await identidadeAparelho();
-  let estado = await estadoAparelho(id);
-  if(estado==="absent"){
-    try {
-      await patchDoc(aparelhoPath(id.hash), {uid:AUTH.uid, source:id.source, createdAt:new Date()});
-      estado="mine";
-    } catch(e){
-      const sub = await getDoc("/subscriptions/"+encodeURIComponent(AUTH.uid));
-      if(sub){ AUTH.subExists=true; await conferirAssinatura(); return acesso().ok; }
-      estado = await estadoAparelho(id);
-      if(estado==="absent") throw e;
-    }
-  }
-  AUTH.deviceHash = id.hash;
-  if(estado==="other"){
-    /* anonimo nao tem e-mail: o campo vai omitido (regras aceitam) */
-    const camposB = {deviceHash:id.hash, trialBlocked:true};
-    if(AUTH.email) camposB.email = AUTH.email;
-    await patchDoc("/subscriptions/"+encodeURIComponent(AUTH.uid), camposB);
-    AUTH.subExists=true; AUTH.trialBlocked=true; AUTH.planKnown=true;
-    return false;
-  }
-  const ate = new Date(Date.now()+7*DIA_MS-60000);
-  const camposT = {trialUntil:ate, deviceHash:id.hash};
-  if(AUTH.email) camposT.email = AUTH.email;
-  await patchDoc("/subscriptions/"+encodeURIComponent(AUTH.uid), camposT);
-  AUTH.subExists=true; AUTH.trialUntil=ate.getTime(); AUTH.trialBlocked=false; AUTH.planKnown=true;
-  return true;
-}
 const PIX_CHAVE = "jeansacramentograciliano@gmail.com";
-const PIX_CODIGO = "00020126560014br.gov.bcb.pix0134jeansacramentograciliano@gmail.com52040000530398654045.005802BR5915JEAN GRACILIANO6008CANDEIAS62170513FILMESESERIES6304C061";
+const PIX_CODIGO = "00020126560014br.gov.bcb.pix0134jeansacramentograciliano@gmail.com5204000053039865802BR5915JEAN GRACILIANO6008CANDEIAS62170513FILMESESERIES63046214"; /* Pix livre, sem valor (QR decodificado e conferido) */
 function copiarPix(texto, btn, label){
   const done = ok => { const antes=btn.textContent; btn.textContent = ok?"Copiado ✓":"Não deu — copie acima";
     setTimeout(()=>{ btn.textContent=label||antes; },2200); };
@@ -5596,24 +5441,12 @@ function copiarPix(texto, btn, label){
     navigator.clipboard.writeText(texto).then(()=>done(true),()=>done(false));
   else done(false);
 }
-function atualizarPausado(){
-  const el = $("#pausado"); if(!el) return;
-  const mostrar = !!(AUTH.refreshToken && AUTH.planKnown && !acesso().ok && acesso().tipo!=="confirmar");
-  el.classList.toggle("open", mostrar);
-  if(mostrar){
-    $("#pausado-texto").textContent = acesso().tipo==="aparelho"
-      ? "Este aparelho já usou os 7 dias grátis em outra conta. Para usar o Ozkari nesta conta, pague R$ 5/mês via Pix e avise o Jean — ele ativa a tua conta."
-      : "Teu período grátis acabou. Para continuar usando o Filmes e Séries, pague R$ 5/mês via Pix e avise o Jean — ele ativa a tua conta.";
-    $("#pausado-conta").textContent = ehAnonimo()
-      ? "Estavas no teste sem conta. Cria a conta (e-mail e senha) para pagar e manter os teus títulos — ou entra se já tens conta."
-      : "Conta: "+(AUTH.email||"")+" · código da conta: "+(AUTH.uid||"");
-    $("#pausado-sair").textContent = ehAnonimo() ? "Criar conta ou entrar" : "Sair da conta";
-  }
+function atualizarTopo(){
   const dono = !!(AUTH.refreshToken && ehEmailDono(AUTH.email));
-  const chip = $("#btn-comprar");
+  const chip = $("#btn-apoie");
   if(chip) chip.style.display = dono ? "none" : "";
-  const gratis = $("#btn-gratis");
-  if(gratis) gratis.hidden = !!AUTH.refreshToken;
+  const rodape = $("#rodape-apoie");
+  if(rodape) rodape.style.display = dono ? "none" : "";
   const row = document.querySelector(".toprow");
   if(row){
     const visivel = [...row.children].some(el =>
@@ -5621,41 +5454,19 @@ function atualizarPausado(){
     row.style.display = visivel ? "" : "none";
   }
 }
-/* 3.23 meio-termo: e-mail ja existente entra sem perder os dias do
-   teste anonimo — a assinatura nova copia o trialUntil exato do teste
-   deste aparelho (regra validTrialTransfer confere no servidor que o
-   aparelho e a data batem; nao da para inventar dias). */
-async function transferirTeste(transfer){
-  if(!transfer || !transfer.deviceHash || !(transfer.trialUntil>Date.now())) return false;
-  try {
-    await patchDoc("/subscriptions/"+encodeURIComponent(AUTH.uid),
-      {trialUntil:new Date(transfer.trialUntil), email:AUTH.email||"",
-       deviceHash:transfer.deviceHash});
-    await conferirAssinatura();
-    return acesso().ok;
-  } catch(e){ return false; }
-}
-async function prepararConta(transfer){
-  AUTH.planKnown = false; /* so liga no fim: senao a tela pausada pisca
-     entre conferir a assinatura e criar o teste */
+async function prepararConta(){
   await consultarUsuario().catch(()=>{});
-  registrarAcesso(); /* acesso-painel (anonimo sem e-mail nao escreve) */
+  registrarAcesso(); /* acesso-painel (sem e-mail nao escreve) */
   if(AUTH.email){ try { await patchDoc("/users/"+encodeURIComponent(AUTH.uid),
     {email:AUTH.email, updatedAt:new Date()}); } catch(e){} }
-  if(ehEmailDono(AUTH.email)){ AUTH.planKnown=true; atualizarLoginUI(); atualizarPausado(); return ehDonoVerificado(); }
-  await conferirAssinatura();
-  if(transfer && !acesso().ok && !AUTH.disabled) await transferirTeste(transfer);
-  if(!AUTH.subExists) await garantirTeste();
-  AUTH.planKnown = true;
-  atualizarLoginUI(); atualizarPausado();
+  atualizarLoginUI(); atualizarTopo();
   return acesso().ok;
 }
-/* fotografia da biblioteca do teste p/ mesclar sem duplicar */
+/* fotografia da biblioteca local p/ mesclar sem duplicar ao logar */
 function capturarBiblioteca(){
   return { titles:JSON.parse(JSON.stringify(titles)),
            lists:JSON.parse(JSON.stringify(lists)),
-           excluidos:JSON.parse(JSON.stringify(excluidos)),
-           trialUntil:AUTH.trialUntil, deviceHash:AUTH.deviceHash };
+           excluidos:JSON.parse(JSON.stringify(excluidos)) };
 }
 function mesclarBiblioteca(snap){
   if(!snap) return;
@@ -5671,33 +5482,25 @@ function mesclarBiblioteca(snap){
 }
 function atualizarLoginUI(){
   const logado = !!AUTH.refreshToken;
-  const anon = ehAnonimo();
+  const anon = ehAnonimo(); /* sessao anonima antiga (pre-3.29): continua valendo, sem prazo */
   const contaReal = logado && !anon;
-  const ac = acesso();
-  const chaveUI = [FB_OK, logado, anon, AUTH.anonFalhou, AUTH.planKnown, AUTH.email||"", AUTH.emailVerified, AUTH.emailVerifiedKnown, ac.tipo, ac.dias].join("|");
+  const chaveUI = [FB_OK, logado, anon, AUTH.email||"", AUTH.emailVerified, AUTH.emailVerifiedKnown].join("|");
   if(atualizarLoginUI._chave === chaveUI) return;
   atualizarLoginUI._chave = chaveUI;
-  const textoTeste = ac.tipo==="teste"
-    ? "Teste grátis: faltam "+ac.dias+" dia(s), depois R$ 5/mês."
-    : "7 dias grátis, depois R$ 5/mês.";
   $("#login-status").innerHTML = !FB_OK
     ? "Login em preparação — por enquanto, dados só neste aparelho."
-    : anon ? textoTeste+" Sem conta por enquanto: cria a conta na hora de pagar para manter os títulos."
     : contaReal ? "Conta ligada"+((AUTH.emailVerifiedKnown && !AUTH.emailVerified)?" · confirma o e-mail":"")
-             : "Sem login: entra ou cria conta — 7 dias grátis, depois R$ 5/mês.";
-  $("#btn-login").textContent = logado ? "Conta" : "Entrar";
+             : "Sem conta: dados só neste aparelho. Entra ou cria conta só se quiseres sincronizar — os títulos daqui juntam com os da conta, nada é apagado.";
+  $("#btn-login").textContent = contaReal ? "Conta" : "Entrar";
   const ab = $("#account-status"), acb = $("#btn-account");
   const sub=$("#account-sub"), seta=$("#status-arrow");
   if(ab) ab.textContent = !FB_OK ? "Login em preparação"
-    : anon ? (ac.tipo==="teste" ? "Teste grátis" : AUTH.planKnown ? "Teste acabou" : "A preparar o teste…")
-    : contaReal ? "Conta ligada" : "Sem login";
+    : contaReal ? "Conta ligada" : "Sem conta";
   if(sub) sub.textContent = !FB_OK ? "Dados só neste aparelho."
-    : anon ? textoTeste
     : contaReal ? ((AUTH.emailVerifiedKnown && !AUTH.emailVerified) ? "Confirma o e-mail" : "Biblioteca sincronizada")
-             : "7 dias grátis, depois R$ 5/mês.";
+             : "Grátis · login opcional.";
   if(seta) seta.hidden = !contaReal;
   if(acb){ acb.textContent = "Entrar"; acb.hidden = contaReal; }
-  const bg = $("#btn-gratis"); if(bg) bg.hidden = logado;
   const vn = $("#verify-notice");
   if(vn){
     const mostrarAviso = !!(contaReal && ehEmailDono(AUTH.email) && AUTH.emailVerifiedKnown && !AUTH.emailVerified);
@@ -5706,12 +5509,9 @@ function atualizarLoginUI(){
   $("#login-form").hidden = contaReal;
   $("#login-logged").hidden = !contaReal;
   const lh = $("#login-hint");
-  if(lh) lh.innerHTML = anon
-    ? "Estás nos <b>7 dias grátis sem conta</b>. A conta (e-mail e senha) só é precisa na hora de pagar: cria aqui e os títulos do teste <b>continuam na mesma conta</b> — nada se perde. Se já tens conta, entra com ela e os títulos do teste juntam sem duplicar."
-    : "Entre com e-mail e senha para a biblioteca sincronizar entre o site e o APK. Ao entrar, os títulos deste aparelho <b>juntam</b> com os da conta — nada é apagado e importar de novo não duplica. A importação de dados continua disponível no botão Dados, mesmo antes de confirmar o e-mail.";
-  const lg = $("#login-gratis");
-  if(lg) lg.textContent = anon ? "Criar conta — manter títulos do teste" : "Começar 7 dias grátis";
-  const lc = $("#login-create"); if(lc) lc.hidden = anon;
+  if(lh) lh.innerHTML = "A conta é <b>opcional</b>: sem conta, a biblioteca fica só neste aparelho; com conta, sincroniza entre o site e o APK. Ao entrar ou criar conta, os títulos deste aparelho <b>juntam</b> com os da conta — nada é apagado e importar de novo não duplica. A importação de dados continua disponível no botão Dados, mesmo antes de confirmar o e-mail.";
+  const lc = $("#login-create");
+  if(lc) lc.textContent = titles.length ? "Criar conta — manter títulos deste aparelho" : "Criar conta";
   $("#login-who").innerHTML = contaReal
     ? "Entraste como <b>"+esc(AUTH.email||"")+"</b>."+(AUTH.emailVerified
         ? " E-mail confirmado."
@@ -5719,33 +5519,14 @@ function atualizarLoginUI(){
           ? " Confirma o e-mail pelo link que enviámos — sem confirmar, a tua biblioteca não baixa da conta."
           : " Confirma o e-mail pelo link que enviámos.")
     : "";
-  const ap = $("#admin-panel"); if(ap) ap.hidden = !ehDonoVerificado();
   const barraConta = $("#accountbar");
   if(barraConta) barraConta.style.display = (contaReal && ehEmailDono(AUTH.email)) ? "none" : "";
-  atualizarPausado();
+  atualizarTopo();
 }
 function loginMsg(m){ $("#login-msg").textContent = m; }
 $("#btn-login").addEventListener("click", ()=>{ atualizarLoginUI(); openSheet("sheet-login"); });
 $("#btn-account").addEventListener("click", e=>{ e.stopPropagation(); atualizarLoginUI(); openSheet("sheet-login"); });
 $("#accountbar").addEventListener("click", ()=>{ atualizarLoginUI(); openSheet("sheet-login"); });
-async function comecarGratis(){
-  if(FB_OK && !AUTH.refreshToken){
-    await entrarAnonimo();
-    if(ehAnonimo()){ toast("Teste grátis começado: 7 dias, sem conta e sem cartão."); return; }
-  }
-  atualizarLoginUI(); openSheet("sheet-login");
-  loginMsg(ehAnonimo()
-    ? "Cria a conta com e-mail e senha: os títulos do teste continuam na mesma conta."
-    : "Cria a tua conta para começar os 7 dias grátis — sem cartão. Depois, R$ 5/mês via Pix.");
-  const em = $("#login-email"); if(em) setTimeout(()=>em.focus(), 60);
-}
-$("#btn-gratis").addEventListener("click", comecarGratis);
-$("#login-gratis").addEventListener("click", ()=>{
-  const em = $("#login-email").value.trim(), pw = $("#login-pass").value;
-  if(em && pw) entrar(true);
-  else { loginMsg(ehAnonimo() ? "Preenche e-mail e senha e toca de novo para criar a conta mantendo os títulos do teste."
-    : "Preenche e-mail e senha e toca de novo para criar a conta e começar os 7 dias grátis."); $("#login-email").focus(); }
-});
 async function reenviarConfirmacao(msgEl){
   try { await garantirToken();
     await postJson(authUrl("sendOobCode"), { requestType:"VERIFY_EMAIL", idToken:AUTH.idToken });
@@ -5774,13 +5555,15 @@ async function entrar(criar){
   const email = $("#login-email").value.trim(), pass = $("#login-pass").value;
   if (!email || !pass) { loginMsg("Preenche e-mail e senha."); return; }
   const eraAnon = ehAnonimo();
-  const snap = eraAnon ? capturarBiblioteca() : null;
+  /* login opcional: quem usou sem conta (ou na sessao anonima antiga)
+     nao perde nada — a biblioteca local junta com a da conta. */
+  const snap = (!AUTH.email) ? capturarBiblioteca() : null;
   loginMsg(criar ? "Criando conta…" : "Entrando…");
   try {
     let d, ligou = false;
     if (eraAnon && criar) {
       /* linkWithCredential via REST (accounts:update): mesmo uid,
-         biblioteca e dias do teste ficam na conta nova. */
+         biblioteca fica na conta nova. */
       await garantirToken();
       try {
         d = await postJson(authUrl("update"),
@@ -5788,7 +5571,7 @@ async function entrar(criar){
         ligou = true;
       } catch(e) {
         if (e.code !== "EMAIL_EXISTS") throw e;
-        /* e-mail ja tem conta: entra nela e mescla o teste */
+        /* e-mail ja tem conta: entra nela e mescla o local */
         d = await postJson(authUrl("signInWithPassword"),
           { email, password:pass, returnSecureToken:true });
       }
@@ -5803,25 +5586,17 @@ async function entrar(criar){
     if (criar || ligou) { try { await postJson(authUrl("sendOobCode"),
       { requestType:"VERIFY_EMAIL", idToken:AUTH.idToken }); } catch(e){} }
     $("#login-pass").value = "";
-    loginMsg(ligou ? "Conta criada: os títulos do teste continuam aqui. Enviámos um e-mail de confirmação."
+    loginMsg(ligou ? "Conta criada: os títulos deste aparelho continuam aqui. Enviámos um e-mail de confirmação."
                    : criar ? "Conta criada. Enviámos um e-mail de confirmação."
                    : "Entraste. A preparar a tua conta…");
-    const transfer = (!ligou && snap && snap.trialUntil && snap.trialUntil>Date.now())
-      ? snap : null;
-    const temAcesso = await prepararConta(transfer);
+    const temAcesso = await prepararConta();
     atualizarLoginUI(); render();
     if(temAcesso){
       await sincronizar(false);
-      const ac2 = acesso();
-      loginMsg(ac2.tipo==="teste"
-        ? "Pronto: teste grátis ativo, faltam "+ac2.dias+" dia(s). "+titles.length+" título(s) nesta conta."
-        : "Pronto: "+titles.length+" títulos sincronizados nesta conta.");
-    } else if(acesso().tipo==="confirmar") {
+      loginMsg("Pronto: "+titles.length+" títulos sincronizados nesta conta.");
+    } else {
       loginMsg("Confirma teu e-mail pra tua biblioteca aparecer. Reenviámos o link se precisares — usa o botão no topo da tela.");
       closeSheets(); atualizarLoginUI(); render();
-    } else {
-      loginMsg("Conta pausada: pague R$ 5 via Pix e avise o Jean para ativar.");
-      closeSheets(); atualizarPausado();
     }
   } catch(e){ loginMsg(e.message); }
 }
@@ -5841,132 +5616,31 @@ $("#login-sync").addEventListener("click", async ()=>{
   loginMsg("Pronto: "+titles.length+" títulos nesta conta.");
 });
 function sairDaConta(){
-  if(ehAnonimo()){ /* teste sem conta: nao ha sair, ha criar conta/entrar */
-    atualizarLoginUI(); openSheet("sheet-login");
-    loginMsg("Cria a conta para pagar e manter os títulos, ou entra se já tens conta.");
-    return;
-  }
   AUTH.uid = AUTH.email = AUTH.idToken = AUTH.refreshToken = null; AUTH.emailVerified = false; AUTH.emailVerifiedKnown = false;
-  AUTH.anon = false; AUTH.deviceHash = null;
-  AUTH.trialUntil = AUTH.paidUntil = null; AUTH.disabled = false;
-  AUTH.subExists = false; AUTH.planKnown = false; AUTH.trialBlocked = false;
+  AUTH.anon = false;
   contaAtual = "anon"; sessaoInicial = null; activeListId = null; carregarLocal(); carregarExcluidos();
   try { localStorage.removeItem("filmes-series-session"); } catch(e){}
-  atualizarLoginUI(); render(); loginMsg("Saíste da conta. Os teus títulos continuam guardados na tua conta.");
+  atualizarLoginUI(); render(); loginMsg("Saíste da conta. Os teus títulos continuam guardados na tua conta; aqui voltas a usar a biblioteca local deste aparelho.");
   toast("Saíste da conta");
-  /* volta direto p/ a conta descartavel do aparelho: se este aparelho
-     ja usou o teste, pausa na tela de pagamento/entrar (sem uso
-     gratis local infinito depois de sair). */
-  entrarAnonimo();
-}
-/* 3.23 meio-termo aprovado pelo Jean: primeira abertura entra direto
-   numa conta descartavel anonima deste aparelho e comeca os 7 dias
-   sem login. A conta e-mail/senha so nasce na hora de pagar/ativar
-   (link, mesmo uid) ou entra numa conta existente mesclando o teste.
-   Um teste por aparelho (deviceTrials) continua valendo: anonimo nao
-   se autoativa nem reinicia o teste. Limite honesto: outro aparelho,
-   reset de fabrica ou limpar o navegador contornam a trava; sem
-   internet na primeira abertura (ou provider Anonymous desligado no
-   Firebase) o app fica local como antes e tenta de novo na proxima
-   abertura — o teste so comeca quando a conta descartavel nasce. */
-let anonEmCurso = false;
-async function entrarAnonimo(){
-  if(!FB_OK || AUTH.refreshToken || anonEmCurso) return;
-  anonEmCurso = true;
-  try {
-    const d = await postJson(authUrl("signUp"), { returnSecureToken:true });
-    const local = contaAtual==="anon" ? capturarBiblioteca() : null;
-    guardarSessao(d, null, true);
-    contaAtual = AUTH.uid; sessaoInicial = {uid:AUTH.uid, email:null};
-    activeListId = null; carregarLocal(); carregarExcluidos();
-    mesclarBiblioteca(local);
-    const ok = await prepararConta();
-    atualizarLoginUI(); render();
-    if(ok) sincronizar(true);
-  } catch(e){
-    AUTH.anonFalhou = true;
-    atualizarLoginUI();
-  } finally { anonEmCurso = false; }
 }
 $("#login-out").addEventListener("click", sairDaConta);
 atualizarLoginUI();
 if (FB_OK && AUTH.refreshToken) {
   prepararConta().then(ok=>{ atualizarLoginUI(); render(); if(ok) sincronizar(true); }).catch(()=>{});
-} else if (FB_OK) {
-  entrarAnonimo();
 }
+/* sem sessao: usa local, sem criar conta nenhuma (login opcional) */
 
 // Botao de baixar o APK: so no site, escondido dentro do APK.
 if (window.AndroidBridge || location.protocol === "file:") { const b=$("#apk-download"); if(b) b.remove(); }
-atualizarPausado(); /* reavalia chips/fileira ja sem o botao de baixar */
+atualizarTopo(); /* reavalia a fileira ja sem o botao de baixar */
 
-/* ---------- comprar / pausado / painel do dono ---------- */
-function abrirComprar(){
-  const ac = acesso();
-  $("#comprar-texto").innerHTML = ac.tipo==="teste"
-    ? "Estás nos <b>7 dias grátis</b> (faltam "+ac.dias+" dia(s)). Pague <b>R$ 5</b> via Pix agora e os 30 dias somam depois do teste — não perdes nenhum dia grátis."
-    : "Ozkari por <b>R$ 5/mês</b>, com 7 dias grátis para conta nova. Pague o Pix abaixo e avise o Jean — ele ativa a tua conta e os 30 dias somam depois dos dias grátis que restarem.";
-  $("#comprar-conta").textContent = AUTH.email
-    ? "Conta: "+AUTH.email+" · código da conta: "+(AUTH.uid||"")
-    : ehAnonimo()
-      ? "Estás no teste sem conta. Cria a conta (e-mail e senha) antes de pagar: os títulos do teste vão junto e o Jean ativa essa conta."
-      : "Ainda sem conta: toca em Começar 7 dias grátis para começar sem conta.";
-  const cc = $("#comprar-criar-conta"); if(cc) cc.hidden = !ehAnonimo();
-  openSheet("sheet-comprar");
-}
-$("#btn-comprar").addEventListener("click", abrirComprar);
-$("#login-comprar").addEventListener("click", abrirComprar);
-$("#comprar-criar-conta").addEventListener("click", ()=>{
-  atualizarLoginUI(); openSheet("sheet-login");
-  loginMsg("Cria a conta com e-mail e senha: os títulos do teste continuam na mesma conta. Depois pague o Pix.");
-  const em = $("#login-email"); if(em) setTimeout(()=>em.focus(), 60);
-});
-$("#comprar-copiar-chave").addEventListener("click", e=>copiarPix(PIX_CHAVE, e.currentTarget, "Copiar chave Pix"));
-$("#comprar-copiar-codigo").addEventListener("click", e=>copiarPix(PIX_CODIGO, e.currentTarget, "Copiar código Pix"));
-$("#pausado-copiar-chave").addEventListener("click", e=>copiarPix(PIX_CHAVE, e.currentTarget, "Copiar chave Pix"));
-$("#pausado-copiar-codigo").addEventListener("click", e=>copiarPix(PIX_CODIGO, e.currentTarget, "Copiar código Pix"));
-$("#pausado-sair").addEventListener("click", sairDaConta);
-$("#pausado-ja-paguei").addEventListener("click", async ()=>{
-  try {
-    const ok = await prepararConta();
-    if(ok){ toast("Conta ativa. Bem-vindo de volta!"); render(); sincronizar(false); }
-    else toast("Ainda não consta pagamento nesta conta. Avisa o Jean com o código da conta.");
-  } catch(e){ toast(e.message); }
-});
-async function carregarAssinantes(){
-  const box = $("#admin-list"); if(!box) return;
-  box.innerHTML = '<p class="hint">Carregando assinantes…</p>';
-  try {
-    const subs = await listDocs("/subscriptions");
-    const agora = Date.now();
-    subs.sort((a,b)=>Math.max(b.paidUntil||0,b.trialUntil||0)-Math.max(a.paidUntil||0,a.trialUntil||0));
-    box.innerHTML = subs.length ? subs.map(sub=>{
-      const estado = sub.disabled ? "Desativada"
-        : sub.paidUntil && sub.paidUntil>agora ? "Pago até "+new Date(sub.paidUntil).toLocaleDateString("pt-BR")
-        : sub.trialUntil && sub.trialUntil>agora ? "Teste grátis até "+new Date(sub.trialUntil).toLocaleDateString("pt-BR")
-        : sub.trialBlocked ? "Pausada (aparelho já usou o teste)" : "Pausada/vencida";
-      return '<div class="admin-sub"><div class="quem"><b>'+esc(sub.email||"(teste sem conta)")+'</b><span>'+esc(estado)+' · código '+esc(sub._docId)+'</span></div>'+
-        '<button class="btn" data-ativar="'+esc(sub._docId)+'">+30 dias</button></div>';
-    }).join("") : '<p class="hint">Nenhuma assinatura ainda.</p>';
-    box.querySelectorAll("[data-ativar]").forEach(btn=>btn.addEventListener("click", async ()=>{
-      btn.disabled = true;
-      try {
-        const uidAlvo = btn.dataset.ativar;
-        const atual = await getDoc("/subscriptions/"+encodeURIComponent(uidAlvo));
-        const base = Math.max(Date.now(),
-          atual&&typeof atual.trialUntil==="number"?atual.trialUntil:0,
-          atual&&typeof atual.paidUntil==="number"?atual.paidUntil:0);
-        await patchDoc("/subscriptions/"+encodeURIComponent(uidAlvo), {
-          email:(atual&&atual.email)||"", paidUntil:new Date(base+30*DIA_MS),
-          disabled:false, trialBlocked:false, updatedAt:new Date()});
-        toast("Assinatura ativada por 30 dias (somando depois do teste/pago)");
-        carregarAssinantes();
-      } catch(e){ toast(e.message); btn.disabled=false; }
-    }));
-  } catch(e){ box.innerHTML = '<p class="hint">Não consegui carregar: '+esc(e.message)+'</p>'; }
-}
-$("#admin-refresh").addEventListener("click", carregarAssinantes);
-$("#btn-dados").addEventListener("click", ()=>{ if(ehDonoVerificado()) carregarAssinantes(); });
+/* ---------- apoie o projeto (Pix livre, opcional) ---------- */
+function abrirApoie(){ openSheet("sheet-apoie"); }
+$("#btn-apoie").addEventListener("click", abrirApoie);
+$("#login-apoie").addEventListener("click", abrirApoie);
+$("#rodape-apoie").addEventListener("click", abrirApoie);
+$("#apoie-copiar-chave").addEventListener("click", e=>copiarPix(PIX_CHAVE, e.currentTarget, "Copiar chave Pix"));
+$("#apoie-copiar-codigo").addEventListener("click", e=>copiarPix(PIX_CODIGO, e.currentTarget, "Copiar código Pix"));
 
 /* ================= 3.21: funcoes novas =================
    So o que funciona inteiro (Jean 23:36): estatisticas, importar
