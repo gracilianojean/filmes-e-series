@@ -1,6 +1,9 @@
-Ozkari · tracker de filmes e séries — site igual ao APK (3.29)
-Layout gótico 3.24 mantido. Grátis para todo mundo, com aviso
-"Apoie o projeto" (Pix livre, qualquer valor). Login opcional:
-sem conta usa tudo local neste aparelho; com conta sincroniza e
-os títulos locais juntam com os da conta, sem apagar nada.
-Conta nova nasce vazia; anos e biblioteca do Jean só na conta dele.
+Ozkari · tracker de filmes e séries — site igual ao APK (3.30)
+Visual novo aprovado pelo Jean (temas Neon/Ameixa/Esmeralda/Azul
+profundo/Lilás), busca pra adicionar filmes, séries, animes e
+livros, listas por ano só na conta dele, maratona. Grátis para
+todo mundo, com aviso "Apoie o projeto" (Pix livre, qualquer
+valor). Login opcional: sem conta usa tudo local neste aparelho;
+com conta sincroniza e os títulos locais juntam com os da conta,
+sem apagar nada. Conta nova nasce vazia; anos e biblioteca do
+Jean só na conta dele.
