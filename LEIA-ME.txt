@@ -1,11 +1,12 @@
-Ozkari · tracker de filmes e séries — site igual ao APK (3.33)
+Ozkari · tracker de filmes e séries — site igual ao APK (3.34)
 Visual aprovado pelo Jean (temas Neon/Ameixa/Esmeralda/Azul
 profundo/Lilás), busca pra adicionar filmes, séries e animes
 (livros saíram pro app Biblioteca; dados de livros já guardados
-continuam na conta, sem apagar nada), listas por ano só na conta dele, maratona. Assinatura
-R$ 5/mês com login obrigatório e 7 dias grátis pra conta nova
-(1 teste por aparelho); pague o Pix e avise o Jean pra ativar —
-os 30 dias somam depois do teste/período já pago. Conta do Jean
-verificada liberada sem assinatura. Conta nova nasce vazia;
-anos e biblioteca do Jean só na conta dele. Dados existentes
-continuam na conta/aparelho e juntam no login, sem apagar nada.
+continuam na conta, sem apagar nada), listas por ano só na conta
+dele, maratona. Grátis pra todo mundo, com Apoie o projeto
+(Pix de valor livre pra jeansacramentograciliano@gmail.com,
+nunca bloqueia nada). Login é preferência, não obrigação: sem
+conta usa tudo neste aparelho; com conta sincroniza e junta os
+títulos daqui com os da conta, sem apagar nada. Conta nova nasce
+vazia; anos e biblioteca do Jean só na conta dele. O botão
+Baixar o app entrega o APK 3.34 (filmes-e-series.apk).
