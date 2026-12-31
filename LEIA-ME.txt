@@ -1,4 +1,4 @@
-Ozkari · tracker de filmes e séries — site igual ao APK (3.35)
+Ozkari · tracker de filmes e séries — site igual ao APK (3.36)
 Visual aprovado pelo Jean (temas Neon/Ameixa/Esmeralda/Azul
 profundo/Lilás), busca pra adicionar filmes, séries e animes
 (livros saíram pro app Biblioteca; dados de livros já guardados
@@ -9,6 +9,6 @@ nunca bloqueia nada). Login é preferência, não obrigação: sem
 conta usa tudo neste aparelho; com conta sincroniza e junta os
 títulos daqui com os da conta, sem apagar nada. Conta nova nasce
 vazia; anos e biblioteca do Jean só na conta dele. O botão
-Baixar o app entrega o APK 3.35 (filmes-e-series.apk).
-3.35: ícone final claquete turquesa/marinho (favicon, PWA, OG,
+Baixar o app entrega o APK 3.36 (filmes-e-series.apk).
+3.36: correção da abertura (app não abria na 3.35); base 3.35: ícone final claquete turquesa/marinho (favicon, PWA, OG,
 launcher/adaptive) e abertura animada curta no site e no APK.
