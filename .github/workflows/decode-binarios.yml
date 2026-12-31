@@ -1,6 +1,7 @@
 name: Decodificar binários
 on:
   push:
+    branches: [main]
     paths: ["bin/**", ".github/workflows/decode-binarios.yml"]
   workflow_dispatch:
 permissions:
@@ -24,5 +25,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Publicar binários do Ozkari 3.37 (decodificar .b64)"
+          git diff --cached --quiet || git commit -m "Publicar binários (decodificar .b64)"
           git push
