@@ -955,7 +955,7 @@
           </button>
           <span class="spacer"></span>
           <button class="btn btn-papel btn-sm" id="btn-conta" type="button">Entrar</button>
-          <a class="btn btn-lima btn-sm" id="btn-baixar-app" href="filmes-e-series.apk" download>Baixar o app</a>
+          <a class="btn btn-lima btn-sm" id="btn-baixar-app" href="https://github.com/gracilianojean/filmes-e-series/releases/download/v3.37/ozkari-3.37.apk" download>Baixar o app</a>
         </header>
 
         <div class="hero">
@@ -1947,7 +1947,7 @@ function ligarContaUI(){
   if (out) out.addEventListener("click", sairDaConta);
   var baixar = document.getElementById("btn-baixar-app");
   if (baixar && (window.AndroidBridge || location.protocol === "file:")) baixar.remove();
-  else if (baixar) baixar.addEventListener("click", function(ev){
+  else if (false) /* download direto da release no href; .b64 não publicado (404) */ baixar.addEventListener("click", function(ev){
     /* Download novo via .b64 (push do site é só texto): o botão entrega
        sempre o APK da versão atual, sem depender do binário no repo. */
     ev.preventDefault();
