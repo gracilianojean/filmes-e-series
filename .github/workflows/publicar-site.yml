@@ -1,0 +1,21 @@
+name: Publicar site
+on:
+  push:
+    paths:
+      - site.zip
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair e publicar
+        run: |
+          unzip -o site.zip
+          rm -f site.zip .github/workflows/publicar-site.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Publicar site Ozkari 3.38"
+          git push
