@@ -1,14 +1,8 @@
-Ozkari · tracker de filmes e séries — site igual ao APK (3.37)
-Visual aprovado pelo Jean (temas Neon/Ameixa/Esmeralda/Azul
-profundo/Lilás), busca pra adicionar filmes, séries e animes
-(livros saíram pro app Biblioteca; dados de livros já guardados
-continuam na conta, sem apagar nada), listas por ano só na conta
-dele, maratona. Grátis pra todo mundo, com Apoie o projeto
-(Pix de valor livre pra jeansacramentograciliano@gmail.com,
-nunca bloqueia nada). Login é preferência, não obrigação: sem
-conta usa tudo neste aparelho; com conta sincroniza e junta os
-títulos daqui com os da conta, sem apagar nada. Conta nova nasce
-vazia; anos e biblioteca do Jean só na conta dele. O botão
-Baixar o app entrega o APK 3.37 (filmes-e-series.apk).
-3.37: ícone menor com respiro (desenho a ~68%, folha icones-outros-menores) em favicon, PWA, OG, abertura e launcher/adaptive/splash; resto igual. Base 3.36: correção da abertura (app não abria na 3.35); base 3.35: ícone final claquete turquesa/marinho (favicon, PWA, OG,
-launcher/adaptive) e abertura animada curta no site e no APK.
+Ozkari · tracker de filmes e séries — site igual ao APK (3.38)
+3.38: tema novo selecionável Locadora (videolocadora: prateleira
+azul-marinho, lombadas coloridas, selo Alugado, etiqueta amarela
+devolver em 3 dias), ao lado de Neon/Ameixa/Esmeralda/Azul
+profundo/Lilás; escolha salva no aparelho, padrão continua Neon.
+Botão Baixar o app aponta direto pra release v3.38
+(ozkari-3.38.apk); atualizar o href a cada versão.
+Grátis pra todo mundo, Apoie o projeto Pix valor livre, login opcional.
