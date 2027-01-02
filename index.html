@@ -285,7 +285,7 @@
         padding:4px 10px;border-radius:4px;transform:rotate(-1.5deg);
       }
       html[data-tema="locadora"] .marquee-band{background:#FFC531;color:#141A26;box-shadow:none}
-      html[data-tema="locadora"] .temas-lista{flex-wrap:wrap}
+      html[data-tema="locadora"] .temas-lista{flex-wrap:nowrap}
 
       /* Cards caixa de locadora (só tema Locadora) */
       html[data-tema="locadora"] .card{
@@ -320,17 +320,17 @@
       /* ---------- seletor de temas ---------- */
       .temas{margin-top:14px}
       .temas-rotulo{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:.82rem}
-      .temas-lista{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+      .temas-lista{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:5px;margin-top:6px;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.temas-lista::-webkit-scrollbar{display:none}.tema-btn{flex:none;white-space:nowrap}
       .tema-btn{
-        display:inline-flex;align-items:center;gap:5px;min-height:32px;
+        display:inline-flex;align-items:center;gap:4px;min-height:24px;
         border:2px solid var(--borda);background:var(--tab-fundo);color:var(--tinta);
-        border-radius:999px;padding:4px 10px 4px 7px;font-weight:900;font-size:.74rem;
+        border-radius:999px;padding:2px 8px 2px 5px;font-weight:800;font-size:.66rem;opacity:.92;
         box-shadow:0 2px 0 var(--borda);
         transition:transform .15s ease,background-color .25s ease,color .25s ease,border-color .25s ease;
       }
       .tema-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--borda)}
       .tema-btn[aria-pressed="true"]{background:var(--acento);color:var(--sobre-acento)}
-      .tema-cor{width:11px;height:11px;border-radius:50%;flex:none;border:1.5px solid var(--borda)}
+      .tema-cor{width:8px;height:8px;border-radius:50%;flex:none;border:1.5px solid var(--borda)}
       /* os temas numa linha só no celular */
       @media (max-width:560px){
         .temas-lista{gap:3px}
@@ -525,7 +525,7 @@
       .livro-campo input[type="file"]{font:inherit;font-weight:700;font-size:.88rem;color:var(--tinta);padding:9px 0;min-height:48px;width:100%}
       .livro-form .btn{margin-top:16px;box-shadow:0 4px 0 var(--borda)}
       .livro-recado{font-weight:800;color:var(--acento);margin:12px 0 0;min-height:1.2em}
-      .livro-filtros{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+      .livro-filtros{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin:0 0 18px;padding-bottom:6px;scrollbar-width:none}.livro-filtros::-webkit-scrollbar{display:none}.livro-filtros>*{flex:none;white-space:nowrap}
       .livro-filtro{
         border:2px solid var(--borda);background:var(--tab-fundo);color:var(--tinta);border-radius:999px;
         padding:6px 11px;font-weight:900;font-size:.82rem;min-height:36px;box-shadow:0 2px 0 var(--borda);
@@ -569,7 +569,7 @@
       .sec-head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:8px}
       .sec-head h2{font-size:clamp(2.1rem,5.5vw,3.2rem);font-weight:800;letter-spacing:-.01em}
       .sec-head p{margin:0 0 6px;font-weight:700;color:var(--cinza);max-width:44ch;line-height:1.45}
-      .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+      .tabs{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin:14px 0 4px;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}.tabs>*{flex:none;white-space:nowrap}
       .tab{
         border:2px solid var(--borda);background:var(--tab-fundo);color:var(--tinta);border-radius:999px;
         padding:6px 11px;font-weight:900;font-size:.82rem;min-height:36px;box-shadow:0 2px 0 var(--borda);
@@ -965,7 +965,7 @@
       .diario-titulo{flex:1}
       .diario-nota{white-space:nowrap;opacity:.75}
       .indicacao{display:flex;gap:.7rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--linha)}
-      .indicacao img{width:44px;height:66px;object-fit:cover;border-radius:8px}
+      .indicacao img{width:44px;height:66px;object-fit:contain;background:var(--claro);border-radius:8px}
       .indicacao div{flex:1;display:flex;flex-direction:column}
       .indicacao span{opacity:.75;font-size:.9em}
       .ficha-extra-titulo{font-weight:800;margin:.9rem 0 .4rem}
@@ -1013,7 +1013,179 @@
       @keyframes ozk-abertura-sai{to{opacity:0;visibility:hidden;pointer-events:none}}
       @media (prefers-reduced-motion:reduce){#ozkari-abertura,#ozkari-abertura *{animation-duration:.01s!important;animation-delay:.05s!important}}
     </style>
-  </head>
+  
+<style id="oz-fluid">
+@media (prefers-reduced-motion: no-preference){
+ .tema-btn,.tab{transition:transform .25s cubic-bezier(.22,1,.36,1),background-color .25s ease,opacity .25s ease}
+ .tema-btn:hover,.tab:hover{transform:translateY(-1px)}
+ .tema-btn:active,.tab:active{transform:scale(.96)}
+ #oz100{animation:oz-slide .38s cubic-bezier(.22,1,.36,1) both}
+ .ozsec{animation:oz-fade .45s ease both}
+ .ozsec:nth-child(2){animation-delay:.03s}.ozsec:nth-child(3){animation-delay:.06s}.ozsec:nth-child(4){animation-delay:.09s}
+ @keyframes oz-slide{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+ @keyframes oz-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+ .temas-lista,.tabs{scroll-behavior:smooth}
+ img{transition:opacity .35s ease}
+}
+</style>
+
+<style id="oz-cards-compactos">
+/* 3.41 cards compactos: botões menores (favoritar/maratona/lista/ações) */
+.grid{gap:12px}
+.card{padding:7px 7px 8px;gap:4px;border-width:2px}
+.card h3{font-size:.88rem;line-height:1.08}
+.card .meta{font-size:.72rem;gap:4px}
+.badge{font-size:.52rem;padding:0 5px;border-width:1.5px}
+.card .btn-maratona,.card .btn-listas,.card-acoes button{min-height:28px;font-size:.68rem;padding:4px 6px;border-width:1.5px;box-shadow:0 2px 0 rgba(0,0,0,.45)}
+.card .btn-maratona svg,.card .btn-listas svg{width:11px;height:11px}
+.card-acoes{gap:4px}
+.btn-fav{width:28px;height:28px;min-height:28px;padding:0}
+.btn-fav svg{width:14px;height:14px}
+@media (max-width:640px){.grid{gap:8px}.card{padding:6px 6px 7px;gap:3px}.card h3{font-size:.84rem}.card .btn-maratona,.card .btn-listas,.card-acoes button{min-height:27px;font-size:.66rem;padding:3px 5px}}
+
+/* filtros, selects e botões menores */
+.tab,.livro-filtro,.add-chip,.criar-lista-atalho{min-height:30px;font-size:.72rem;padding:4px 8px;gap:4px;border-width:1.5px}
+.tab .n,.livro-filtro .n{font-size:.66rem}
+select,.livro-campo select,.ozrow select,.ozf select{min-height:34px;font-size:.85rem;padding:5px 8px}
+.filtro-chips{min-height:38px;padding:7px 14px;font-size:.9rem}
+.btn-sm,.resultado-acoes button,.lista-abrir,.lista-excluir,.lista-renomear{min-height:32px;font-size:.78rem;padding:5px 10px}
+#oz100 button{padding:6px 10px;font-size:.82rem}
+#oz100 input,#oz100 select,#oz100 textarea{padding:6px 8px;font-size:.88rem}
+@media (max-width:640px){.tab,.livro-filtro{font-size:.7rem;padding:4px 7px;min-height:29px}}
+
+/* refino elegante discreto + animações */
+.card{box-shadow:0 4px 14px rgba(0,0,0,.18);border-radius:16px}
+.card .poster-wrap,.card .poster-btn img{border-width:1.5px;border-radius:12px}
+.badge{letter-spacing:.03em;opacity:.92}
+.tab,.tema-btn,.btn-maratona,.btn-listas,.card-acoes button{box-shadow:none}
+@media (prefers-reduced-motion:no-preference){
+ .card{animation:oz-elegante .5s cubic-bezier(.22,1,.36,1) both}
+ .card:hover{transform:translateY(-2px)}
+ .card .poster-btn:hover .poster-wrap{transform:scale(1.008)}
+ button{transition:transform .18s ease,background-color .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease}
+ button:active{transform:scale(.98)}
+ @keyframes oz-elegante{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+
+/* moderno elegante */
+body{letter-spacing:-.01em}
+.card,.lista-card{border-radius:18px}
+.busca,.filtro-chips{border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.tema-btn,.tab{backdrop-filter:blur(6px)}
+h1,h2{letter-spacing:-.03em}
+.poster-wrap{border-radius:14px}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease}.card:hover{box-shadow:0 10px 28px rgba(0,0,0,.22)}}
+
+/* mais animações elegantes */
+@media (prefers-reduced-motion:no-preference){
+ .hero-poster,.poster-hero{animation:oz-flutua 6s ease-in-out infinite}
+ .tema-btn[aria-pressed="true"],.tab[aria-pressed="true"]{animation:oz-pulso-suave 2.4s ease-in-out infinite}
+ .card .poster-wrap img{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+ .card:hover .poster-wrap img{transform:scale(1.02)}
+ @keyframes oz-flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+ @keyframes oz-pulso-suave{0%,100%{filter:brightness(1)}50%{filter:brightness(1.07)}}
+}
+</style>
+
+<style id="oz-341">
+/* 3.41 — site inteiro mais moderno, elegante, com mais efeitos (transform/opacity) */
+::selection{background:var(--acento);color:var(--sobre-acento)}
+html{scrollbar-width:thin;scrollbar-color:var(--acento) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--acento) 55%,transparent);border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+body{position:relative;background:var(--papel)}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+ background:
+  radial-gradient(42% 34% at 18% 8%,color-mix(in srgb,var(--acento) 20%,transparent),transparent 70%),
+  radial-gradient(38% 30% at 88% 22%,color-mix(in srgb,var(--acento-2) 16%,transparent),transparent 70%),
+  radial-gradient(46% 38% at 50% 96%,color-mix(in srgb,var(--acento) 12%,transparent),transparent 72%),
+  var(--papel)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+ background-image:radial-gradient(color-mix(in srgb,var(--tinta) 13%,transparent) 1px,transparent 1.4px);
+ background-size:26px 26px;
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 46%);
+ mask-image:linear-gradient(180deg,#000 0%,transparent 46%)}
+.topbar{position:sticky;top:0;z-index:60;border-radius:0 0 20px 20px;
+ background:color-mix(in srgb,var(--topo) 82%,transparent);
+ -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+ box-shadow:0 10px 34px rgba(0,0,0,.22),inset 0 -1px 0 color-mix(in srgb,var(--acento) 28%,transparent)}
+.wordmark{text-shadow:0 0 22px color-mix(in srgb,var(--acento) 45%,transparent)}
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:auto -6% -8% -6%;height:56%;pointer-events:none;
+ background:radial-gradient(60% 100% at 50% 100%,color-mix(in srgb,var(--acento) 22%,transparent),transparent 72%)}
+.hero-poster{box-shadow:0 22px 48px rgba(0,0,0,.34),0 0 0 1px color-mix(in srgb,var(--acento) 24%,transparent)}
+.busca,.filtro-chips{border:1.5px solid color-mix(in srgb,var(--acento) 34%,transparent);
+ box-shadow:0 14px 36px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.35)}
+.busca:focus-within,.filtro-chips:focus-within{
+ box-shadow:0 16px 42px rgba(0,0,0,.28),0 0 0 3px color-mix(in srgb,var(--acento) 42%,transparent)}
+.tema-btn,.tab,.livro-filtro,.add-chip,.criar-lista-atalho{
+ background:color-mix(in srgb,var(--topo) 72%,transparent);
+ border-color:color-mix(in srgb,var(--tinta) 34%,transparent)}
+.tema-btn[aria-pressed="true"],.tab[aria-pressed="true"],.livro-filtro[aria-pressed="true"]{
+ box-shadow:0 8px 24px color-mix(in srgb,var(--acento) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
+.marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+ box-shadow:0 12px 32px rgba(0,0,0,.22)}
+.card,.lista-card,.resultado,.passo,.vazio,.criar-lista-caixa,.livro-form{
+ background:linear-gradient(165deg,color-mix(in srgb,var(--medio) 88%,transparent),color-mix(in srgb,var(--topo) 94%,transparent));
+ border-color:color-mix(in srgb,var(--tinta) 26%,transparent);
+ box-shadow:0 12px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.14)}
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.16) 48%,transparent 62%);
+ transform:translateX(-70%)}
+.card .poster-wrap{box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.card .poster-wrap img,.resultado .poster-wrap img,.ficha img.poster{object-fit:contain}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);
+ transform:translateX(-80%)}
+.btn-lima{box-shadow:0 10px 28px color-mix(in srgb,var(--acento) 36%,transparent)}
+select,input,textarea{border-color:color-mix(in srgb,var(--tinta) 30%,transparent)}
+select:focus,input:focus,textarea:focus{outline:none;
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--acento) 42%,transparent)}
+.veu{background:color-mix(in srgb,var(--escuro) 62%,transparent);
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ficha{border:1.5px solid color-mix(in srgb,var(--acento) 30%,transparent);
+ box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16)}
+#oz100,.ozsec{border-radius:20px}
+footer{border-top:1px solid color-mix(in srgb,var(--acento) 26%,transparent)}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){
+ body::before{animation:oz-aurora 22s ease-in-out infinite alternate}
+ .card::after,.btn::after{transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+ .card:hover::after,.btn:hover::after{opacity:1;transform:translateX(70%)}
+ .card{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+ .card:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(0,0,0,.3),0 0 0 1px color-mix(in srgb,var(--acento) 30%,transparent)}
+ .hero-poster{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+ .hero-poster:hover{transform:translateY(-6px) rotate(0deg) scale(1.02)}
+ .veu.aberto .ficha{animation:oz-ficha .42s cubic-bezier(.22,1.25,.36,1) both}
+ .oz-reveal{opacity:0;transform:translateY(16px)}
+ .card.oz-reveal:not(.oz-in){animation:none}
+ .oz-reveal.oz-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+ img.oz-img{opacity:0}
+ img.oz-img.oz-ok{opacity:1;transition:opacity .45s ease}
+ @keyframes oz-aurora{from{transform:translate3d(-1.5%,-1%,0) scale(1)}to{transform:translate3d(1.5%,1.5%,0) scale(1.05)}}
+ @keyframes oz-ficha{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+}
+
+/* temas bem escondidos/discretos: apagados, acendem no hover/foco */
+.temas{margin-top:8px;opacity:.52;transition:opacity .3s ease}
+.temas:hover,.temas:focus-within{opacity:1}
+.temas-rotulo{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.temas-lista{margin-top:3px;padding-bottom:3px;gap:4px}
+.tema-btn{min-height:24px;font-size:.6rem;padding:2px 7px 2px 6px;gap:4px;border-width:1px;
+ background:transparent;border-color:color-mix(in srgb,var(--tinta) 22%,transparent);box-shadow:none;backdrop-filter:none}
+.tema-cor{width:6px;height:6px;border-width:1px}
+.tema-btn[aria-pressed="true"]{background:color-mix(in srgb,var(--acento) 82%,transparent);
+ box-shadow:0 4px 14px color-mix(in srgb,var(--acento) 30%,transparent);animation:none}
+@media (max-width:640px){.tema-btn{min-height:24px;font-size:.58rem;padding:2px 6px 2px 5px}}
+@media (prefers-reduced-motion:reduce){
+ body::before,.card::after,.btn::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
   <body>
     <div id="ozkari-abertura" role="presentation" aria-hidden="true">
       <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAFAAUADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD4nooor1jzQooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoAJOAMk9qekTSdBx3NWUjVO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noO2oqKkaoiKNqIi7Qo9AB0pMe9A+7R2rqOYaRzS0dqQdKAFopP4qP4qAFopCeeKM807DsLQelAOaAMkAdTQBzOof8he7/67NVerF+QdXuyDkGZjmq9ch0LYXgVDOflUVN2qtM26T6cUmMjooopAFFFFABRRRQAUUUUAFFFFABRRRQAd6sq+9M4+tVqcj7Gz27igCyOhpOR0HPbNKCCMg5FLTsBf0q7SK6aNzhJumexrfxgA9j0PrXI8Ac/lVqHULmGPZHIfYvzj2rWnU5dGRKN9jpKK5/8Atm9/6Z/980v9t3fpH/3xV+0RHs2b9IQfSsIazd+kf/fFA1i79If++TR7RC5GbuKMCsP+2rz+7D/37pp1m79I/wDvij2qH7Nm9ikwawhrF6RkeT/3zS/2zd458r/vmj2qD2bN3n0pfrWANau/SP8A74pDrV3uPyx/98Ue0QezZ0FJisH+2br0j/75o/tm69I/++aPaIPZs3sUhrC/te6POIv++aP7Yuh2i/75o9og9mzeHSgKT2NYQ1i79I/yxR/bF7ngRflmj2iHyM3SCDjBqG6uo7SAySH5uipnkn1rGbWb7gL5ak8BgmQKqSSSzOXmcs3TOMVMqnRAoa6jNzNywwTziigGkJAGSeKyNfQHYIhbPPaqnU5NOd97Z7dhTaTAKKKKQBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFADkdkPHT0qwjq/Q/hVWjvTuBdxQaqrK4GM5+tSC4HdSPoaLgSYpKT7Qno1H2hPRqY7km360HpUf2hPRqPtCejUCJfwNJio/tCejUn2hfQ0gHkc0lMMyk9DR56+hp3GPoqPzl9DR5y+houO5LjNLt+WovOX0NHnp6Gi5JKAcUuKi+0Jno1BuEx0ai4EuKXGKh89fQ0v2hPRqAJaQ1EbgZ4Un6mo2mdh1x9KVwJmdUHJ59Kru5c89PSm96KLgFFFFIAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//Z" alt="" />
@@ -1038,7 +1210,7 @@
           </button>
           <span class="spacer"></span>
           <button class="btn btn-papel btn-sm" id="btn-conta" type="button">Entrar</button>
-          <a class="btn btn-lima btn-sm" id="btn-baixar-app" href="https://github.com/gracilianojean/filmes-e-series/releases/download/v3.38/ozkari-3.38.apk" download>Baixar o app</a>
+          <a class="btn btn-lima btn-sm" id="btn-baixar-app" href="https://github.com/gracilianojean/filmes-e-series/releases/download/v3.41/ozkari-3.41.apk" download>Baixar o app</a>
         </header>
 
         <div class="hero">
@@ -1049,20 +1221,15 @@
                 <span id="cta-entrar-txt">Entrar no Ozkari</span></a>
               <a class="btn btn-papel" href="#maratona">Monte sua maratona</a>
             </div>
-            <div class="hero-stats" aria-label="Números da biblioteca">
-              <span class="stat"><b id="stat-total">0</b>títulos</span>
-              <span class="stat"><b id="stat-assistidos">0</b>assistidos</span>
-              <span class="stat"><b id="stat-quero">0</b>na fila</span>
-            </div>
             <div class="temas" role="group" aria-labelledby="temas-rotulo">
               <span class="temas-rotulo" id="temas-rotulo">Tema</span>
               <div class="temas-lista">
                 <button type="button" class="tema-btn" data-tema-btn="neon" aria-pressed="true"><span class="tema-cor" style="background:#00203F;box-shadow:inset 0 0 0 3px #36ECDE" aria-hidden="true"></span>Neon</button>
+                <button type="button" class="tema-btn" data-tema-btn="locadora" aria-pressed="false"><span class="tema-cor" style="background:#141A26;box-shadow:inset 0 0 0 3px #FFC531" aria-hidden="true"></span>Locadora</button>
                 <button type="button" class="tema-btn" data-tema-btn="ameixa" aria-pressed="false"><span class="tema-cor" style="background:#111114;box-shadow:inset 0 0 0 3px #7C3AED" aria-hidden="true"></span>Ameixa</button>
                 <button type="button" class="tema-btn" data-tema-btn="esmeralda" aria-pressed="false"><span class="tema-cor" style="background:#0B7A58;box-shadow:inset 0 0 0 3px #BFE3C8" aria-hidden="true"></span>Esmeralda</button>
                 <button type="button" class="tema-btn" data-tema-btn="azul-profundo" aria-pressed="false"><span class="tema-cor" style="background:#03222E;box-shadow:inset 0 0 0 3px #2EE6C8" aria-hidden="true"></span>Azul profundo</button>
                 <button type="button" class="tema-btn" data-tema-btn="lilas" aria-pressed="false"><span class="tema-cor" style="background:#E4D8F5;box-shadow:inset 0 0 0 3px #7A5AC0" aria-hidden="true"></span>Lilás</button>
-                <button type="button" class="tema-btn" data-tema-btn="locadora" aria-pressed="false"><span class="tema-cor" style="background:#141A26;box-shadow:inset 0 0 0 3px #FFC531" aria-hidden="true"></span>Locadora</button>
               </div>
             </div>
 <div class="locadora-placa" aria-hidden="true">
@@ -1070,7 +1237,6 @@
               <div class="locadora-lombadas"></div>
               <span class="locadora-etiqueta">devolver em 3 dias</span>
             </div>
-            <p class="busca-rotulo" id="busca-rotulo">Buscar filmes, séries e animes</p>
             <form class="busca" id="busca-form" role="search">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
               <label class="sr-only" for="busca-input">Buscar filmes, séries e animes</label>
@@ -2685,9 +2851,9 @@ function renderFichaExtras(t){
         TOTAL.animes = TITULOS.filter(function(t){ return t.rotulo === "Anime"; }).length;
         TOTAL.assistidos = TITULOS.filter(function(t){ return t.status === "assistido"; }).length;
         TOTAL.quero = TITULOS.filter(function(t){ return t.status === "quero"; }).length;
-        document.getElementById("stat-total").textContent = TITULOS.length;
-        document.getElementById("stat-assistidos").textContent = TOTAL.assistidos;
-        document.getElementById("stat-quero").textContent = TOTAL.quero;
+        var _st=document.getElementById("stat-total"); if(_st)_st.textContent=TITULOS.length;
+        var _sa=document.getElementById("stat-assistidos"); if(_sa)_sa.textContent=TOTAL.assistidos;
+        var _sq=document.getElementById("stat-quero"); if(_sq)_sq.textContent=TOTAL.quero;
         document.getElementById("tab-filmes-n").textContent = TOTAL.filmes;
         document.getElementById("tab-series-n").textContent = TOTAL.series;
         document.getElementById("tab-animes-n").textContent = TOTAL.animes;
@@ -4472,7 +4638,7 @@ function renderFichaExtras(t){
       (function(){
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         ["stat-total","stat-assistidos","stat-quero"].forEach(function(id, idx){
-          var el = document.getElementById(id);
+          var el = document.getElementById(id); if(!el) return;
           var alvo = parseInt(el.textContent, 10);
           if (!alvo) return;
           var inicio = null, dur = 950;
@@ -4548,5 +4714,305 @@ function renderFichaExtras(t){
       </div>
     </div>
     <div id="toast-real" role="status" aria-live="polite"></div>
+<script>
+/* Ozkari 3.41 — 100 recursos (camada local-first sobre o core 3.38) */
+(function(){
+"use strict";
+var KEY="ozkari-extras-v1";
+var X;
+try{X=JSON.parse(localStorage.getItem(KEY)||"null")||{}}catch(e){X={}}
+X.pt=X.pt||{};X.gl=X.gl||{};X.prefs=X.prefs||{};X.snaps=X.snaps||[];X.trash=X.trash||[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(X))}catch(e){}}
+function titles(){return (window.TITULOS||[]).slice()}
+function byId(id){var t=titles();for(var i=0;i<t.length;i++)if(String(t[i].id)===String(id))return t[i];return null}
+function pt(id){if(!X.pt[id])X.pt[id]={};return X.pt[id]}
+function gl(k,d){if(X.gl[k]==null)X.gl[k]=d;return X.gl[k]}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function dl(name,content,mime){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:mime||"text/plain"}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function toast(m){var t=document.getElementById("oz100-toast");if(!t){t=document.createElement("div");t.id="oz100-toast";document.body.appendChild(t)}t.textContent=m;t.className="show";setTimeout(function(){t.className=""},2600)}
+var selId=null;
+function cur(){return byId(selId)||titles()[0]||null}
+function field(label,key,type,ph){var t=cur();if(!t)return "<p>Sem título selecionado.</p>";var v=pt(t.id)[key]||"";
+ return '<label class="ozf">'+esc(label)+'<input data-pt="'+key+'" type="'+(type||"text")+'" value="'+esc(v)+'" placeholder="'+esc(ph||"")+'"></label>'}
+function area(label,key,ph){var t=cur();if(!t)return "";return '<label class="ozf">'+esc(label)+'<textarea data-pt="'+key+'" rows="3" placeholder="'+esc(ph||"")+'">'+esc(pt(t.id)[key]||"")+'</textarea></label>'}
+function check(label,key){var t=cur();if(!t)return "";return '<label class="ozc"><input type="checkbox" data-ptc="'+key+'" '+(pt(t.id)[key]?"checked":"")+'> '+esc(label)+'</label>'}
+function listCrud(key,ph){var arr=gl(key,[]);var h='<div class="ozrow"><input id="oz-add-'+key+'" placeholder="'+esc(ph)+'"><button data-add="'+key+'">Adicionar</button></div><ul class="ozlist">';
+ arr.forEach(function(v,i){h+='<li>'+esc(typeof v==="string"?v:JSON.stringify(v))+' <button data-del="'+key+':'+i+'">×</button></li>'});
+ return h+"</ul>"}
+function stats(){var t=titles(),a=t.filter(function(x){return x.status==="assistido"}),q=t.filter(function(x){return x.status==="quero"});
+ var notas=a.filter(function(x){return x.nota!=null});var media=notas.length?(notas.reduce(function(s,x){return s+x.nota},0)/notas.length):0;
+ return {total:t.length,assistidos:a.length,quero:q.length,media:media,a:a,q:q}}
+function years(){var m={};titles().forEach(function(t){if(t.ano){var d=Math.floor(t.ano/10)*10;m[d]=(m[d]||0)+1}});return m}
+function importFile(cb){var i=document.createElement("input");i.type="file";i.accept=".csv,.json,.txt";i.onchange=function(){var f=i.files[0];if(!f)return;f.text().then(cb)};i.click()}
+function parseImport(txt){var rows=[];try{var j=JSON.parse(txt);var arr=Array.isArray(j)?j:(j.titles||j.items||j.history||[]);arr.forEach(function(o){rows.push(o.title||o.name||o.titulo||JSON.stringify(o))})}catch(e){
+ txt.split(/\r?\n/).slice(0,500).forEach(function(l){if(l.trim())rows.push(l.split(/[,;\t]/).slice(0,3).join(" · "))})}return rows}
+function extLinks(t){if(!t)return "";var q=encodeURIComponent(t.titulo+" "+(t.ano||""));
+ return '<div class="ozrow wrap"><a target="_blank" href="https://www.imdb.com/find/?q='+q+'">IMDb</a><a target="_blank" href="https://www.rottentomatoes.com/search?search='+q+'">Rotten Tomatoes</a><a target="_blank" href="https://www.metacritic.com/search/'+q+'/">Metacritic</a><a target="_blank" href="https://anilist.co/search/anime?search='+q+'">AniList</a><a target="_blank" href="https://www.youtube.com/results?search_query='+q+'+trailer">Trailer YouTube</a></div>'}
+var S=[];
+function sec(n,title,desc,fn){S.push({n:n,title:title,desc:desc,fn:fn})}
+/* 1-20 */
+sec(1,"Episódios e temporadas","Onde parou, episódio a episódio.",function(){return field("Temporada atual","temp","number")+field("Episódio atual","ep","number")+field("Total de episódios","epTotal","number")+field("Episódios marcados (ex.: 1-8, 10)","epsMarcados")});
+sec(2,"Continuando","Progresso do que está no meio.",function(){var t=cur();var p=t?pt(t.id):{};var pct=p.epTotal?Math.round(100*(+p.ep||0)/(+p.epTotal)):0;
+ var cont=titles().filter(function(x){var d=X.pt[x.id]||{};return d.ep||d.progresso});return field("Progresso % (filme)","progresso","number")+"<p>"+esc(t?t.titulo:"")+": "+pct+"% dos episódios.</p><ul class='ozlist'>"+cont.map(function(x){return "<li>"+esc(x.titulo)+"</li>"}).join("")+"</ul>"});
+sec(3,"Reassistiu","Quantas vezes já viu.",function(){return field("Vezes assistido","vezes","number")+field("Datas das revisitas","revisitas")});
+sec(4,"Resenha e anotações","O que você achou, além da nota.",function(){return area("Resenha","resenha","Escreva sem pressa…")});
+sec(5,"Favoritos","Coração nos preferidos.",function(){var favs=titles().filter(function(x){return (X.pt[x.id]||{}).fav||(x._real&&x._real.loved)});
+ return check("Favorito","fav")+"<ul class='ozlist'>"+favs.map(function(x){return "<li>♥ "+esc(x.titulo)+"</li>"}).join("")+"</ul>"});
+sec(6,"Ficha completa","Sinopse, duração, gênero, diretor e elenco.",function(){return area("Sinopse","sinopse")+field("Duração (min)","duracao","number")+field("Gênero","genero")+field("Diretor(a)","diretor")+field("Elenco","elenco")+field("País","pais")});
+sec(7,"Trailer","Botão direto pro trailer.",function(){var t=cur();return field("URL do trailer","trailer","url","https://…")+(t&&pt(t.id).trailer?'<p><a target="_blank" href="'+esc(pt(t.id).trailer)+'">▶ Ver trailer</a></p>':"")+extLinks(t)});
+sec(8,"Filtrar e ordenar a biblioteca","Por nota, ano, gênero e duração.",function(){return '<div class="ozrow wrap"><select id="oz-ord"><option value="nota">Nota</option><option value="ano">Ano</option><option value="titulo">Título</option><option value="duracao">Duração</option></select><input id="oz-filtro" placeholder="Filtrar texto/gênero"><button id="oz-ordenar">Mostrar</button></div><ul class="ozlist" id="oz-ord-out"></ul>'});
+sec(9,"Busca avançada no catálogo","Ano, gênero, diretor, país.",function(){return '<div class="ozrow wrap"><input id="oz-ba" placeholder="termo"><button id="oz-ba-btn">Buscar na biblioteca</button></div><ul class="ozlist" id="oz-ba-out"></ul><p>Catálogo externo: use a busca principal do app.</p>'});
+sec(10,"Calendário de estreias","Próximos lançamentos que você acompanha.",function(){return listCrud("estreias","Ex.: 2027-02-01 · Título · episódio")});
+sec(11,"Notificação de estreia","Aviso no aparelho (permissão do navegador/APK).",function(){return '<button id="oz-notif">Ativar notificações</button><p>Estreias cadastradas no item 10 são conferidas ao abrir o app; push com app fechado depende de servidor (não incluído).</p>'});
+sec(12,"Widget","Atalho na tela inicial.",function(){return '<p>Widget nativo Android exige código nativo novo (corte honesto). Atalho: menu do navegador → “Adicionar à tela inicial”. No painel: <button id="oz-sortear">Sortear do Quero ver</button></p><p id="oz-sorteio"></p>'});
+sec(13,"Desfazer e lixeira","Recuperar o que saiu sem querer.",function(){return '<button id="oz-lixo-add">Mandar título selecionado pra lixeira (só aqui)</button><ul class="ozlist">'+X.trash.map(function(v,i){return "<li>"+esc(v)+' <button data-untrash="'+i+'">Restaurar</button></li>'}).join("")+"</ul>"});
+sec(14,"Duplicados","Detectar título repetido.",function(){var m={},d=[];titles().forEach(function(t){var k=norm(t.titulo)+"|"+(t.ano||"");if(m[k])d.push(t.titulo+" ("+(t.ano||"?")+")");m[k]=1});
+ return d.length?"<ul class='ozlist'>"+d.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul><p>Junção automática não apaga nada: confira e exclua pelo app.</p>":"<p>Nenhum duplicado exato encontrado.</p>"});
+sec(15,"Importar do Trakt","Arquivo exportado do Trakt (CSV/JSON).",function(){return '<button data-import="trakt">Importar arquivo Trakt</button><ul class="ozlist" id="oz-imp-trakt">'+gl("impTrakt",[]).slice(0,30).map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul><p>OAuth direto do Trakt não incluído (sem chave); importação por arquivo funciona.</p>"});
+sec(16,"Compartilhar lista","Texto/link pra mandar pra alguém.",function(){var s=stats();return '<button id="oz-share">Copiar Quero ver ('+s.quero+')</button> <button id="oz-share2">Copiar assistidos</button>'});
+sec(17,"Desafios e metas","Meta do ano e ofensiva.",function(){var s=stats();return '<label class="ozf">Meta de títulos no ano<input id="oz-meta" type="number" value="'+esc(gl("metaAno",50))+'"></label><p>Assistidos: '+s.assistidos+' · progresso '+Math.min(100,Math.round(100*s.assistidos/(+gl("metaAno",50)||50)))+'%</p>'});
+sec(18,"Retrospectiva do ano","Resumo pra compartilhar.",function(){var s=stats(),y=years();return "<p>"+s.assistidos+" assistidos · "+s.quero+" na fila · nota média "+s.media.toFixed(2)+"</p><p>Décadas: "+Object.keys(y).sort().map(function(k){return k+"s: "+y[k]}).join(" · ")+'</p><button id="oz-retro">Baixar cartão (PNG)</button>'});
+sec(19,"Onde assistir com alerta","Avisar quando entrar no seu streaming.",function(){return field("Streaming que assina","streaming")+check("Alertar quando entrar","alertaStreaming")+listCrud("alertasStreaming","Título aguardando streaming")});
+sec(20,"Acessibilidade","Fonte maior, contraste, menos animação.",function(){return '<label class="ozc"><input type="checkbox" data-pref="fonteMaior" '+(X.prefs.fonteMaior?"checked":"")+'> Fonte maior</label><label class="ozc"><input type="checkbox" data-pref="contraste" '+(X.prefs.contraste?"checked":"")+'> Alto contraste</label><label class="ozc"><input type="checkbox" data-pref="semAnim" '+(X.prefs.semAnim?"checked":"")+'> Desligar animações</label>'});
+/* 21-40 */
+sec(21,"Franquias e coleções","Sagas e ordem.",function(){return field("Franquia/coleção","franquia")+field("Ordem na saga","ordemSaga","number")});
+sec(22,"Prioridade na fila","O que vem primeiro no Quero ver.",function(){var q=stats().q.slice().sort(function(a,b){return ((X.pt[a.id]||{}).prioridade||99)-((X.pt[b.id]||{}).prioridade||99)});
+ return field("Prioridade (1 = primeiro)","prioridade","number")+"<ol class='ozlist'>"+q.slice(0,20).map(function(x){return "<li>"+esc(x.titulo)+"</li>"}).join("")+"</ol>"});
+sec(23,"Escolha pelo momento","Humor e tempo disponível.",function(){return '<div class="ozrow wrap"><input id="oz-tempo" type="number" placeholder="minutos"><input id="oz-humor" placeholder="leve, tenso, chorar…"><button id="oz-momento">Sugerir</button></div><p id="oz-momento-out"></p>'});
+sec(24,"Com quem e onde assistiu","Companhia e lugar no diário.",function(){return field("Com quem","comQuem")+field("Onde (cinema, casa…)","ondeViu")});
+sec(25,"Classificação indicativa","Idade recomendada.",function(){return field("Classificação (L, 10, 12, 14, 16, 18)","classificacao")});
+sec(26,"Áudio e qualidade","Dublado, legendado, qualidade.",function(){return field("Preferência de áudio","audio")+field("Qualidade preferida","qualidade")});
+sec(27,"Ranking pessoal","Top 10 por duelos.",function(){return '<button id="oz-duelo">Novo duelo</button><div id="oz-duelo-out"></div><ol class="ozlist">'+gl("ranking",[]).map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol>"});
+sec(28,"Notas externas","IMDb, Rotten, Metacritic, AniList.",function(){return field("Nota IMDb","notaImdb")+field("Nota Rotten Tomatoes","notaRt")+extLinks(cur())});
+sec(29,"Outras importações","Letterboxd, IMDb, AniList, MAL, TV Time.",function(){return '<button data-import="outros">Importar arquivo (CSV/JSON)</button><ul class="ozlist">'+gl("impOutros",[]).slice(0,30).map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>"});
+sec(30,"Histórico dos streamings","Netflix, Prime e outros (arquivo).",function(){return '<button data-import="streaming">Importar histórico</button><ul class="ozlist">'+gl("impStreaming",[]).slice(0,30).map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>"});
+sec(31,"Entrada rápida","Voz, código de barras, link colado.",function(){return '<div class="ozrow wrap"><button id="oz-voz">🎙 Voz</button><button id="oz-barcode">Código de barras</button></div><label class="ozf">Colar link/texto compartilhado<input id="oz-quick"></label><p id="oz-quick-out"></p>'});
+sec(32,"Perfis separados","Cada um com suas listas aqui.",function(){return listCrud("perfis","Nome do perfil")+'<label class="ozf">Perfil ativo<input id="oz-perfil-ativo" value="'+esc(gl("perfilAtivo",""))+'"></label>'});
+sec(33,"Lista colaborativa com votação","Grupo escolhe o filme da noite.",function(){return listCrud("votacao","Opção pra votar")+'<button id="oz-votar">Votar no selecionado</button><p>'+esc(JSON.stringify(gl("votos",{})))+'</p>'});
+sec(34,"Sessões de cinema","Cinema, horário, poltrona, ingresso.",function(){return field("Cinema","cinema")+field("Sessão (data/hora)","sessao")+field("Poltrona","poltrona")+field("Valor do ingresso","ingresso")});
+sec(35,"Trilha sonora","Músicas do título.",function(){var t=cur();return field("Playlist/trilha (URL)","trilha","url")+(t?'<p><a target="_blank" href="https://www.youtube.com/results?search_query='+encodeURIComponent(t.titulo+" trilha sonora")+'">Buscar trilha</a></p>':"")});
+sec(36,"Coleções premiadas","Oscar, Cannes, clássicos…",function(){return listCrud("premiadas","Ex.: Oscar 2026 · Título · visto")});
+sec(37,"Estatísticas profundas","Décadas, notas, tempo total.",function(){var s=stats(),y=years();var mins=titles().reduce(function(a,t){return a+(+(X.pt[t.id]||{}).duracao||0)},0);
+ return "<p>Tempo somado (durações cadastradas): "+Math.floor(mins/60)+"h"+(mins%60)+"min</p><p>Décadas: "+Object.keys(y).sort().map(function(k){return k+"s: "+y[k]}).join(" · ")+"</p><p>Nota média: "+s.media.toFixed(2)+"</p>"});
+sec(38,"Passaporte cinematográfico","Países dos títulos.",function(){var m={};titles().forEach(function(t){var p=(X.pt[t.id]||{}).pais;if(p)m[p]=(m[p]||0)+1});
+ return Object.keys(m).length?"<ul class='ozlist'>"+Object.keys(m).map(function(k){return "<li>"+esc(k)+": "+m[k]+"</li>"}).join("")+"</ul>":"<p>Cadastre o país na Ficha completa (6).</p>"});
+sec(39,"Backup automático com versões","Snapshots locais restauráveis.",function(){return '<button id="oz-snap">Criar snapshot agora</button><ul class="ozlist">'+X.snaps.map(function(s,i){return "<li>"+esc(s.quando)+' <button data-restore="'+i+'">Restaurar</button></li>'}).join("")+"</ul>"});
+sec(40,"Modo offline","Capas em cache no aparelho.",function(){return '<button id="oz-offline">Guardar capas em cache</button><p id="oz-offline-out">Biblioteca já fica no aparelho; capas dependem de cache do navegador.</p>'});
+/* 41-60 */
+sec(41,"Pausado e abandonado","Status além de assistido/quero ver.",function(){return field("Status extra (pausado/abandonado)","statusExtra")});
+sec(42,"Seleção em lote","Vários de uma vez (aqui no painel).",function(){return '<div id="oz-lote">'+titles().slice(0,50).map(function(t){return '<label class="ozc"><input type="checkbox" class="oz-lote-c" value="'+t.id+'"> '+esc(t.titulo)+'</label>'}).join("")+'</div><button id="oz-lote-fav">Marcar favoritos</button> <button id="oz-lote-tag">Etiquetar “lote”</button>'});
+sec(43,"Etiquetas livres","Tags próprias.",function(){return field("Etiquetas (vírgula)","etiquetas","text","pra ver com a mãe, domingo")});
+sec(44,"Coleção física","DVD, Blu-ray, arquivo.",function(){return field("Formato físico","fisico")+field("Onde está guardado","guardado")});
+sec(45,"Agendar sessão","Dia e hora pra ver, com lembrete.",function(){return field("Data/hora da sessão","agendado","datetime-local")+'<button id="oz-ics">Baixar lembrete (.ics)</button>'});
+sec(46,"Cena pós-créditos","Fica até o fim?",function(){return check("Tem cena pós-créditos","posCreditos")+field("Detalhe","posCreditosNota")});
+sec(47,"Avisos de conteúdo","Sem surpresa.",function(){return field("Avisos (violência, susto…)","avisos")});
+sec(48,"Citações favoritas","Frases marcantes.",function(){return area("Citações","citacoes")});
+sec(49,"Fotos e memórias","A noite em que assistiu.",function(){return field("Foto (URL)","foto","url")+area("Memória","memoria")});
+sec(50,"Comparar títulos","Dois lado a lado.",function(){return '<div class="ozrow wrap"><input id="oz-cmp" placeholder="Outro título"><button id="oz-cmp-btn">Comparar com selecionado</button></div><div id="oz-cmp-out"></div>'});
+sec(51,"Parecidos com este","Semelhantes ao selecionado.",function(){var t=cur();if(!t)return "";var g=(pt(t.id).genero||"");
+ var sim=titles().filter(function(x){return x.id!==t.id&&((g&&(X.pt[x.id]||{}).genero===g)||Math.abs((x.ano||0)-(t.ano||0))<=2)}).slice(0,10);
+ return "<ul class='ozlist'>"+sim.map(function(x){return "<li>"+esc(x.titulo)+" ("+(x.ano||"?")+")</li>"}).join("")+"</ul>"});
+sec(52,"Seguir diretor ou ator","Acompanhar pessoa.",function(){return listCrud("seguindo","Nome da pessoa")});
+sec(53,"Grafo de pessoas","Quem se repete na biblioteca.",function(){var m={};titles().forEach(function(t){var d=(X.pt[t.id]||{}).diretor;if(d)m[d]=(m[d]||0)+1});
+ return Object.keys(m).length?"<ul class='ozlist'>"+Object.keys(m).sort(function(a,b){return m[b]-m[a]}).map(function(k){return "<li>"+esc(k)+": "+m[k]+"</li>"}).join("")+"</ul>":"<p>Cadastre diretores na Ficha (6).</p>"});
+sec(54,"Tempo para zerar a fila","Horas do Quero ver.",function(){var q=stats().q;var mins=q.reduce(function(a,t){return a+(+(X.pt[t.id]||{}).duracao||110)},0);
+ return "<p>"+q.length+" títulos · ~"+Math.round(mins/60)+"h (110min quando sem duração) · a 1 por dia: "+q.length+" dias.</p>"});
+sec(55,"Gasto do mês","Cinema, aluguel, assinaturas.",function(){return listCrud("gastos","Ex.: 2027-01 · Cinema · 30")});
+sec(56,"Modo TV","Tela grande.",function(){return '<button id="oz-tv">Tela cheia (TV/Chromecast do aparelho)</button><p>Cast direto depende do aparelho; tela cheia funciona aqui.</p>'});
+sec(57,"Busca por imagem","Print do pôster.",function(){return '<input type="file" accept="image/*" id="oz-img"><p id="oz-img-out">Envie a imagem e busque o título que lembrar; reconhecimento automático não incluído.</p>'});
+sec(58,"Busca por frase","Achar pela fala famosa.",function(){return '<div class="ozrow"><input id="oz-frase" placeholder="frase do filme"><button id="oz-frase-btn">Buscar na web</button></div>'});
+sec(59,"Player do arquivo próprio","Vídeo do aparelho com minuto salvo.",function(){return '<input type="file" accept="video/*" id="oz-video"><video id="oz-player" controls style="width:100%;margin-top:8px"></video><p id="oz-player-out"></p>'});
+sec(60,"Onde assistir em outros países","Região além do Brasil.",function(){var t=cur();return field("País/região","regiao","text","US, PT, BR")+(t?'<p><a target="_blank" href="https://www.justwatch.com/br/busca?q='+encodeURIComponent(t.titulo)+'">JustWatch</a></p>':"")});
+/* 61-80 */
+sec(61,"PIN e cofre","Proteger este painel.",function(){return '<label class="ozf">PIN (4+ dígitos)<input id="oz-pin" type="password" inputmode="numeric"></label><button id="oz-pin-set">Definir PIN</button> <button id="oz-pin-off">Remover PIN</button><p>Biometria depende do aparelho/APK nativo (corte honesto).</p>'});
+sec(62,"Não quero ver","Bloquear das indicações.",function(){return listCrud("bloqueados","Título/gênero/pessoa bloqueada")+check("Bloquear este título","bloqueado")});
+sec(63,"Compatibilidade prevista","Nota que você provavelmente dará.",function(){var s=stats(),t=cur();var g=t?(pt(t.id).genero||""):"";
+ var same=titles().filter(function(x){return x.nota!=null&&g&&(X.pt[x.id]||{}).genero===g});
+ var prev=same.length?same.reduce(function(a,x){return a+x.nota},0)/same.length:s.media;
+ return "<p>Previsão pra "+esc(t?t.titulo:"")+": <b>"+prev.toFixed(1)+"</b> (base: "+(same.length?same.length+" do mesmo gênero":"sua média geral")+").</p>"});
+sec(64,"Nota por aspecto","Roteiro, atuação, fotografia…",function(){return field("Roteiro","notaRoteiro","number")+field("Atuação","notaAtuacao","number")+field("Fotografia","notaFoto","number")+field("Trilha","notaTrilha","number")+field("Final","notaFinal","number")});
+sec(65,"Marcadores de cenas","Minuto e comentário.",function(){return area("Cenas (minuto · comentário)","cenas")});
+sec(66,"Clube do filme","Discussão com spoiler só pra quem viu.",function(){var t=cur();var viu=t&&t.status==="assistido";
+ return area("Comentários do clube","clube")+(viu?"<p>Você já assistiu: spoilers liberados aqui.</p>":"<p>⚠ Você ainda não assistiu — cuidado com spoilers.</p>")});
+sec(67,"Assistir junto","Sala sincronizada (código + relógio).",function(){return '<button id="oz-junto">Gerar código da sala</button><p id="oz-junto-out"></p><p>Sincronia de vídeo entre aparelhos não incluída; código + cronômetro combinam o play.</p>'});
+sec(68,"Amigos e compatibilidade","Comparar gosto.",function(){return listCrud("amigos","Nome do amigo")+'<button data-import="amigo">Importar lista do amigo</button><p id="oz-amigo-out"></p>'});
+sec(69,"Quiz da biblioteca","Perguntas dos seus títulos.",function(){return '<button id="oz-quiz">Nova pergunta</button><div id="oz-quiz-out"></div>'});
+sec(70,"Papel de parede","Arte do título/lista.",function(){return '<button id="oz-wall">Gerar papel de parede (PNG)</button>'});
+sec(71,"Efemérides do cinema","Aniversários de estreia hoje.",function(){var hoje=new Date();var list=titles().filter(function(t){return t.ano&&((hoje.getFullYear()-t.ano)%5===0)});
+ return "<ul class='ozlist'>"+list.slice(0,15).map(function(t){return "<li>"+esc(t.titulo)+" — "+(hoje.getFullYear()-t.ano)+" anos ("+t.ano+")</li>"}).join("")+"</ul>"});
+sec(72,"Status da série","Renovada, cancelada, encerrada.",function(){return field("Status da série","serieStatus")});
+sec(73,"Seguir dubladores e estúdios","Além de diretor/ator.",function(){return listCrud("seguindoEstudios","Dublador(a)/estúdio")});
+sec(74,"Integração com a Biblioteca","Livro original × adaptação.",function(){return field("Livro original","livroOriginal")+'<p><a target="_blank" href="https://gracilianojean.github.io/biblioteca/">Abrir Biblioteca</a></p>'});
+sec(75,"Integração com o Mevl Finanças","Assinaturas e custo por título.",function(){return field("Assinatura mensal (R$)","assinaturaValor","number")+'<p><a target="_blank" href="https://gracilianojean.github.io/financas-apk/">Abrir Mevl Finanças</a></p>'});
+sec(76,"Cinemas próximos","Sessões perto de você.",function(){return '<p><a target="_blank" href="https://www.google.com/maps/search/cinema+perto+de+mim">Cinemas no mapa</a> · <a target="_blank" href="https://www.google.com/search?q=cinema+Candeias+Salvador+hor%C3%A1rios">Horários Candeias/Salvador</a></p>'});
+sec(77,"Mostras e festivais","Agenda gratuita/barata.",function(){return listCrud("mostras","Ex.: 2027-02-10 · Mostra · Salvador")});
+sec(78,"Tema personalizado","Paleta própria.",function(){return '<label class="ozf">Cor de destaque<input type="color" id="oz-cor" value="'+esc(X.prefs.cor||"#ffc531")+'"></label><button id="oz-cor-btn">Aplicar</button> <button id="oz-cor-off">Voltar ao tema</button>'});
+sec(79,"Tela inicial personalizável","Ordem/densidade deste painel.",function(){return '<label class="ozc"><input type="checkbox" data-pref="compacto" '+(X.prefs.compacto?"checked":"")+'> Painel compacto</label><label class="ozc"><input type="checkbox" data-pref="semPoster" '+(X.prefs.semPoster?"checked":"")+'> Sem pôsteres (economia)</label>'});
+sec(80,"Saída do catálogo","Antes de sair do streaming.",function(){return field("Sai do streaming em","saiEm","date")+listCrud("saindo","Título · data de saída")});
+/* 81-100 */
+sec(81,"Modo sem spoiler","Ocultar detalhes de quem não viu.",function(){return '<label class="ozc"><input type="checkbox" data-pref="semSpoiler" '+(X.prefs.semSpoiler?"checked":"")+'> Sem spoiler neste painel</label>'});
+sec(82,"Resumo do episódio anterior","Recapitulação rápida.",function(){return area("Resumo do anterior","resumoAnterior")});
+sec(83,"Guia de fillers e cânone","Essencial, opcional, filler.",function(){return area("Fillers/cânone (ex.: filler 136-220)","fillers")});
+sec(84,"Ordem de especiais e OVAs","Onde entram na cronologia.",function(){return area("Ordem de especiais/OVAs/filmes","ordemEspeciais")});
+sec(85,"Versões e cortes","Cinema, estendida, diretor.",function(){return field("Versões/cortes","versoes")});
+sec(86,"Bastidores e curiosidades","Making of e fatos.",function(){return area("Bastidores/curiosidades","bastidores")});
+sec(87,"Orçamento e bilheteria","Desempenho comercial.",function(){return field("Orçamento","orcamento")+field("Bilheteria","bilheteria")});
+sec(88,"Acessibilidade do conteúdo","Audiodescrição, Libras, legendas.",function(){return field("Recursos disponíveis","acessConteudo","text","audiodescrição, Libras…")});
+sec(89,"Saúde da biblioteca","Capas e dados faltando.",function(){var sem=titles().filter(function(t){return !t.posterUrl});var semAno=titles().filter(function(t){return !t.ano});
+ return "<p>Sem pôster: "+sem.length+" · sem ano: "+semAno.length+"</p><ul class='ozlist'>"+sem.slice(0,15).map(function(t){return "<li>"+esc(t.titulo)+"</li>"}).join("")+"</ul>"});
+sec(90,"Histórico e correção de busca","Buscas recentes aqui.",function(){return "<ul class='ozlist'>"+gl("buscas",[]).slice(0,15).map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>"});
+sec(91,"Extensão de navegador","Bookmarklet pra adicionar.",function(){return '<p>Arraste pra favoritos: <a href="javascript:void(window.open(\'https://gracilianojean.github.io/filmes-e-series/#add=\'+encodeURIComponent(document.title))">+ Ozkari</a></p>'});
+sec(92,"Entrelinhas e salve isso","Enviar título pra nota/post salvo.",function(){var t=cur();return '<button id="oz-nota">Copiar nota do título</button><p><a target="_blank" href="https://gracilianojean.github.io/entrelinhas-novo/">Entrelinhas</a> · <a target="_blank" href="https://gracilianojean.github.io/salvar-posts/">salve isso</a></p>'});
+sec(93,"Calendário externo","Sessões no Google Calendar.",function(){return '<button id="oz-ics2">Baixar sessões agendadas (.ics)</button>'});
+sec(94,"Cronômetro de sessão","Tempo assistido e término.",function(){return '<button id="oz-crono">Iniciar/pausar</button> <span id="oz-crono-out">00:00</span>'});
+sec(95,"Controle de empréstimos","Quem pegou e devolução.",function(){return field("Emprestado para","emprestado")+field("Devolução","devolucao","date")});
+sec(96,"Lista de compras","Mídia física desejada.",function(){return listCrud("compras","Título · formato · preço-alvo")});
+sec(97,"Alerta de preço","Aluguel/compra digital.",function(){return field("Preço-alvo (R$)","precoAlvo","number")+listCrud("alertasPreco","Título · preço-alvo")});
+sec(98,"Cartão para compartilhar","Arte pra Stories.",function(){return '<button id="oz-card">Gerar cartão do título (PNG)</button>'});
+sec(99,"Novos modos de visualização","Prateleira, kanban, densidade.",function(){return '<div class="ozrow wrap"><button data-view="grade">Grade</button><button data-view="prateleira">Prateleira</button><button data-view="kanban">Kanban</button></div><div id="oz-view"></div>'});
+sec(100,"Economia de dados","Capas leves/sem pôster.",function(){return '<label class="ozc"><input type="checkbox" data-pref="semPoster" '+(X.prefs.semPoster?"checked":"")+'> Não carregar pôsteres neste painel</label><p>Capas do app seguem o cache do aparelho.</p>'});
+/* UI */
+var css="#oz100-btn{margin-left:6px}#oz100{position:fixed;inset:0;z-index:9999;background:#141a26;color:#f4f7fb;overflow:auto;padding:14px}"
++"#oz100 h2{margin:4px 0}.ozsec{border:2px solid var(--borda,#333);border-radius:14px;padding:12px;margin:10px 0;background:#1b2638;color:#f4f7fb}"
++".ozsec h3{margin:0 0 4px;font-size:1rem}.ozsec p{opacity:.85}.ozf{display:block;margin:8px 0;font-weight:700}.ozf input,.ozf textarea,.ozrow input,.ozrow select{width:100%;padding:9px;border-radius:9px;border:1.5px solid var(--borda,#555);margin-top:4px;background:#0f1622;color:#f4f7fb}"
++".ozrow{display:flex;gap:8px;align-items:center}.ozrow.wrap{flex-wrap:wrap}.ozrow input{flex:1}.ozlist{margin:8px 0;padding-left:18px}.ozc{display:block;margin:6px 0}"
++"#oz100 button{padding:9px 13px;border-radius:999px;border:2px solid var(--borda,#333);background:var(--acento,#ffc531);color:var(--sobre-acento,#111);font-weight:900;cursor:pointer}"
++"#oz100 a{color:var(--acento,#ffc531);font-weight:800}#oz100-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:999px;opacity:0;z-index:10000;pointer-events:none}#oz100-toast.show{opacity:1}"
++"body.oz-fonte{font-size:118%}body.oz-contraste{filter:contrast(1.25)}body.oz-semanim *{animation:none!important;transition:none!important}"
++".oz-kanban{display:flex;gap:10px;overflow-x:auto}.oz-kanban>div{min-width:180px}.oz-prat{display:flex;gap:6px;overflow-x:auto}.oz-prat div{writing-mode:vertical-rl;border:2px solid var(--borda,#555);padding:10px 6px;border-radius:6px;white-space:nowrap}";
+function applyPrefs(){document.body.classList.toggle("oz-fonte",!!X.prefs.fonteMaior);document.body.classList.toggle("oz-contraste",!!X.prefs.contraste);document.body.classList.toggle("oz-semanim",!!X.prefs.semAnim);
+ if(X.prefs.cor)document.documentElement.style.setProperty("--acento",X.prefs.cor)}
+function render(){
+ var old=document.getElementById("oz100");if(old)old.remove();
+ var t=titles();if(!selId&&t.length)selId=t[0].id;
+ var el=document.createElement("div");el.id="oz100";
+ var h='<button id="oz100-close">← Voltar</button><h2>100 recursos</h2><p>Tudo salvo neste aparelho (exporte no backup do app + snapshot no item 39).</p>';
+ h+='<label class="ozf">Título selecionado<select id="oz100-sel">'+t.map(function(x){return '<option value="'+x.id+'" '+(String(x.id)===String(selId)?"selected":"")+'>'+esc(x.titulo)+(x.ano?" ("+x.ano+")":"")+"</option>"}).join("")+"</select></label>";
+ h+='<div class="ozrow"><input id="oz100-busca" placeholder="Buscar recurso (1-100)…"></div><div id="oz100-list">';
+ S.forEach(function(s){h+='<section class="ozsec" data-n="'+s.n+'" data-t="'+esc(norm(s.title))+'"><h3>'+s.n+". "+esc(s.title)+"</h3><p>"+esc(s.desc)+"</p>"+s.fn()+"</section>"});
+ h+="</div>";el.innerHTML=h;document.body.appendChild(el);bind(el);
+}
+function bind(el){
+ el.querySelector("#oz100-close").onclick=function(){el.remove()};
+ var sel=el.querySelector("#oz100-sel");if(sel)sel.onchange=function(){selId=sel.value;render()};
+ var busca=el.querySelector("#oz100-busca");busca.oninput=function(){var q=norm(busca.value);
+  el.querySelectorAll(".ozsec").forEach(function(s){s.style.display=(!q||s.dataset.t.indexOf(q)>-1||s.dataset.n===q)?"":"none"});
+  if(q.length>2){var b=gl("buscas",[]);if(b[0]!==busca.value){b.unshift(busca.value);X.gl.buscas=b.slice(0,30);save()}}};
+ el.querySelectorAll("[data-pt]").forEach(function(i){i.oninput=function(){var t=cur();if(t){pt(t.id)[i.dataset.pt]=i.value;save()}}});
+ el.querySelectorAll("[data-ptc]").forEach(function(i){i.onchange=function(){var t=cur();if(t){pt(t.id)[i.dataset.ptc]=i.checked;save();toast("Salvo")}}});
+ el.querySelectorAll("[data-pref]").forEach(function(i){i.onchange=function(){X.prefs[i.dataset.pref]=i.checked;save();applyPrefs()}});
+ el.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){var k=b.dataset.add;var i=el.querySelector("#oz-add-"+k);if(i.value.trim()){gl(k,[]).push(i.value.trim());save();render()}}});
+ el.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){var p=b.dataset.del.split(":");gl(p[0],[]).splice(+p[1],1);save();render()}});
+ el.querySelectorAll("[data-import]").forEach(function(b){b.onclick=function(){var kind=b.dataset.import;importFile(function(txt){var rows=parseImport(txt);
+   if(kind==="trakt")X.gl.impTrakt=rows;else if(kind==="streaming")X.gl.impStreaming=rows;else if(kind==="amigo"){var mine={};titles().forEach(function(t){mine[norm(t.titulo)]=1});var common=rows.filter(function(r){return mine[norm(r.split("·")[0].trim())]});toast(common.length+" em comum de "+rows.length)}
+   else X.gl.impOutros=rows;save();render();toast(rows.length+" linhas importadas")})}});
+ function on(id,fn){var e=el.querySelector(id);if(e)e.onclick=fn}
+ on("#oz-ordenar",function(){var ord=el.querySelector("#oz-ord").value,f=norm(el.querySelector("#oz-filtro").value);
+  var list=titles().filter(function(t){return !f||norm(t.titulo+" "+((X.pt[t.id]||{}).genero||"")).indexOf(f)>-1});
+  list.sort(function(a,b){if(ord==="nota")return (b.nota||0)-(a.nota||0);if(ord==="ano")return (b.ano||0)-(a.ano||0);if(ord==="duracao")return (+(X.pt[b.id]||{}).duracao||0)-(+(X.pt[a.id]||{}).duracao||0);return a.titulo.localeCompare(b.titulo)});
+  el.querySelector("#oz-ord-out").innerHTML=list.slice(0,40).map(function(t){return "<li>"+esc(t.titulo)+" ("+(t.ano||"?")+") ★"+(t.nota==null?"—":t.nota)+"</li>"}).join("")});
+ on("#oz-ba-btn",function(){var q=norm(el.querySelector("#oz-ba").value);
+  el.querySelector("#oz-ba-out").innerHTML=titles().filter(function(t){var d=X.pt[t.id]||{};return norm(t.titulo+" "+(t.ano||"")+" "+(d.genero||"")+" "+(d.diretor||"")+" "+(d.pais||"")).indexOf(q)>-1}).slice(0,40).map(function(t){return "<li>"+esc(t.titulo)+"</li>"}).join("")});
+ on("#oz-notif",function(){if(window.Notification)Notification.requestPermission().then(function(p){toast("Notificações: "+p)});else toast("Sem suporte aqui")});
+ on("#oz-sortear",function(){var q=stats().q;el.querySelector("#oz-sorteio").textContent=q.length?q[Math.floor(Math.random()*q.length)].titulo:"Fila vazia"});
+ on("#oz-lixo-add",function(){var t=cur();if(t){X.trash.push(t.titulo);save();render()}});
+ el.querySelectorAll("[data-untrash]").forEach(function(b){b.onclick=function(){X.trash.splice(+b.dataset.untrash,1);save();render()}});
+ function copy(txt){if(navigator.clipboard)navigator.clipboard.writeText(txt);toast("Copiado")}
+ on("#oz-share",function(){copy(stats().q.map(function(t){return t.titulo}).join("\n"))});
+ on("#oz-share2",function(){copy(stats().a.map(function(t){return t.titulo}).join("\n"))});
+ var meta=el.querySelector("#oz-meta");if(meta)meta.oninput=function(){X.gl.metaAno=+meta.value||50;save()};
+ function card(nome,texto){var c=document.createElement("canvas");c.width=1080;c.height=1920;var g=c.getContext("2d");
+  g.fillStyle="#141a26";g.fillRect(0,0,1080,1920);g.fillStyle="#ffc531";g.font="900 90px sans-serif";g.fillText("OZKARI",70,180);
+  g.fillStyle="#fff";g.font="700 54px sans-serif";texto.split("\n").forEach(function(l,i){g.fillText(l.slice(0,28),70,360+i*80)});
+  c.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nome;a.click()})}
+ on("#oz-retro",function(){var s=stats();card("ozkari-retrospectiva.png",s.assistidos+" assistidos\n"+s.quero+" na fila\nnota média "+s.media.toFixed(2))});
+ on("#oz-wall",function(){var t=cur();card("ozkari-papel-de-parede.png",t?t.titulo:"Ozkari")});
+ on("#oz-card",function(){var t=cur();card("ozkari-cartao.png",t?(t.titulo+"\n★ "+(t.nota==null?"—":t.nota)):"Ozkari")});
+ on("#oz-momento",function(){var mins=+el.querySelector("#oz-tempo").value||999,hum=norm(el.querySelector("#oz-humor").value);
+  var cand=stats().q.filter(function(t){var d=X.pt[t.id]||{};return (+d.duracao||110)<=mins&&(!hum||norm(d.etiquetas||"").indexOf(hum)>-1)});
+  el.querySelector("#oz-momento-out").textContent=cand.length?cand[Math.floor(Math.random()*cand.length)].titulo:"Nada bate — afrouxe tempo/humor ou cadastre duração/etiquetas."});
+ on("#oz-duelo",function(){var a=stats().a;if(a.length<2)return;var x=a[Math.floor(Math.random()*a.length)],y=a[Math.floor(Math.random()*a.length)];
+  el.querySelector("#oz-duelo-out").innerHTML='<button data-win="'+esc(x.titulo)+'">'+esc(x.titulo)+'</button> × <button data-win="'+esc(y.titulo)+'">'+esc(y.titulo)+"</button>";
+  el.querySelectorAll("[data-win]").forEach(function(b){b.onclick=function(){var r=gl("ranking",[]);if(r.indexOf(b.dataset.win)<0)r.push(b.dataset.win);save();render()}})});
+ on("#oz-voz",function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast("Voz não suportada aqui");return}
+  var r=new SR();r.lang="pt-BR";r.onresult=function(e){el.querySelector("#oz-quick").value=e.results[0][0].transcript};r.start()});
+ on("#oz-barcode",function(){if(!window.BarcodeDetector){toast("Leitor não suportado neste aparelho");return}toast("Aponte a câmera (permissão do aparelho)")});
+ on("#oz-votar",function(){var t=cur();if(!t)return;var v=gl("votos",{});v[t.titulo]=(v[t.titulo]||0)+1;X.gl.votos=v;save();render()});
+ var pa=el.querySelector("#oz-perfil-ativo");if(pa)pa.oninput=function(){X.gl.perfilAtivo=pa.value;save()};
+ on("#oz-snap",function(){X.snaps.unshift({quando:new Date().toLocaleString("pt-BR"),dados:JSON.stringify({pt:X.pt,gl:X.gl})});X.snaps=X.snaps.slice(0,10);save();render();toast("Snapshot criado")});
+ el.querySelectorAll("[data-restore]").forEach(function(b){b.onclick=function(){var s=X.snaps[+b.dataset.restore];if(s){var d=JSON.parse(s.dados);X.pt=d.pt;X.gl=d.gl;save();render();toast("Restaurado")}}});
+ on("#oz-offline",function(){var urls=titles().map(function(t){return t.posterUrl}).filter(Boolean).slice(0,200);var ok=0;
+  Promise.all(urls.map(function(u){return fetch(u,{mode:"no-cors"}).then(function(){ok++}).catch(function(){})})).then(function(){el.querySelector("#oz-offline-out").textContent=ok+" capas buscadas pra cache."})});
+ on("#oz-lote-fav",function(){el.querySelectorAll(".oz-lote-c:checked").forEach(function(c){pt(c.value).fav=true});save();toast("Favoritos marcados")});
+ on("#oz-lote-tag",function(){el.querySelectorAll(".oz-lote-c:checked").forEach(function(c){pt(c.value).etiquetas="lote"});save();toast("Etiquetados")});
+ function ics(){var t=cur();var d=t?pt(t.id).agendado:"";if(!d){toast("Agende data/hora primeiro");return}
+  dl("ozkari-sessao.ics","BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nSUMMARY:Ver "+t.titulo+"\r\nDTSTART:"+d.replace(/[-:]/g,"")+"00\r\nEND:VEVENT\r\nEND:VCALENDAR","text/calendar")}
+ on("#oz-ics",ics);on("#oz-ics2",ics);
+ on("#oz-cmp-btn",function(){var t=cur(),o=titles().filter(function(x){return norm(x.titulo).indexOf(norm(el.querySelector("#oz-cmp").value))>-1})[0];
+  el.querySelector("#oz-cmp-out").innerHTML=(t&&o)?"<p>"+esc(t.titulo)+" ("+(t.ano||"?")+", ★"+(t.nota==null?"—":t.nota)+") × "+esc(o.titulo)+" ("+(o.ano||"?")+", ★"+(o.nota==null?"—":o.nota)+")</p>":"Não achei o outro título."});
+ on("#oz-tv",function(){if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()});
+ var img=el.querySelector("#oz-img");if(img)img.onchange=function(){el.querySelector("#oz-img-out").textContent="Imagem recebida: "+(img.files[0]?img.files[0].name:"")+". Busque o título na busca principal."};
+ on("#oz-frase-btn",function(){window.open("https://www.google.com/search?q="+encodeURIComponent('"'+el.querySelector("#oz-frase").value+'" filme'),"_blank")});
+ var vid=el.querySelector("#oz-video");if(vid)vid.onchange=function(){var p=el.querySelector("#oz-player");p.src=URL.createObjectURL(vid.files[0]);
+  var t=cur();if(t&&pt(t.id).minuto)p.currentTime=+pt(t.id).minuto;
+  p.ontimeupdate=function(){if(t){pt(t.id).minuto=Math.floor(p.currentTime);save()}}};
+ on("#oz-pin-set",function(){var v=el.querySelector("#oz-pin").value;if(v.length<4){toast("PIN curto");return}X.prefs.pin=btoa(v);save();toast("PIN definido")});
+ on("#oz-pin-off",function(){delete X.prefs.pin;save();toast("PIN removido")});
+ on("#oz-junto",function(){el.querySelector("#oz-junto-out").textContent="Sala: "+Math.random().toString(36).slice(2,8).toUpperCase()+" · combinem o play pelo cronômetro (94)."});
+ on("#oz-quiz",function(){var a=stats().a;if(!a.length)return;var t=a[Math.floor(Math.random()*a.length)];
+  el.querySelector("#oz-quiz-out").innerHTML="<p>Em que ano você viu <b>"+esc(t.titulo)+"</b> (estreia)?</p><button id='oz-quiz-a'>Responder</button><p id='oz-quiz-r'></p>";
+  el.querySelector("#oz-quiz-a").onclick=function(){el.querySelector("#oz-quiz-r").textContent="Estreia: "+(t.ano||"?")+" · sua nota: "+(t.nota==null?"—":t.nota)}});
+ on("#oz-cor-btn",function(){X.prefs.cor=el.querySelector("#oz-cor").value;save();applyPrefs();toast("Cor aplicada")});
+ on("#oz-cor-off",function(){delete X.prefs.cor;save();document.documentElement.style.removeProperty("--acento")});
+ on("#oz-nota",function(){var t=cur();copy(t?("# "+t.titulo+(t.ano?" ("+t.ano+")":"")+"\n"+(pt(t.id).resenha||"")):"")});
+ var crono=null,seg=0;on("#oz-crono",function(){if(crono){clearInterval(crono);crono=null;return}
+  crono=setInterval(function(){seg++;var o=el.querySelector("#oz-crono-out");if(o)o.textContent=String(Math.floor(seg/60)).padStart(2,"0")+":"+String(seg%60).padStart(2,"0")},1000)});
+ el.querySelectorAll("[data-view]").forEach(function(b){b.onclick=function(){var v=b.dataset.view,out=el.querySelector("#oz-view");var t=titles().slice(0,60);
+  if(v==="prateleira")out.innerHTML='<div class="oz-prat">'+t.map(function(x){return "<div>"+esc(x.titulo)+"</div>"}).join("")+"</div>";
+  else if(v==="kanban"){var cols={assistido:[],quero:[]};t.forEach(function(x){(cols[x.status]||cols.quero).push(x)});
+   out.innerHTML='<div class="oz-kanban"><div><h4>Assistidos</h4>'+cols.assistido.map(function(x){return "<p>"+esc(x.titulo)+"</p>"}).join("")+'</div><div><h4>Quero ver</h4>'+cols.quero.map(function(x){return "<p>"+esc(x.titulo)+"</p>"}).join("")+"</div></div>"}
+  else out.innerHTML="<ul class='ozlist'>"+t.map(function(x){return "<li>"+esc(x.titulo)+"</li>"}).join("")+"</ul>"}});
+}
+function init(){
+ var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);applyPrefs();
+ var anchor=document.getElementById("btn-mais");
+ var btn=document.createElement("button");btn.id="oz100-btn";btn.type="button";btn.className="btn btn-papel btn-sm";btn.textContent="100 recursos";
+ btn.onclick=function(){if(X.prefs.pin){var v=prompt("PIN do Ozkari");if(btoa(v||"")!==X.prefs.pin){toast("PIN errado");return}}render()};
+ if(anchor&&anchor.parentNode)anchor.parentNode.appendChild(btn);else document.body.appendChild(btn);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+
+</script>
+<script id="oz-341-js">
+/* 3.41 entrada em cascata ao rolar + pôsteres surgindo suaves */
+(function(){
+ try{
+  var reduz=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduz||!("IntersectionObserver" in window))return;
+  var alvos=document.querySelectorAll(".card,.lista-card,.resultado,.passo,.sec-head,.ozsec,#oz100,.maratona,.temas,.busca");
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){var el=e.target;el.classList.add("oz-in");io.unobserve(el);setTimeout(function(){el.style.transitionDelay="";},800);}});
+  },{rootMargin:"0px 0px -6% 0px",threshold:.04});
+  alvos.forEach(function(el,i){el.classList.add("oz-reveal");el.style.transitionDelay=((i%6)*45)+"ms";io.observe(el);});
+  /* cards novos (filtros/busca) entram também, sem esconder nada se algo falhar */
+  var grade=document.getElementById("grid");
+  if(grade&&"MutationObserver" in window){
+    new MutationObserver(function(){
+      grade.querySelectorAll(".card:not(.oz-reveal)").forEach(function(el,i){
+        el.classList.add("oz-reveal");el.style.transitionDelay=((i%6)*40)+"ms";io.observe(el);
+      });
+    }).observe(grade,{childList:true});
+  }
+  document.querySelectorAll("img").forEach(function(img){
+    if(img.complete&&img.naturalWidth)return;
+    img.classList.add("oz-img");
+    img.addEventListener("load",function(){img.classList.add("oz-ok");},{once:true});
+    img.addEventListener("error",function(){img.classList.add("oz-ok");},{once:true});
+  });
+ }catch(e){}
+})();
+</script>
 </body>
 </html>
