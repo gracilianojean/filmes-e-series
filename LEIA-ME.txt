@@ -1,11 +1,8 @@
-Ozkari · tracker de filmes, séries e animes — site igual ao APK (3.48)
-3.48: onde assistir e sinopse buscando de verdade, integrados no app.
-A consulta ao JustWatch estava quebrada (a API passou a exigir novos
-argumentos e voltava erro): corrigida, com cinema nas ofertas, escolha
-do resultado que tem streamings e nova tentativa se falhar. Sinopse
-agora vem do JustWatch em português (fontes antigas de reserva).
-Chip Onde assistir reconsulta; X de fechar a ficha menor; nova splash.
-Chips da ficha: Favoritar · Pausado · Sinopse · Onde assistir · PT / EN.
-Botão Baixar o app aponta direto pra release v3.48
-(ozkari-3.48.apk); atualizar o href a cada versão.
+Ozkari · tracker de filmes, séries e animes — site igual ao APK (3.50)
+3.50: ícone novo de controle (imagem do Jean) nas cores do Ozkari
+(fundo #071727, corpo azul-marinho, acento turquesa #36ECDE, creme,
+amarelo), desenho bem menor dentro do ícone (44% do quadro, respiro
+grande). Aplicado em launcher, splash, abertura, favicon, manifest e og.
+Botão Baixar o app aponta direto pra release v3.50
+(ozkari-3.50.apk); atualizar o href a cada versão.
 Grátis pra todo mundo, Apoie o projeto Pix valor livre, login opcional.
