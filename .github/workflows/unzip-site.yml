@@ -1,0 +1,23 @@
+name: Descompactar site
+on:
+  push:
+    paths:
+      - 'site.zip'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair site.zip na raiz
+        run: |
+          unzip -o site.zip
+          rm site.zip
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Atualizar site (site.zip)" || echo "nada a commitar"
+          git push
