@@ -15,8 +15,8 @@
     <meta property="og:url" content="https://gracilianojean.github.io/filmes-e-series/" />
     <meta property="og:site_name" content="Ozkari" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:image" content="https://gracilianojean.github.io/filmes-e-series/og-ozkari.png?v=20270102b" />
-    <meta property="og:image:secure_url" content="https://gracilianojean.github.io/filmes-e-series/og-ozkari.png?v=20270102b" />
+    <meta property="og:image" content="https://gracilianojean.github.io/filmes-e-series/og-ozkari.png" />
+    <meta property="og:image:secure_url" content="https://gracilianojean.github.io/filmes-e-series/og-ozkari.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -24,7 +24,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Ozkari" />
     <meta name="twitter:description" content="Teus filmes, séries e animes — assistidos, quero ver, listas e maratona. Grátis, com Apoie o projeto." />
-    <meta name="twitter:image" content="https://gracilianojean.github.io/filmes-e-series/og-ozkari.png?v=20270102b" />
+    <meta name="twitter:image" content="https://gracilianojean.github.io/filmes-e-series/og-ozkari.png" />
     <meta name="twitter:image:alt" content="Ozkari — filmes e séries" />
     <title>Ozkari · tracker de filmes e séries</title>
     <script>
@@ -44,6 +44,10 @@
     <link rel="preconnect" href="https://api.jikan.moe" crossorigin />
     <link rel="preconnect" href="https://www.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://itunes.apple.com" crossorigin />
+    <link rel="preconnect" href="https://v3-cinemeta.strem.io" crossorigin />
+    <link rel="preconnect" href="https://kitsu.io" crossorigin />
+    <link rel="preconnect" href="https://images.metahub.space" crossorigin />
+    <link rel="preconnect" href="https://m.media-amazon.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
     <style>
       /* Temas iguais aos do Utiliê (cores tiradas do site dele):
@@ -1326,7 +1330,7 @@ body::before{inset:0}
           </button>
           <span class="spacer"></span>
           <button class="btn btn-papel btn-sm" id="btn-conta" type="button">Entrar</button>
-          <a class="btn btn-lima btn-sm" id="btn-baixar-app" href="https://github.com/gracilianojean/filmes-e-series/releases/download/v3.52/ozkari-3.52.apk" download>Baixar o app</a>
+          <a class="btn btn-lima btn-sm" id="btn-baixar-app" href="https://github.com/gracilianojean/filmes-e-series/releases/download/v3.53/ozkari-3.53.apk" download>Baixar o app</a>
         </header>
 
         <div class="hero">
@@ -2371,7 +2375,7 @@ function ligarContaUI(){
     ev.preventDefault();
     var rotulo = baixar.textContent;
     baixar.textContent = "Baixando…";
-    fetch("filmes-e-series.apk.b64").then(function(r){
+    fetch("filmes-e-series.apk.b64?v=338").then(function(r){
       if (!r.ok) throw new Error("download");
       return r.text();
     }).then(function(txt){
@@ -2773,8 +2777,8 @@ window.__ozJwCb = function(id, status, b64){
     p({status: status, dados: txt ? JSON.parse(txt) : null});
   } catch(e){ p({status: status, dados: null}); }
 };
-function buscarJW(nome){
-  var corpo = JSON.stringify({query: JW_QUERY, variables: {f: {searchQuery: nome}, c: "BR", l: "pt"}});
+function buscarJW(nome, query){
+  var corpo = JSON.stringify({query: query || JW_QUERY, variables: {f: {searchQuery: nome}, c: "BR", l: "pt"}});
   if (window.AndroidBridge && AndroidBridge.jwSearch){
     return new Promise(function(resolve){
       var id = "jw" + (++ozJwSeq); ozJwPend[id] = resolve;
@@ -2790,6 +2794,122 @@ function buscarJW(nome){
   }).then(function(r){
     return r.json().then(function(d){ return {status: r.status, dados: d}; })
       .catch(function(){ return {status: r.status, dados: null}; });
+  });
+}
+/* ---------- 3.53: mais fontes na busca, capa boa primeiro ----------
+   IMDb direto (suggestion, sem chave): o servidor não manda CORS,
+   então no site o navegador bloqueia; no app vai pela ponte nativa
+   (AndroidBridge.httpGet, só hosts da lista). No site, quem entrega
+   título/capa do IMDb é o Cinemeta (catálogo público do Stremio,
+   com CORS). JustWatch idem: ponte no app, tentativa no site.
+   AniList é opcional silenciosa (às vezes responde 403). */
+function ozNorm(s){
+  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+function ozChaveTitulo(s){
+  return ozNorm(s).replace(/^(the|a|an|o|os|as|um|uma|uns|umas) /, "");
+}
+function ozPosterScore(url, w, h){
+  if (!url || !/^https:\/\//i.test(url)) return 0;
+  if (/no[-_ ]?image|placeholder|default[-_ ]?(poster|image)|blank|sem[-_ ]capa/i.test(url)) return 0;
+  var p = 6;
+  if (/m\.media-amazon\.com/.test(url)) p = 20;               /* IMDb */
+  else if (/images\.justwatch\.com/.test(url)) p = /\/\.(jpg|png)(\?|$)/.test(url) ? 10 : 19;
+  else if (/images\.metahub\.space/.test(url)) p = /\/large\//.test(url) ? 18 : 17;
+  else if (/static\.tvmaze\.com/.test(url)) p = /original/.test(url) ? 16 : 11;
+  else if (/cdn\.myanimelist\.net/.test(url)) p = /l\.jpg/.test(url) ? 16 : 12;
+  else if (/media\.kitsu\.app/.test(url)) p = /original|large/.test(url) ? 16 : 11;
+  else if (/s4\.anilist\.co/.test(url)) p = /extraLarge|large/.test(url) ? 16 : 12;
+  else if (/mzstatic\.com/.test(url)) p = /600x600|1400x2100/.test(url) ? 13 : 8;
+  else if (/wikimedia\.org|wikipedia\.org/.test(url)) p = 5;  /* costuma ser faixa/logo */
+  else if (/covers\.openlibrary\.org/.test(url)) p = /-L\.jpg/.test(url) ? 12 : 8;
+  if (w && h){
+    var ratio = w / h;                                        /* pôster ~2:3 = 0,67 */
+    if (ratio > 1.05) return 1;                               /* paisagem: quase nunca é pôster */
+    p += Math.max(0, 4 - Math.abs(ratio - 0.667) * 10);
+    if (w >= 400) p += 2; else if (w < 180) p -= 3;
+  }
+  return p;
+}
+var ozHttpSeq = 0, ozHttpPend = {};
+window.__ozHttpCb = function(id, status, b64){
+  var p = ozHttpPend[id]; if (!p) return; delete ozHttpPend[id];
+  try {
+    var txt = decodeURIComponent(escape(atob(b64 || "")));
+    if (status < 200 || status >= 300 || !txt) throw new Error("http " + status);
+    p.resolve(JSON.parse(txt));
+  } catch(e){ p.reject(e); }
+};
+function ozHttpGetJson(url, ms){
+  if (window.AndroidBridge && AndroidBridge.httpGet){
+    return new Promise(function(resolve, reject){
+      var id = "h" + (++ozHttpSeq);
+      ozHttpPend[id] = {resolve: resolve, reject: reject};
+      try { AndroidBridge.httpGet(url, id); }
+      catch(e){ delete ozHttpPend[id]; reject(e); return; }
+      setTimeout(function(){
+        if (ozHttpPend[id]){ delete ozHttpPend[id]; reject(new Error("timeout")); }
+      }, ms || 6000);
+    });
+  }
+  return fetch(url).then(function(r){
+    if (!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  });
+}
+function ozImdbBusca(q){
+  var url = "https://v3.sg.media-imdb.com/suggestion/x/" +
+    encodeURIComponent(ozNorm(q).replace(/ /g, "_")) + ".json";
+  return ozHttpGetJson(url, 6000).then(function(d){
+    return (d.d || []).filter(function(x){
+      return x && /^tt\d+$/.test(x.id || "") &&
+        ["movie", "tvSeries", "tvMiniSeries", "tvMovie", "short"].indexOf(x.qid) !== -1;
+    }).slice(0, 10).map(function(x, idx){
+      var img = x.i || {}, poster = img.imageUrl || "";
+      if (poster && img.width > 500)
+        poster = poster.replace(/\._V1_.*\.jpg$/i, "._V1_UX500_.jpg");
+      return {titulo: x.l, orig: x.l, ano: x.y || null,
+        tipo: x.qid === "movie" || x.qid === "short" ? "filme" : "serie",
+        rotulo: "", autor: "", posterUrl: poster, fonte: "IMDb",
+        imdbId: x.id, _w: img.width || 0, _h: img.height || 0,
+        pop: x.rank ? Math.max(0, 36 - 9 * Math.log10(x.rank)) : Math.max(0, 12 - idx)};
+    });
+  });
+}
+function ozCinemetaBusca(q, tipo){
+  var url = "https://v3-cinemeta.strem.io/catalog/" +
+    (tipo === "filme" ? "movie" : "series") + "/top/search=" +
+    encodeURIComponent(q) + ".json";
+  return ozHttpGetJson(url, 6000).then(function(d){
+    return (d.metas || []).slice(0, 8).map(function(x, idx){
+      var ano = x.releaseInfo ? parseInt(String(x.releaseInfo).slice(0, 4), 10) : null;
+      return {titulo: x.name, orig: x.name, ano: ano || null,
+        tipo: tipo, rotulo: "", autor: "",
+        posterUrl: (x.poster || "").replace("/poster/small/", "/poster/medium/"),
+        fonte: "IMDb via Cinemeta", imdbId: x.imdb_id || x.id || "",
+        pop: Math.max(0, 18 - idx * 1.2)};
+    });
+  });
+}
+var JW_BUSCA_QUERY = "query GetSearchTitles($f: TitleFilter, $c: Country!, $l: Language!) { " +
+  "searchTitles(country: $c, filter: $f, first: 10, source: \"search\") { edges { node { objectType " +
+  "content(country: $c, language: $l) { title originalReleaseYear posterUrl } } } } }";
+function ozJustWatchBusca(q){
+  return buscarJW(q, JW_BUSCA_QUERY).then(function(r){
+    if (r.status < 200 || r.status >= 300 || !r.dados)
+      throw new Error("JustWatch " + r.status);
+    var edges = (r.dados.data && r.dados.data.searchTitles &&
+                 r.dados.data.searchTitles.edges) || [];
+    return edges.map(function(e, idx){
+      var n = e.node || {}, c = n.content || {};
+      return {titulo: c.title, orig: c.title, ano: c.originalReleaseYear || null,
+        tipo: n.objectType === "SHOW" ? "serie" : "filme",
+        rotulo: "", autor: "",
+        posterUrl: c.posterUrl ? "https://images.justwatch.com" +
+          c.posterUrl.replace("{profile}", "s718").replace("{format}", "jpg") : "",
+        fonte: "JustWatch", pop: Math.max(0, 16 - idx * 1.5)};
+    }).filter(function(x){ return x.titulo; });
   });
 }
 function ondeAssistirJW(t){
@@ -4068,6 +4188,14 @@ function renderFichaExtras(t){
           v.push(url.replace("original_untouched", "medium_portrait"));
         if (/cdn\.myanimelist\.net/.test(url) && /l\.jpg/.test(url))
           v.push(url.replace(/l\.jpg/, ".jpg"));
+        if (/images\.metahub\.space/.test(url) && /\/medium\//.test(url))
+          v.push(url.replace("/medium/", "/small/"));
+        if (/images\.justwatch\.com/.test(url) && /\/s718\//.test(url))
+          v.push(url.replace("/s718/", "/s592/"));
+        if (/m\.media-amazon\.com/.test(url) && /UX500/.test(url))
+          v.push(url.replace("UX500", "UX300"));
+        if (/media\.kitsu\.app/.test(url) && /\/large\.jpg/.test(url))
+          v.push(url.replace("/large.jpg", "/medium.jpg"));
         return v;
       }
       function candidatasWikidata(item, pontosTitulo, por){
@@ -4159,6 +4287,18 @@ function renderFichaExtras(t){
             });
           }, function(){}));
           pedidos.push(candidatasWikidata(item, pontosTitulo, por));
+          /* 3.53: capa do IMDb (direto no app, Cinemeta no site) e JustWatch */
+          [ozImdbBusca(termo), ozCinemetaBusca(termo, item.tipo),
+           ozJustWatchBusca(termo)].forEach(function(pedido){
+            pedidos.push(pedido.then(function(lista){
+              lista.forEach(function(c){
+                if (c.tipo !== item.tipo) return;
+                var p = Math.max(pontosTitulo(c.titulo, c.ano), pontosTitulo(c.orig, c.ano));
+                if (p && c.posterUrl && ozPosterScore(c.posterUrl, c._w, c._h) > 1)
+                  por(c.posterUrl, p + 2);
+              });
+            }, function(){}));
+          });
         }
         return Promise.all(pedidos).then(function(){
           var vistos = {}, lista = [];
@@ -4507,9 +4647,11 @@ function renderFichaExtras(t){
       });
 
       /* ---------- buscar filmes, séries e animes (busca única) ----------
-         É nesta busca que se adiciona. Fontes públicas sem chave:
-         TVmaze, Wikidata e iTunes (filmes e séries), Jikan/MyAnimeList
-         (animes). Livros saíram na 3.33 (app Biblioteca). Anime entra em
+         É nesta busca que se adiciona. Fontes públicas sem chave (3.53): IMDb (direto no app;
+         no site via Cinemeta, por CORS), JustWatch, TVmaze, Wikidata
+         e iTunes (filmes e séries), Jikan/MyAnimeList, Kitsu e
+         AniList (animes). Mesmo título+ano+tipo junta numa linha
+         só, com a melhor capa (proporção de pôster, sem faixa/logo). Livros saíram na 3.33 (app Biblioteca). Anime entra em
          Séries (ou Filmes, se for filme de anime) com o selo Anime.
          Todas disparam juntas e o resultado de cada uma aparece assim que
          ela responde — sem esperar a mais lenta. Fonte que não responde
@@ -4546,7 +4688,7 @@ function renderFichaExtras(t){
         while (catalogoCacheOrdem.length > 24)
           delete catalogoCache[catalogoCacheOrdem.shift()];
       }
-      function fetchComTimeout(url, ms, sinal){
+      function fetchComTimeout(url, ms, sinal, opts){
         if (!window.fetch) return Promise.reject(new Error("sem fetch"));
         if (sinal && sinal.aborted) return Promise.reject(new Error("cancelado"));
         var ctrl = ("AbortController" in window) ? new AbortController() : null;
@@ -4560,7 +4702,10 @@ function renderFichaExtras(t){
           if (t) clearTimeout(t);
           if (sinal && sinal.removeEventListener) sinal.removeEventListener("abort", aoCancelar);
         }
-        return fetch(url, ctrl ? {signal: ctrl.signal} : undefined).then(function(r){
+        var opcoes = {};
+        if (opts) for (var k in opts) opcoes[k] = opts[k];
+        if (ctrl) opcoes.signal = ctrl.signal;
+        return fetch(url, opcoes).then(function(r){
           if (!r.ok) throw new Error("http " + r.status);
           return r.json();
         }).then(function(d){ limpar(); return d; },
@@ -4596,35 +4741,65 @@ function renderFichaExtras(t){
         if (estavaOculto) requestAnimationFrame(rolarParaBusca);
       }
       function buscarCatalogo(q, sinal, aoChegar){
-        var achados = [], vistos = {};
-        function baseDe(cand){
-          if (cand.rotulo === "Anime") return "anime";
-          return cand.tipo;
-        }
-        function forcaCapa(url){
-          if (!url) return 0;
-          if (/covers\.openlibrary\.org.*-L\.jpg/.test(url)) return 4;
-          if (/large_image_url|original|600x600|extraLarge|zoom=0/.test(url)) return 4;
-          if (/covers\.openlibrary\.org.*-M\.jpg/.test(url)) return 3;
-          if (/image_url|medium|zoom=1/.test(url)) return 2;
-          return 1;
-        }
+        var achados = [];
+        var FONTES_PT = ["JustWatch", "Wikidata", "iTunes"]; /* título em português */
         function por(cand){
-          if (!cand.titulo) return;
-          var chave = normalizar(cand.titulo) + "|" + (cand.ano || "") + "|" + baseDe(cand);
-          var chaveOrig = cand.orig
-            ? normalizar(cand.orig) + "|" + (cand.ano || "") + "|" + baseDe(cand) : "";
-          if (vistos[chave] || (chaveOrig && vistos[chaveOrig])){
-            var antes = vistos[chave] || vistos[chaveOrig];
-            if (forcaCapa(cand.posterUrl) > forcaCapa(antes.posterUrl)) antes.posterUrl = cand.posterUrl;
-            if (!antes.ano && cand.ano) antes.ano = cand.ano;
-            if (!antes.autor && cand.autor) antes.autor = cand.autor;
-            if (!antes.rotulo && cand.rotulo) antes.rotulo = cand.rotulo;
+          if (!cand || !cand.titulo) return;
+          cand.capaScore = ozPosterScore(cand.posterUrl, cand._w, cand._h);
+          if (!cand.capaScore) cand.posterUrl = "";
+          cand.pop = cand.pop || 0;
+          cand.fontes = [cand.fonte];
+          var chave = ozChaveTitulo(cand.titulo), chaveOrig = ozChaveTitulo(cand.orig);
+          var antes = null;
+          for (var i = 0; i < achados.length; i++){
+            var a = achados[i];
+            if (cand.imdbId && a.imdbId && cand.imdbId === a.imdbId){ antes = a; break; }
+            if (a.tipo !== cand.tipo) continue;
+            var mesmoNome = chave === a._chave || chave === a._chaveOrig ||
+                            chaveOrig === a._chave || (chaveOrig && chaveOrig === a._chaveOrig);
+            if (!mesmoNome) continue;
+            if (a.ano && cand.ano && Math.abs(a.ano - cand.ano) > 1) continue;
+            antes = a; break;
+          }
+          if (!antes){
+            cand._chave = chave; cand._chaveOrig = chaveOrig;
+            achados.push(cand);
             return;
           }
-          vistos[chave] = cand;
-          if (chaveOrig) vistos[chaveOrig] = cand;
-          achados.push(cand);
+          /* mesmo título+ano+tipo: fica a melhor capa, o título em
+             português e a maior popularidade entre as fontes */
+          if (cand.fontes[0] && antes.fontes.indexOf(cand.fontes[0]) === -1)
+            antes.fontes.push(cand.fontes[0]);
+          if (cand.capaScore > antes.capaScore){
+            antes.posterUrl = cand.posterUrl;
+            antes.capaScore = cand.capaScore;
+            antes.fonte = cand.fonte;
+          }
+          if (!antes.posterUrl && cand.posterUrl){
+            antes.posterUrl = cand.posterUrl; antes.capaScore = cand.capaScore;
+            antes.fonte = cand.fonte;
+          }
+          if (FONTES_PT.indexOf(cand.fonte) !== -1 &&
+              FONTES_PT.indexOf(antes.fontes[0]) === -1 &&
+              ozChaveTitulo(cand.titulo) !== ozChaveTitulo(antes.titulo)){
+            antes.orig = antes.titulo;
+            antes.titulo = cand.titulo;
+            antes._chave = ozChaveTitulo(antes.titulo);
+            antes._chaveOrig = ozChaveTitulo(antes.orig);
+          } else if (cand.orig && ozChaveTitulo(cand.orig) !== antes._chave &&
+                     ozChaveTitulo(cand.orig) !== antes._chaveOrig){
+            antes.orig = cand.orig;
+            antes._chaveOrig = ozChaveTitulo(cand.orig);
+          }
+          if (!antes.ano && cand.ano) antes.ano = cand.ano;
+          else if (antes.ano && cand.ano && antes.ano !== cand.ano &&
+                   ["IMDb", "IMDb via Cinemeta", "JustWatch"].indexOf(cand.fonte) !== -1 &&
+                   ["IMDb", "IMDb via Cinemeta", "JustWatch"].indexOf(antes.fontes[0]) === -1)
+            antes.ano = cand.ano;
+          if (!antes.imdbId && cand.imdbId) antes.imdbId = cand.imdbId;
+          if (cand.rotulo === "Anime") antes.rotulo = "Anime";
+          if (!antes.autor && cand.autor) antes.autor = cand.autor;
+          antes.pop = Math.max(antes.pop || 0, cand.pop || 0);
         }
         function wikidata(idioma){
           return fetchComTimeout("https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language=" +
@@ -4635,7 +4810,7 @@ function renderFichaExtras(t){
               return fetchComTimeout("https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=labels|claims&languages=pt-br|pt|en&ids=" + ids.join("|"), 3500, sinal)
                 .then(function(resp){
                   var entidades = resp.entities || {};
-                  ids.forEach(function(id){
+                  ids.forEach(function(id, idx){
                     var ent = entidades[id];
                     if (!ent) return;
                     var claims = ent.claims || {};
@@ -4657,61 +4832,124 @@ function renderFichaExtras(t){
                       ano: datas.length ? +String(datas[0]).slice(1, 5) : null,
                       tipo: ehSerie ? "serie" : "filme", rotulo: "", autor: "",
                       posterUrl: arquivo ? "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(arquivo) + "?width=400" : "",
-                      fonte: "Wikidata"});
+                      fonte: "Wikidata", pop: Math.max(0, 6 - idx)});
                   });
                 });
             });
         }
+        var temPonte = !!(window.AndroidBridge && AndroidBridge.httpGet);
+        var temPonteJW = !!(window.AndroidBridge && AndroidBridge.jwSearch);
+        /* [nome, promessa, silenciosa]: silenciosa = fonte extra cuja
+           falha não vira aviso (CORS no site / 403 eventual), porque
+           outra fonte cobre o mesmo título */
         var fontes = [
+          ["IMDb", ozImdbBusca(q).then(function(lista){ lista.forEach(por); }), !temPonte],
+          ["IMDb (Cinemeta)", ozCinemetaBusca(q, "filme").then(function(lista){ lista.forEach(por); })],
+          ["IMDb (Cinemeta)", ozCinemetaBusca(q, "serie").then(function(lista){ lista.forEach(por); })],
+          ["JustWatch", ozJustWatchBusca(q).then(function(lista){ lista.forEach(por); }), !temPonteJW],
           ["TVmaze", fetchComTimeout("https://api.tvmaze.com/search/shows?q=" + encodeURIComponent(q), 4500, sinal).then(function(d){
-            (d || []).slice(0, 10).forEach(function(x){
+            (d || []).slice(0, 10).forEach(function(x, idx){
               var sh = x.show || {};
               por({titulo: sh.name, orig: sh.name,
                 ano: sh.premiered ? +sh.premiered.slice(0, 4) : null, tipo: "serie",
                 rotulo: (sh.genres || []).indexOf("Anime") !== -1 ? "Anime" : "", autor: "",
                 posterUrl: sh.image ? (sh.image.original || sh.image.medium || "") : "",
-                fonte: "TVmaze"});
+                fonte: "TVmaze", pop: Math.max(0, 14 - idx * 1.2)});
             });
           })],
           ["Wikidata", wikidata("pt-br")],
           ["Wikidata", wikidata("en")],
-          ["Jikan (animes)", fetchComTimeout("https://api.jikan.moe/v4/anime?q=" + encodeURIComponent(q) + "&limit=8&sfw=true", 4500, sinal).then(function(d){
-            (d.data || []).forEach(function(x){
+          ["Jikan (animes)", fetchComTimeout("https://api.jikan.moe/v4/anime?q=" + encodeURIComponent(q) + "&limit=8&sfw=true", 7000, sinal).then(function(d){
+            (d.data || []).forEach(function(x, idx){
               var ano = x.year || (x.aired && x.aired.from ? +String(x.aired.from).slice(0, 4) : null);
               por({titulo: x.title_english || x.title, orig: x.title || "",
                 ano: ano || null, tipo: x.type === "Movie" ? "filme" : "serie",
                 rotulo: "Anime", autor: "",
                 posterUrl: x.images ? ((x.images.jpg && (x.images.jpg.large_image_url || x.images.jpg.image_url)) ||
                   (x.images.webp && (x.images.webp.large_image_url || x.images.webp.image_url)) || "") : "",
-                fonte: "Jikan"});
+                fonte: "Jikan",
+                pop: x.members ? Math.max(0, 4 * Math.log10(x.members) - 14) : Math.max(0, 10 - idx)});
             });
-          })]
+          })],
+          ["Kitsu (animes)", fetchComTimeout("https://kitsu.io/api/edge/anime?filter%5Btext%5D=" +
+              encodeURIComponent(q) + "&page%5Blimit%5D=8&fields%5Banime%5D=" +
+              "canonicalTitle,titles,startDate,subtype,posterImage,popularityRank", 4500, sinal).then(function(d){
+            (d.data || []).forEach(function(x, idx){
+              var at = x.attributes || {}, tit = at.titles || {};
+              var img = at.posterImage || {};
+              var dim = img.meta && img.meta.dimensions && img.meta.dimensions.large;
+              por({titulo: tit.en || at.canonicalTitle, orig: at.canonicalTitle || "",
+                ano: at.startDate ? +String(at.startDate).slice(0, 4) : null,
+                tipo: at.subtype === "movie" ? "filme" : "serie",
+                rotulo: "Anime", autor: "",
+                posterUrl: img.large || img.original || img.medium || "",
+                _w: dim ? dim.width : 0, _h: dim ? dim.height : 0,
+                fonte: "Kitsu",
+                pop: at.popularityRank ? Math.max(0, 30 - 8 * Math.log10(at.popularityRank)) : Math.max(0, 10 - idx)});
+            });
+          })],
+          ["AniList (animes)", fetchComTimeout("https://graphql.anilist.co", 4500, sinal, {
+              method: "POST",
+              headers: {"Content-Type": "application/json", "Accept": "application/json"},
+              body: JSON.stringify({
+                query: "query($s:String){Page(perPage:8){media(search:$s,type:ANIME){" +
+                  "title{romaji english} seasonYear format popularity coverImage{extraLarge large}}}}",
+                variables: {s: q}})
+            }).then(function(d){
+            var lista = (d.data && d.data.Page && d.data.Page.media) || [];
+            lista.forEach(function(x, idx){
+              por({titulo: (x.title && (x.title.english || x.title.romaji)) || "",
+                orig: (x.title && x.title.romaji) || "",
+                ano: x.seasonYear || null,
+                tipo: x.format === "MOVIE" ? "filme" : "serie",
+                rotulo: "Anime", autor: "",
+                posterUrl: x.coverImage ? (x.coverImage.extraLarge || x.coverImage.large || "") : "",
+                fonte: "AniList",
+                pop: x.popularity ? Math.max(0, 5 * Math.log10(x.popularity) - 12) : Math.max(0, 10 - idx)});
+            });
+          }), true]
         ];
         ["movie", "tvShow"].forEach(function(media){
-          fontes.push(["iTunes", fetchComTimeout("https://itunes.apple.com/search?term=" + encodeURIComponent(q) +
-              "&media=" + media + "&limit=10&country=BR", 4500, sinal).then(function(d){
-            (d.results || []).forEach(function(x){
-              por({titulo: x.trackName || x.collectionName, orig: x.trackName || x.collectionName || "",
-                ano: x.releaseDate ? +x.releaseDate.slice(0, 4) : null,
-                tipo: media === "movie" ? "filme" : "serie",
-                rotulo: x.primaryGenreName === "Anime" ? "Anime" : "", autor: "",
-                posterUrl: x.artworkUrl100 ? x.artworkUrl100.replace("100x100bb", "600x600bb") : "",
-                fonte: "iTunes"});
-            });
-          })]);
+          ["BR", "US"].forEach(function(pais){
+            fontes.push(["iTunes", fetchComTimeout("https://itunes.apple.com/search?term=" + encodeURIComponent(q) +
+                "&media=" + media + "&limit=10&country=" + pais, 4500, sinal).then(function(d){
+              (d.results || []).forEach(function(x, idx){
+                if (media === "movie" && x.kind && x.kind !== "feature-movie") return;
+                if (media === "tvShow" && x.kind && x.kind !== "tv-episode" &&
+                    x.wrapperType !== "collection") return;
+                /* iTunes devolve temporadas/edições como se fossem a série */
+                if (media === "tvShow" &&
+                    ozChaveTitulo(x.collectionName || x.trackName) !== ozChaveTitulo(q)) return;
+                por({titulo: media === "movie" ? (x.trackName || x.collectionName)
+                                                : (x.collectionName || x.trackName),
+                  orig: media === "movie" ? (x.trackName || x.collectionName || "")
+                                          : (x.collectionName || x.trackName || ""),
+                  ano: media === "movie" && x.releaseDate ? +x.releaseDate.slice(0, 4) : null,
+                  tipo: media === "movie" ? "filme" : "serie",
+                  rotulo: x.primaryGenreName === "Anime" ? "Anime" : "", autor: "",
+                  posterUrl: x.artworkUrl100 ? x.artworkUrl100.replace("100x100bb", "600x600bb") : "",
+                  fonte: "iTunes", pop: Math.max(0, 8 - idx * 0.7)});
+              });
+            }), pais === "US"]);
+          });
         });
         /* todas já dispararam juntas; cada resposta avisa na hora,
            sem esperar as outras terminarem */
-        var qn = normalizar(q);
+        var qchave = ozChaveTitulo(q);
         function ordenar(){
+          var anoAtual = new Date().getFullYear();
           return achados.slice().sort(function(a, b){
             function pontos(c){
-              var n = normalizar(c.titulo), o = normalizar(c.orig), p = 0;
-              if (n === qn || o === qn) p += 8;
-              else if (n.indexOf(qn) === 0 || o.indexOf(qn) === 0) p += 5;
-              else if (n.indexOf(qn) !== -1 || o.indexOf(qn) !== -1) p += 3;
-              if (c.posterUrl) p += 2;
-              if (c.ano) p += 1;
+              var p = 0;
+              if (c._chave === qchave || c._chaveOrig === qchave) p += 78;
+              else if (c._chave.indexOf(qchave) === 0 || c._chaveOrig.indexOf(qchave) === 0) p += 58;
+              else if (c._chave.indexOf(qchave) !== -1 || c._chaveOrig.indexOf(qchave) !== -1) p += 35;
+              p += c.pop || 0;
+              p += (c.capaScore || 0) * 0.4;
+              if (!c.posterUrl) p -= 8;
+              else if ((c.capaScore || 0) < 12) p -= 14; /* capa fraca/faixa não passa na frente */
+              if (c.ano) p += 2;
+              if (c.ano && c.ano > anoAtual + 1) p -= 12;
               return p;
             }
             return pontos(b) - pontos(a);
@@ -4720,7 +4958,7 @@ function renderFichaExtras(t){
         var pendentes = fontes.length, falharam = [], algumaRespondeu = false;
         fontes.forEach(function(f){
           f[1].then(function(){ algumaRespondeu = true; }, function(){
-            if (falharam.indexOf(f[0]) === -1) falharam.push(f[0]);
+            if (!f[2] && falharam.indexOf(f[0]) === -1) falharam.push(f[0]);
           }).then(function(){
             pendentes--;
             if (aoChegar) aoChegar({resultados: ordenar(), falharam: falharam.slice(),
@@ -4737,7 +4975,9 @@ function renderFichaExtras(t){
           var ja = jaNaBiblioteca(c);
           var meta = [(c.rotulo || (c.tipo === "filme" ? "Filme" : "Série")),
             c.autor || "", c.ano || "ano não informado",
-            (c.orig && normalizar(c.orig) !== normalizar(c.titulo)) ? c.orig : "", "via " + c.fonte]
+            (c.orig && normalizar(c.orig) !== normalizar(c.titulo)) ? c.orig : "",
+            "via " + c.fonte + ((c.fontes || []).filter(function(f){ return f !== c.fonte; })[0]
+              ? " + " + c.fontes.filter(function(f){ return f !== c.fonte; })[0] : "")]
             .filter(Boolean).join(" · ");
           var acoes;
           if (ja){

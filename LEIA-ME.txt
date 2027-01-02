@@ -1,11 +1,17 @@
-Ozkari · tracker de filmes, séries e animes — site igual ao APK (3.52)
-3.52: ícone novo escolhido pelo Jean — o nº 3 da grade claquete antiga
-única (claquete nas cores antigas, menor, "ozkari" em giz na lousa).
-Aplicado em launcher (todas as densidades + adaptativo com respiro),
-splash nativa (drawable simples, fundo #071727), abertura, favicon,
-apple-touch, manifest, og e Digital Lab. Abertura continua a splash
-sem pulo (ícone 168px centrado, nome/subtítulo em fade, ~1,4s, toque
-pula, reduced-motion respeitado).
-Botão Baixar o app aponta direto pra release v3.52
-(ozkari-3.52.apk); atualizar o href a cada versão.
+Ozkari · tracker de filmes, séries e animes — site igual ao APK (3.53)
+3.53: busca com mais fontes pra capa sair boa (pedido do Jean:
+"Coloque fonte do IMDB e de todos na busca pra melhorar a capa").
+Fontes sem chave, todas juntas: IMDb direto no app (ponte nativa,
+o servidor do IMDb não manda CORS e o navegador do site bloqueia),
+IMDb via Cinemeta no site (catálogo público do Stremio, com CORS,
+capa do IMDb), JustWatch (ponte no app; no site também sem CORS),
+TVmaze, Wikidata, iTunes BR+US, Jikan, Kitsu e AniList (animes;
+AniList é opcional silenciosa, às vezes responde 403).
+Mesmo título+ano+tipo junta numa linha só, com a melhor capa
+(proporção de pôster 2:3, resolução; faixa/logo/paisagem perde),
+título em português quando uma fonte traz, e ordem por relevância
+(exato popular primeiro). Recuperação de capa quebrada também
+consulta IMDb/Cinemeta/JustWatch. UI igual à 3.52.
+Botão Baixar o app aponta direto pra release v3.53
+(ozkari-3.53.apk); atualizar o href a cada versão.
 Grátis pra todo mundo, Apoie o projeto Pix valor livre, login opcional.
