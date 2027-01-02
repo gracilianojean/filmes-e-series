@@ -1,8 +1,9 @@
-Ozkari · tracker de filmes, séries e animes — site igual ao APK (3.50)
-3.50: ícone novo de controle (imagem do Jean) nas cores do Ozkari
-(fundo #071727, corpo azul-marinho, acento turquesa #36ECDE, creme,
-amarelo), desenho bem menor dentro do ícone (44% do quadro, respiro
-grande). Aplicado em launcher, splash, abertura, favicon, manifest e og.
-Botão Baixar o app aponta direto pra release v3.50
-(ozkari-3.50.apk); atualizar o href a cada versão.
+Ozkari · tracker de filmes, séries e animes — site igual ao APK (3.51)
+3.51: abertura atualizada (ícone controle aprovado na 3.50, sem trocar
+o desenho): continua a splash nativa sem pulo (fundo #071727, ícone
+168px centrado), nome "ozkari." e "filmes · séries · animes" surgem
+com fade suave, sai sozinha em ~1,4s, toque pula, sem scrollbar da
+página por cima (barra turquesa da prova 3.50 corrigida).
+Botão Baixar o app aponta direto pra release v3.51
+(ozkari-3.51.apk); atualizar o href a cada versão.
 Grátis pra todo mundo, Apoie o projeto Pix valor livre, login opcional.

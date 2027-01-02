@@ -994,25 +994,34 @@
 </style>
   
     <style>
-      /* 3.50 ícone controle bem menor; splash da 3.49 corrigida: continua a splash nativa (mesmo fundo #071727
-         e ícone centrado no mesmo lugar/tamanho, sem pulo), só o nome surge
-         embaixo com fade suave e tudo sai em fade. Sem fita, anel, letras
-         pulando nem barra. */
+      /* 3.51 abertura: continua a splash nativa sem pulo (mesmo fundo #071727,
+         mesmo ícone 168px centrado), nome e subtítulo surgem com fade suave
+         embaixo e tudo sai em fade ~1,4s. Sem barra: enquanto a abertura
+         existe, a página atrás não rola nem mostra scrollbar (a barra
+         turquesa da prova 3.50 era a scrollbar da página por cima).
+         Toque pula; prefers-reduced-motion: sem movimento, sai em ~0,9s. */
+      html:has(#ozkari-abertura),html.ozk-abrindo{overflow:hidden!important;scrollbar-width:none}
+      html:has(#ozkari-abertura)::-webkit-scrollbar,html.ozk-abrindo::-webkit-scrollbar{display:none;width:0;height:0}
       #ozkari-abertura{position:fixed;inset:0;z-index:9999;background:#071727;cursor:pointer;overflow:hidden;
+        user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
         animation:ozk-abertura-sai .35s ease 1.05s forwards}
       #ozkari-abertura img{position:absolute;left:50%;top:50%;width:168px;height:168px;
-        transform:translate(-50%,-50%);border-radius:24%}
-      #ozkari-abertura .ozk-nome{position:absolute;left:0;right:0;top:calc(50% + 104px);text-align:center;
+        transform:translate(-50%,-50%);border-radius:24%;pointer-events:none}
+      #ozkari-abertura .ozk-nome{position:absolute;left:0;right:0;top:calc(50% + 88px);text-align:center;
         font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:34px;line-height:1;color:#FFFCF3;
-        animation:ozk-sobe .45s ease .15s both}
+        animation:ozk-sobe .5s ease .12s both}
       #ozkari-abertura .ozk-nome i{font-style:normal;color:#36ECDE}
-      #ozkari-abertura .ozk-sub{position:absolute;left:0;right:0;top:calc(50% + 150px);text-align:center;
-        font:700 10px/1 system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,252,243,.55);
-        animation:ozk-sobe .45s ease .3s both}
+      #ozkari-abertura .ozk-sub{position:absolute;left:0;right:0;top:calc(50% + 134px);text-align:center;
+        font:700 10px/1 system-ui,sans-serif;letter-spacing:.32em;text-indent:.32em;
+        text-transform:uppercase;color:rgba(255,252,243,.55);
+        animation:ozk-sobe .5s ease .28s both}
       #ozkari-abertura.ozk-pula{animation:ozk-abertura-sai .2s ease forwards}
-      @keyframes ozk-sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+      @keyframes ozk-sobe{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
       @keyframes ozk-abertura-sai{to{opacity:0;visibility:hidden;pointer-events:none}}
-      @media (prefers-reduced-motion:reduce){#ozkari-abertura,#ozkari-abertura *{animation-duration:.01s!important;animation-delay:.05s!important}}
+      @media (prefers-reduced-motion:reduce){
+        #ozkari-abertura{animation:ozk-abertura-sai .01s linear .9s forwards}
+        #ozkari-abertura .ozk-nome,#ozkari-abertura .ozk-sub{animation:none}
+        #ozkari-abertura.ozk-pula{animation:ozk-abertura-sai .01s linear forwards}}
     </style>
   
 <style id="oz-fluid">
@@ -1293,15 +1302,17 @@ body::before{inset:0}
 </head>
   <body>
     <div id="ozkari-abertura" role="presentation" aria-hidden="true">
-      <img src="icon-512.png" alt="" alt="" />
+      <img src="icon-512.png" alt="" draggable="false" />
       <div class="ozk-nome">ozkari<i>.</i></div>
       <div class="ozk-sub">filmes · séries · animes</div>
     </div>
     <script>
       (function(){var a=document.getElementById("ozkari-abertura");if(!a)return;
-        var fim=function(){a.remove();};
-        a.addEventListener("click",function(){a.classList.add("ozk-pula");setTimeout(fim,260);});
-        setTimeout(fim,1450);})();
+        document.documentElement.classList.add("ozk-abrindo");
+        var fim=function(){a.remove();document.documentElement.classList.remove("ozk-abrindo");};
+        a.addEventListener("pointerdown",function(){a.classList.add("ozk-pula");setTimeout(fim,240);},{once:true});
+        var reduz=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        setTimeout(fim,reduz?1000:1450);})();
     </script>
     <!-- ===== topo + hero ===== -->
     <div class="hero-band">
@@ -1315,7 +1326,7 @@ body::before{inset:0}
           </button>
           <span class="spacer"></span>
           <button class="btn btn-papel btn-sm" id="btn-conta" type="button">Entrar</button>
-          <a class="btn btn-lima btn-sm" id="btn-baixar-app" href="https://github.com/gracilianojean/filmes-e-series/releases/download/v3.50/ozkari-3.50.apk" download>Baixar o app</a>
+          <a class="btn btn-lima btn-sm" id="btn-baixar-app" href="https://github.com/gracilianojean/filmes-e-series/releases/download/v3.51/ozkari-3.51.apk" download>Baixar o app</a>
         </header>
 
         <div class="hero">
