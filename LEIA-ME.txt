@@ -1,8 +1,11 @@
-Ozkari · tracker de filmes e séries — site igual ao APK (3.38)
-3.38: tema novo selecionável Locadora (videolocadora: prateleira
-azul-marinho, lombadas coloridas, selo Alugado, etiqueta amarela
-devolver em 3 dias), ao lado de Neon/Ameixa/Esmeralda/Azul
-profundo/Lilás; escolha salva no aparelho, padrão continua Neon.
-Botão Baixar o app aponta direto pra release v3.38
-(ozkari-3.38.apk); atualizar o href a cada versão.
+Ozkari · tracker de filmes, séries e animes — site igual ao APK (3.48)
+3.48: onde assistir e sinopse buscando de verdade, integrados no app.
+A consulta ao JustWatch estava quebrada (a API passou a exigir novos
+argumentos e voltava erro): corrigida, com cinema nas ofertas, escolha
+do resultado que tem streamings e nova tentativa se falhar. Sinopse
+agora vem do JustWatch em português (fontes antigas de reserva).
+Chip Onde assistir reconsulta; X de fechar a ficha menor; nova splash.
+Chips da ficha: Favoritar · Pausado · Sinopse · Onde assistir · PT / EN.
+Botão Baixar o app aponta direto pra release v3.48
+(ozkari-3.48.apk); atualizar o href a cada versão.
 Grátis pra todo mundo, Apoie o projeto Pix valor livre, login opcional.

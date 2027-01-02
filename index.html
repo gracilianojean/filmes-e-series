@@ -994,22 +994,23 @@
 </style>
   
     <style>
-      /* 3.37 abertura (ícone menor, respiro): claquete entra, nome sobe, sai sozinha (~1,5s); toque pula */
-      #ozkari-abertura{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
-        background:radial-gradient(120% 90% at 50% 38%,#0A2E52 0%,#071727 62%);cursor:pointer;
-        animation:ozk-abertura-sai .38s ease 1.18s forwards}
-      #ozkari-abertura img{width:min(46vw,190px);height:auto;border-radius:24%;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(54,236,222,.25);
-        animation:ozk-claquete .72s cubic-bezier(.2,1.4,.3,1) both}
-      #ozkari-abertura .ozk-nome{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:44px;line-height:1;color:#FFFCF3;letter-spacing:.01em;
-        animation:ozk-sobe .55s ease .28s both}
+      /* 3.49 splash corrigida: continua a splash nativa (mesmo fundo #071727
+         e ícone centrado no mesmo lugar/tamanho, sem pulo), só o nome surge
+         embaixo com fade suave e tudo sai em fade. Sem fita, anel, letras
+         pulando nem barra. */
+      #ozkari-abertura{position:fixed;inset:0;z-index:9999;background:#071727;cursor:pointer;overflow:hidden;
+        animation:ozk-abertura-sai .35s ease 1.05s forwards}
+      #ozkari-abertura img{position:absolute;left:50%;top:50%;width:168px;height:168px;
+        transform:translate(-50%,-50%);border-radius:24%}
+      #ozkari-abertura .ozk-nome{position:absolute;left:0;right:0;top:calc(50% + 104px);text-align:center;
+        font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:34px;line-height:1;color:#FFFCF3;
+        animation:ozk-sobe .45s ease .15s both}
       #ozkari-abertura .ozk-nome i{font-style:normal;color:#36ECDE}
-      #ozkari-abertura .ozk-barra{width:132px;height:5px;border-radius:99px;background:rgba(255,252,243,.16);overflow:hidden}
-      #ozkari-abertura .ozk-barra b{display:block;height:100%;width:100%;border-radius:99px;background:#36ECDE;transform-origin:left;
-        animation:ozk-carrega 1.05s ease .15s both}
-      #ozkari-abertura.ozk-pula{animation:ozk-abertura-sai .22s ease forwards}
-      @keyframes ozk-claquete{0%{opacity:0;transform:scale(.8) rotate(-5deg) translateY(14px)}55%{opacity:1;transform:scale(1.045) rotate(1.2deg)}75%{transform:scale(.99) rotate(0)}100%{opacity:1;transform:scale(1) rotate(0)}}
-      @keyframes ozk-sobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-      @keyframes ozk-carrega{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+      #ozkari-abertura .ozk-sub{position:absolute;left:0;right:0;top:calc(50% + 150px);text-align:center;
+        font:700 10px/1 system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,252,243,.55);
+        animation:ozk-sobe .45s ease .3s both}
+      #ozkari-abertura.ozk-pula{animation:ozk-abertura-sai .2s ease forwards}
+      @keyframes ozk-sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
       @keyframes ozk-abertura-sai{to{opacity:0;visibility:hidden;pointer-events:none}}
       @media (prefers-reduced-motion:reduce){#ozkari-abertura,#ozkari-abertura *{animation-duration:.01s!important;animation-delay:.05s!important}}
     </style>
@@ -1185,18 +1186,122 @@ footer{border-top:1px solid color-mix(in srgb,var(--acento) 26%,transparent)}
  body::before,.card::after,.btn::after{animation:none!important;transition:none!important}
 }
 </style>
+
+<style>
+/* 3.43 cards limpos: só pôster, título e ano/nota; ações só na ficha */
+.card-titulo-btn{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;width:100%}
+.card-titulo-btn .meta{display:flex;gap:6px;align-items:center}
+/* 3.42 ficha compacta e elegante: topo pôster+título, ações em grade, nota/data numa linha */
+.veu{padding:10px}
+.ficha{width:min(620px,100%);max-height:calc(100dvh - 20px);border-radius:24px;
+ padding:16px;scrollbar-width:none}
+.ficha::-webkit-scrollbar{display:none}
+@media (min-width:700px){.veu{padding:24px}.ficha{padding:20px}}
+#ficha .ficha-grid{grid-template-columns:168px 1fr;gap:18px;align-items:start}
+@media (max-width:560px){#ficha .ficha-grid{grid-template-columns:104px 1fr;gap:14px}}
+#ficha .ficha-poster-wrap{border:1px solid color-mix(in srgb,var(--tinta) 22%,transparent);
+ border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+#ficha .badges{gap:5px;padding-right:38px}
+#ficha .badge{font-size:.55rem;padding:1px 7px;border-width:1px}
+#ficha h3{font-size:clamp(1.28rem,5.4vw,1.85rem);line-height:1.08;margin-top:7px!important;padding-right:34px}
+#ficha .orig{font-size:.8rem;font-weight:700;margin-top:5px}
+#ficha .estado{font-size:.8rem;font-weight:600;line-height:1.4;margin:8px 0 0;opacity:.72}
+#ficha .fechar{width:26px;height:26px;top:10px;right:10px;font-size:.78rem;border-width:1px;
+ background:color-mix(in srgb,var(--papel) 82%,transparent);backdrop-filter:blur(6px)}
+#ficha .acoes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}
+#ficha .acoes .btn{min-height:36px;padding:7px 10px;font-size:.79rem;font-weight:800;
+ border-width:1px;box-shadow:none;gap:6px;white-space:nowrap}
+#ficha .acoes .btn svg{width:13px;height:13px}
+#ficha .acoes .btn-papel{background:color-mix(in srgb,var(--claro) 88%,transparent)}
+#ficha #ficha-excluir{grid-column:1/-1;min-height:30px;background:transparent;
+ color:color-mix(in srgb,var(--tinta) 62%,transparent);border-color:transparent;
+ font-size:.74rem;font-weight:700}
+#ficha #ficha-excluir:hover{color:#E0655F}
+#ficha .acoes a:last-child{grid-column:1/-1}
+#ficha-extras{margin-top:12px;padding:10px 12px;border-radius:16px;
+ background:color-mix(in srgb,var(--tinta) 6%,transparent);
+ border:1px solid color-mix(in srgb,var(--tinta) 12%,transparent)}
+#ficha-extras:empty{display:none}
+.ficha-nota{gap:.45rem;margin:0;font-size:.82rem;flex-wrap:nowrap}
+.ficha-nota>span:first-child{opacity:.75;font-weight:700}
+.estrela-btn{padding:.1rem}
+.estrela-btn svg{width:21px;height:21px}
+.ficha-nota .link-discreto{font-size:.74rem;padding:.2rem;opacity:.7}
+.ficha-quando{gap:.5rem;margin:8px 0 0;font-size:.82rem;justify-content:space-between}
+.ficha-quando input{min-height:32px;padding:.25rem .55rem;border-radius:10px;border-width:1px;font-size:.84rem}
+#ficha-onde{margin-top:12px}
+#ficha-onde .ficha-extra-titulo{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+ opacity:.65;margin:0 0 7px}
+#ficha-onde .adicionar-nota{font-size:.82rem;line-height:1.45;margin:0}
+#ficha-onde .ofertas{gap:.35rem}
+#ficha-onde .oferta{padding:.4rem .65rem;border-width:1px;border-radius:12px;font-size:.85rem}
+#ficha-onde .oferta img{width:22px;height:22px;border-radius:6px}
+#ficha .ficha-extra{margin-top:14px}
+@media (prefers-reduced-motion:no-preference){
+ #ficha .acoes .btn{transition:transform .18s ease,background-color .2s ease,opacity .2s ease}
+ #ficha .acoes .btn:active{transform:scale(.97)}
+ .estrela-btn{transition:transform .18s cubic-bezier(.2,1.6,.4,1)}
+ .estrela-btn:active{transform:scale(1.25)}
+}
+</style>
+
+<style id="oz-344-filtros-css">
+.ferramentas-grade{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.ferramentas-grade input[type="search"],.ferramentas-grade select{min-height:36px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.94);color:#12233d;padding:6px 12px;font:inherit;font-size:.82rem;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+.ferramentas-grade input[type="search"]{flex:1 1 100%;min-width:0}
+.ferramentas-grade select{flex:1 1 42%;min-width:0}
+.ferramentas-grade .btn-extra{flex:1 1 42%;min-height:36px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.10);color:inherit;padding:6px 10px;font:inherit;font-size:.82rem;cursor:pointer;backdrop-filter:blur(8px);transition:transform .18s ease,background .18s ease}
+.ferramentas-grade .btn-extra:hover{transform:translateY(-1px)}
+.ferramentas-grade .btn-extra[aria-pressed="true"]{background:var(--acento);color:var(--sobre-acento)}
+.chips-filtro{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips-filtro::-webkit-scrollbar{display:none}
+.chip-filtro{flex:none;min-height:32px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:inherit;padding:5px 12px;font:inherit;font-size:.78rem;cursor:pointer;transition:transform .18s ease,background .18s ease}
+.chip-filtro[aria-pressed="true"]{background:var(--acento);color:var(--sobre-acento);font-weight:700}
+.continuar-strip{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}
+.continuar-strip:empty{display:none}
+.continuar-item{border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.10);color:inherit;padding:5px 11px;font:inherit;font-size:.78rem;cursor:pointer}
+.grid.vista-compacta{grid-template-columns:repeat(3,1fr)!important;gap:7px}
+.grid.vista-lista{grid-template-columns:1fr!important}
+.grid.vista-prateleira{display:flex!important;overflow-x:auto;padding-bottom:8px}
+.grid.vista-prateleira .card{flex:0 0 42%}
+.lote-check{position:absolute;top:8px;left:8px;z-index:3;width:26px;height:26px;accent-color:var(--acento)}
+.card{position:relative}
+@media (prefers-reduced-motion:reduce){.chip-filtro,.ferramentas-grade .btn-extra{transition:none}}
+</style>
+<style id="oz-345-overflow-ficha">
+/* 3.45: sem buraco lateral — linha de temas não estoura a largura */
+html,body{overflow-x:hidden!important;max-width:100%}
+.hero-info,.hero-ctas,.temas,.temas-lista{min-width:0;max-width:100%}
+.temas{width:100%}
+body::before{inset:0}
+.ficha-opcoes{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ficha-opcoes button{flex:1 1 auto;min-height:32px;border-radius:999px;border:1px solid color-mix(in srgb,var(--tinta) 30%,transparent);background:color-mix(in srgb,var(--tinta) 7%,transparent);color:inherit;padding:5px 10px;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+.ficha-opcoes button{flex:1 1 30%}
+.ficha-opcoes button:disabled{opacity:.45;cursor:default}
+.ficha-opcoes button[aria-pressed="true"]{background:var(--acento);color:var(--sobre-acento)}
+</style>
+<style id="oz-347-chips">
+/* 3.47: chips da ficha — Favoritar · Pausado · Sinopse · Onde assistir */
+.ficha-opcoes button[aria-pressed="true"]{background:var(--acento);color:var(--sobre-acento)}
+.ficha-sinopse{margin-top:10px;border:1px solid color-mix(in srgb,var(--tinta) 14%,transparent);
+ border-radius:14px;background:color-mix(in srgb,var(--tinta) 5%,transparent);padding:10px 12px}
+.ficha-sinopse[hidden]{display:none}
+.ficha-sinopse-texto{margin:0;font-size:.86rem;line-height:1.55}
+.ficha-sinopse-fonte{margin:8px 0 0;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+#ficha-onde{scroll-margin-top:12px}
+</style>
 </head>
   <body>
     <div id="ozkari-abertura" role="presentation" aria-hidden="true">
       <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAFAAUADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD4nooor1jzQooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoAJOAMk9qekTSdBx3NWUjVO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noO2oqKkaoiKNqIi7Qo9AB0pMe9A+7R2rqOYaRzS0dqQdKAFopP4qP4qAFopCeeKM807DsLQelAOaAMkAdTQBzOof8he7/67NVerF+QdXuyDkGZjmq9ch0LYXgVDOflUVN2qtM26T6cUmMjooopAFFFFABRRRQAUUUUAFFFFABRRRQAd6sq+9M4+tVqcj7Gz27igCyOhpOR0HPbNKCCMg5FLTsBf0q7SK6aNzhJumexrfxgA9j0PrXI8Ac/lVqHULmGPZHIfYvzj2rWnU5dGRKN9jpKK5/8Atm9/6Z/980v9t3fpH/3xV+0RHs2b9IQfSsIazd+kf/fFA1i79If++TR7RC5GbuKMCsP+2rz+7D/37pp1m79I/wDvij2qH7Nm9ikwawhrF6RkeT/3zS/2zd458r/vmj2qD2bN3n0pfrWANau/SP8A74pDrV3uPyx/98Ue0QezZ0FJisH+2br0j/75o/tm69I/++aPaIPZs3sUhrC/te6POIv++aP7Yuh2i/75o9og9mzeHSgKT2NYQ1i79I/yxR/bF7ngRflmj2iHyM3SCDjBqG6uo7SAySH5uipnkn1rGbWb7gL5ak8BgmQKqSSSzOXmcs3TOMVMqnRAoa6jNzNywwTziigGkJAGSeKyNfQHYIhbPPaqnU5NOd97Z7dhTaTAKKKKQBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFADkdkPHT0qwjq/Q/hVWjvTuBdxQaqrK4GM5+tSC4HdSPoaLgSYpKT7Qno1H2hPRqY7km360HpUf2hPRqPtCejUCJfwNJio/tCejUn2hfQ0gHkc0lMMyk9DR56+hp3GPoqPzl9DR5y+houO5LjNLt+WovOX0NHnp6Gi5JKAcUuKi+0Jno1BuEx0ai4EuKXGKh89fQ0v2hPRqAJaQ1EbgZ4Un6mo2mdh1x9KVwJmdUHJ59Kru5c89PSm96KLgFFFFIAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//Z" alt="" />
       <div class="ozk-nome">ozkari<i>.</i></div>
-      <div class="ozk-barra"><b></b></div>
+      <div class="ozk-sub">filmes · séries · animes</div>
     </div>
     <script>
       (function(){var a=document.getElementById("ozkari-abertura");if(!a)return;
         var fim=function(){a.remove();};
         a.addEventListener("click",function(){a.classList.add("ozk-pula");setTimeout(fim,260);});
-        setTimeout(fim,1750);})();
+        setTimeout(fim,1450);})();
     </script>
     <!-- ===== topo + hero ===== -->
     <div class="hero-band">
@@ -1210,7 +1315,7 @@ footer{border-top:1px solid color-mix(in srgb,var(--acento) 26%,transparent)}
           </button>
           <span class="spacer"></span>
           <button class="btn btn-papel btn-sm" id="btn-conta" type="button">Entrar</button>
-          <a class="btn btn-lima btn-sm" id="btn-baixar-app" href="https://github.com/gracilianojean/filmes-e-series/releases/download/v3.41/ozkari-3.41.apk" download>Baixar o app</a>
+          <a class="btn btn-lima btn-sm" id="btn-baixar-app" href="https://github.com/gracilianojean/filmes-e-series/releases/download/v3.49/ozkari-3.49.apk" download>Baixar o app</a>
         </header>
 
         <div class="hero">
@@ -1310,6 +1415,54 @@ footer{border-top:1px solid color-mix(in srgb,var(--acento) 26%,transparent)}
           <button class="tab" data-cat="listas" aria-pressed="false">Listas <span class="n" id="tab-listas-n">0</span></button>
           <button class="criar-lista-atalho" id="criar-lista-atalho" type="button">+ Criar lista</button>
         </div>
+
+        <div class="ferramentas-grade" aria-label="Filtrar e ordenar a biblioteca">
+          <input type="search" id="bib-busca" placeholder="Filtrar na biblioteca: título, etiqueta, pessoa, frase…" autocomplete="off" aria-label="Filtrar na biblioteca" />
+          <select id="bib-ordenar" aria-label="Ordenar">
+            <option value="padrao">Ordem da biblioteca</option>
+            <option value="titulo">Título A–Z</option>
+            <option value="ano-novo">Ano: mais novo</option>
+            <option value="ano-velho">Ano: mais antigo</option>
+            <option value="nota">Minha nota</option>
+            <option value="prioridade">Prioridade na fila</option>
+            <option value="vezes">Mais reassistidos</option>
+          </select>
+          <select id="bib-vista" aria-label="Modo de visualização">
+            <option value="grade">Grade</option>
+            <option value="compacta">Compacta</option>
+            <option value="lista">Lista</option>
+            <option value="prateleira">Prateleira</option>
+          </select>
+          <select id="bib-humor" aria-label="Humor pra sortear">
+            <option value="">Qualquer humor</option>
+            <option value="leve">Leve</option>
+            <option value="emocionante">Emocionante</option>
+            <option value="tenso">Tenso</option>
+            <option value="pra rir">Pra rir</option>
+            <option value="pra chorar">Pra chorar</option>
+            <option value="pra pensar">Pra pensar</option>
+          </select>
+          <select id="bib-tempo" aria-label="Tempo que você tem">
+            <option value="">Sem pressa</option>
+            <option value="60">Até 1h</option>
+            <option value="90">Até 1h30</option>
+            <option value="120">Até 2h</option>
+            <option value="150">Até 2h30</option>
+          </select>
+          <button type="button" class="btn-extra" id="bib-sortear">Sortear pra hoje</button>
+          <button type="button" class="btn-extra" id="bib-selecao" aria-pressed="false">Seleção em lote</button>
+        </div>
+        <div class="chips-filtro" role="group" aria-label="Filtros rápidos">
+          <button type="button" class="chip-filtro" data-filtro-extra="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="chip-filtro" data-filtro-extra="favoritos" aria-pressed="false">Favoritos</button>
+          <button type="button" class="chip-filtro" data-filtro-extra="continuar" aria-pressed="false">Continuar assistindo</button>
+          <button type="button" class="chip-filtro" data-filtro-extra="pausados" aria-pressed="false">Pausados/abandonados</button>
+          <button type="button" class="chip-filtro" data-filtro-extra="top10" aria-pressed="false">Meu Top 10</button>
+          <button type="button" class="chip-filtro" data-filtro-extra="fisicos" aria-pressed="false">Coleção física</button>
+          <button type="button" class="chip-filtro" data-filtro-extra="naoquero" aria-pressed="false">Não quero ver</button>
+          <button type="button" class="chip-filtro" data-filtro-extra="cofre" aria-pressed="false">Cofre</button>
+        </div>
+        <div class="continuar-strip" id="continuar-strip" aria-label="Continuar assistindo"></div>
         <p class="mostrando" id="mostrando"></p>
 
         <div class="listas-painel" id="listas-painel" hidden></div>
@@ -1420,19 +1573,18 @@ footer{border-top:1px solid color-mix(in srgb,var(--acento) 26%,transparent)}
             <h3 id="ficha-titulo" style="margin-top:10px"></h3>
             <p class="orig" id="ficha-orig"></p>
             <p class="estado" id="ficha-estado"></p>
-            <div class="acoes">
+          </div>
+        </div>
+        <div class="acoes">
               <button class="btn btn-tinta btn-sm" id="ficha-maratona" type="button"></button>
               <button class="btn btn-papel btn-sm" id="ficha-listas" type="button">Pôr numa lista</button>
               <button class="btn btn-papel btn-sm" id="ficha-capa" type="button">Mudar capa</button>
               <button class="btn btn-papel btn-sm" id="ficha-status" type="button" hidden></button>
               <button class="btn btn-papel btn-sm" id="ficha-excluir" type="button" hidden>Excluir</button>
-            </div>
-            <div id="ficha-extras"></div>
-            <div id="ficha-onde"></div>
-            <div class="ficha-acoes-extra">
-            </div>
-          </div>
         </div>
+        <div id="ficha-extras"></div>
+        <div id="ficha-onde"></div>
+        <div class="ficha-acoes-extra"></div>
       </div>
     </div>
 
@@ -2594,41 +2746,73 @@ function ligarMaisUI(){
 
 /* ---------- onde assistir (JustWatch BR + Apple, igual 3.29) ---------- */
 var JW_QUERY = "query GetSearchTitles($f: TitleFilter, $c: Country!, $l: Language!) { " +
-  "searchTitles(country: $c, filter: $f, first: 10) { edges { node { objectType " +
-  "content(country: $c, language: $l) { title originalReleaseYear } " +
-  "offers(country: $c, platform: WEB) { monetizationType retailPrice standardWebURL " +
+  "searchTitles(country: $c, filter: $f, first: 10, source: \"search\") { edges { node { objectType " +
+  "content(country: $c, language: $l) { title originalReleaseYear shortDescription } " +
+  "offers(country: $c, platform: WEB) { monetizationType retailPrice(language: $l) standardWebURL " +
   "package { clearName icon } } } } } }";
-var TIPO_OFERTA = {FLATRATE: "Streaming", FREE: "Grátis", ADS: "Grátis com anúncios",
+var TIPO_OFERTA = {FLATRATE: "Streaming", FREE: "Grátis", ADS: "Grátis com anúncios", CINEMA: "Cinema",
                    RENT: "Aluguel", BUY: "Compra"};
-var ORDEM_OFERTA = {FLATRATE: 0, FREE: 1, ADS: 2, RENT: 3, BUY: 4};
+var ORDEM_OFERTA = {FLATRATE: 0, FREE: 1, ADS: 2, CINEMA: 3, RENT: 4, BUY: 5};
+/* 3.48: no app a consulta vai pela ponte nativa (sem CORS); no site, fetch */
+var ozJwSeq = 0, ozJwPend = {};
+window.__ozJwCb = function(id, status, b64){
+  var p = ozJwPend[id]; if (!p) return; delete ozJwPend[id];
+  try {
+    var txt = decodeURIComponent(escape(atob(b64 || "")));
+    p({status: status, dados: txt ? JSON.parse(txt) : null});
+  } catch(e){ p({status: status, dados: null}); }
+};
+function buscarJW(nome){
+  var corpo = JSON.stringify({query: JW_QUERY, variables: {f: {searchQuery: nome}, c: "BR", l: "pt"}});
+  if (window.AndroidBridge && AndroidBridge.jwSearch){
+    return new Promise(function(resolve){
+      var id = "jw" + (++ozJwSeq); ozJwPend[id] = resolve;
+      try { AndroidBridge.jwSearch(corpo, id); }
+      catch(e){ delete ozJwPend[id]; resolve({status: 0, dados: null}); return; }
+      setTimeout(function(){
+        if (ozJwPend[id]){ delete ozJwPend[id]; resolve({status: 0, dados: null}); }
+      }, 15000);
+    });
+  }
+  return fetch("https://apis.justwatch.com/graphql", {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: corpo
+  }).then(function(r){
+    return r.json().then(function(d){ return {status: r.status, dados: d}; })
+      .catch(function(){ return {status: r.status, dados: null}; });
+  });
+}
 function ondeAssistirJW(t){
   var nomes = [t.orig, t.titulo].filter(Boolean).filter(function(v,i,a){ return a.indexOf(v) === i; });
-  var best = null, ultimoErro = null, respondeu = false;
+  var best = null, ultimoErro = null, respondeu = false, candidatos = [];
   var cadeia = Promise.resolve();
   nomes.forEach(function(nome){
     cadeia = cadeia.then(function(){
       if (best && best.sc >= 11) return;
-      return fetch("https://apis.justwatch.com/graphql", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({query: JW_QUERY, variables: {f: {searchQuery: nome}, c: "BR", l: "pt"}})
-      }).then(function(r){
-        if (!r.ok) throw new Error("JustWatch " + r.status);
-        return r.json();
-      }).then(function(d){
+      var pedido = function(){
+        return buscarJW(nome).then(function(r){
+          if (r.status < 200 || r.status >= 300 || !r.dados)
+            throw new Error("JustWatch " + r.status);
+          return r.dados;
+        });
+      };
+      return pedido().catch(function(){ return pedido(); }).then(function(d){
         respondeu = true;
-        (((d.data && d.data.searchTitles && d.data.searchTitles.edges) || [])).forEach(function(e){
+        (((d.data && d.data.searchTitles && d.data.searchTitles.edges) || [])).forEach(function(e, idx){
           var n = e.node, c = n.content || {};
-          var sc = 0;
+          var sc = 0, rel = false;
           if ((t.tipo === "serie") === (n.objectType === "SHOW")) sc += 3; else sc -= 4;
           if (t.ano && c.originalReleaseYear){
             var dif = Math.abs(c.originalReleaseYear - t.ano);
             sc += dif === 0 ? 4 : dif === 1 ? 2 : -4;
           }
           if (normalizar(c.title) === normalizar(t.titulo) ||
-              (t.orig && normalizar(c.title) === normalizar(t.orig))) sc += 5;
-          else if (normalizar(c.title).indexOf(normalizar(t.titulo)) === 0 ||
-                   normalizar(t.titulo).indexOf(normalizar(c.title)) === 0) sc += 1;
+              (t.orig && normalizar(c.title) === normalizar(t.orig))){ sc += 5; rel = true; }
+          else if (normalizar(c.title).indexOf(normalizar(t.titulo)) >= 0 ||
+                   normalizar(t.titulo).indexOf(normalizar(c.title)) >= 0 ||
+                   (t.orig && normalizar(c.title).indexOf(normalizar(t.orig)) >= 0)){ sc += 3; rel = true; }
+          sc -= idx; candidatos.push({sc: sc, n: n, idx: idx, rel: rel,
+                           ano: c.originalReleaseYear || null,
+                           sinopse: (c.shortDescription || "").trim()});
           if (!best || sc > best.sc) best = {sc: sc, n: n};
         });
       }).catch(function(e){ ultimoErro = e; });
@@ -2637,8 +2821,21 @@ function ondeAssistirJW(t){
   return cadeia.then(function(){
     if (!respondeu && ultimoErro) throw ultimoErro;
     if (!best || best.sc < 7) return [];
+    /* prefere resultado com ofertas: o título exato às vezes vem vazio
+       e o mesmo filme (outro nome) traz os streamings */
+    var comOfertas = candidatos.filter(function(x){
+      return x.sc >= 7 && x.n.offers && x.n.offers.length &&
+             (x.rel || (t.ano && x.ano === t.ano && x.idx <= 2));
+    }).sort(function(a, b){ return b.sc - a.sc; });
+    var fontes = comOfertas.length ? [comOfertas[0]] : [{n: best.n}];
+    if (comOfertas.length){
+      var p = comOfertas[0];
+      comOfertas.slice(1).forEach(function(x){
+        if (x.rel && x.ano && p.ano && x.ano === p.ano) fontes.push(x);
+      });
+    }
     var vistos = {};
-    (best.n.offers || []).forEach(function(o){
+    fontes.forEach(function(f){ (f.n.offers || []).forEach(function(o){
       if (!o.package || !TIPO_OFERTA[o.monetizationType]) return;
       var chave = normalizar(o.package.clearName) + "|" + o.monetizationType;
       var preco = o.retailPrice
@@ -2650,7 +2847,7 @@ function ondeAssistirJW(t){
         precoTexto: o.retailPrice || "", url: o.standardWebURL || "",
         icone: o.package.icon ? "https://images.justwatch.com" + o.package.icon.replace("{format}", "jpg") : ""
       };
-    });
+    }); });
     return Object.keys(vistos).map(function(k){ return vistos[k]; }).sort(function(a,b){
       return (ORDEM_OFERTA[a.tipo] - ORDEM_OFERTA[b.tipo]) || a.nome.localeCompare(b.nome);
     });
@@ -2692,7 +2889,7 @@ function ondeAssistirApple(t){
   return cadeia.then(function(){ return ofertas; });
 }
 function buscarOfertasOnde(t){
-  var chaveCache = "filmes-series-onde-v2-" + normalizar(t.orig || t.titulo) + "-" + (t.ano || "");
+  var chaveCache = "filmes-series-onde-v3-" + normalizar(t.orig || t.titulo) + "-" + (t.ano || "");
   try {
     var cache = JSON.parse(localStorage.getItem(chaveCache) || "null");
     if (cache && Date.now() - cache.ts < 3 * 864e5 && Array.isArray(cache.ofertas))
@@ -2729,13 +2926,197 @@ function carregarOndeAssistir(t){
             '<span><b>' + esc(o.nome) + '</b><small>' + esc(TIPO_OFERTA[o.tipo] || o.tipo) + '</small></span>' +
             (o.precoTexto ? '<span class="opreco">' + esc(o.precoTexto) + '</span>' : '') + '</a>';
         }).join("") + '</div>' +
-        (r.limitado ? '<p class="adicionar-nota">Consulta completa indisponível neste navegador — no app aparecem todos os streamings.</p>' : '');
+        (r.limitado ? '<p class="adicionar-nota">A consulta falhou agora — toca em Onde assistir pra tentar de novo.</p>' : '');
     } else {
       box.innerHTML = '<p class="ficha-extra-titulo">Onde assistir no Brasil</p>' +
         '<p class="adicionar-nota">Não encontrado nos streamings do Brasil por enquanto.' +
-        (r.limitado ? ' A consulta completa pode estar limitada neste navegador; no app ela é completa.' : '') + '</p>';
+        (r.limitado ? ' A consulta falhou agora — toca em Onde assistir pra tentar de novo.' : '') + '</p>';
     }
   });
+}
+/* ---------- sinopse do título (chip Sinopse) ----------
+   1) sinopse já guardada na ficha; 2) cache deste aparelho;
+   3) mesmas fontes que o app já usa na busca/ficha: iTunes (BR),
+   Jikan (anime) e TVmaze (série). Sem inventar: se nada casar
+   título+ano, quem chama mostra "Sinopse não encontrada." */
+function sinopseSalva(t){ try { var X = JSON.parse(localStorage.getItem("ozkari-extras-v1") || "{}"); return String((X.pt && X.pt[t.id] && X.pt[t.id].sinopse) || "").trim(); } catch(e){ return ""; } }
+function buscarSinopse(t){
+  var salva = sinopseSalva(t);
+  if (salva) return Promise.resolve({texto: salva, fonte: ""});
+  var chave = normalizar(t.orig || t.titulo) + "|" + (t.ano || "");
+  try {
+    var cache = JSON.parse(localStorage.getItem("ozkari-sinopse-v1") || "{}");
+    if (cache[chave] && cache[chave].texto) return Promise.resolve(cache[chave]);
+  } catch(e){}
+  var nomes = [t.titulo, t.orig].filter(Boolean)
+    .filter(function(v, ix, a){ return a.indexOf(v) === ix; });
+  function casa(nome, ano){
+    var n = normalizar(nome);
+    var okNome = nomes.some(function(x){ return normalizar(x) === n; });
+    var okAno = !t.ano || !ano || Math.abs(ano - t.ano) <= 1;
+    return okNome && okAno;
+  }
+  function limpa(txt){
+    var d = document.createElement("div");
+    d.innerHTML = String(txt || "");
+    return (d.textContent || "").replace(/\s+/g, " ").trim();
+  }
+  function viaItunes(){
+    var media = t.tipo === "serie" ? "tvShow" : "movie";
+    var achado = null, cadeia = Promise.resolve();
+    nomes.forEach(function(nome){
+      cadeia = cadeia.then(function(){
+        if (achado) return;
+        return fetch("https://itunes.apple.com/search?term=" + encodeURIComponent(nome) +
+          "&media=" + media + "&limit=8&country=BR")
+          .then(function(r){ return r.ok ? r.json() : {results: []}; })
+          .then(function(d){
+            (d.results || []).forEach(function(x){
+              if (achado) return;
+              var ano = x.releaseDate ? +x.releaseDate.slice(0, 4) : null;
+              var texto = limpa(x.longDescription || x.description || "");
+              if (texto && casa(x.trackName || x.collectionName || "", ano))
+                achado = {texto: texto, fonte: "iTunes"};
+            });
+          }).catch(function(){});
+      });
+    });
+    return cadeia.then(function(){ return achado; });
+  }
+  function viaJikan(){
+    if (t.rotulo !== "Anime") return Promise.resolve(null);
+    var achado = null, cadeia = Promise.resolve();
+    nomes.forEach(function(nome){
+      cadeia = cadeia.then(function(){
+        if (achado) return;
+        return fetch("https://api.jikan.moe/v4/anime?q=" + encodeURIComponent(nome) +
+          "&limit=8&sfw=true")
+          .then(function(r){ return r.ok ? r.json() : {data: []}; })
+          .then(function(d){
+            (d.data || []).forEach(function(x){
+              if (achado || !x.synopsis) return;
+              var ano = x.year || (x.aired && x.aired.from ? +String(x.aired.from).slice(0, 4) : null);
+              if (casa(x.title_english || "", ano) || casa(x.title || "", ano))
+                achado = {texto: limpa(x.synopsis), fonte: "Jikan"};
+            });
+          }).catch(function(){});
+      });
+    });
+    return cadeia.then(function(){ return achado; });
+  }
+  function viaTvmaze(){
+    if (t.tipo !== "serie") return Promise.resolve(null);
+    var achado = null, cadeia = Promise.resolve();
+    nomes.forEach(function(nome){
+      cadeia = cadeia.then(function(){
+        if (achado) return;
+        return fetch("https://api.tvmaze.com/search/shows?q=" + encodeURIComponent(nome))
+          .then(function(r){ return r.ok ? r.json() : []; })
+          .then(function(d){
+            (d || []).forEach(function(x){
+              var sh = x.show || {};
+              if (achado || !sh.summary) return;
+              var ano = sh.premiered ? +sh.premiered.slice(0, 4) : null;
+              if (casa(sh.name || "", ano))
+                achado = {texto: limpa(sh.summary), fonte: "TVmaze"};
+            });
+          }).catch(function(){});
+      });
+    });
+    return cadeia.then(function(){ return achado; });
+  }
+  function viaJustWatch(){
+    var achado = null, cadeia = Promise.resolve();
+    nomes.forEach(function(nome){
+      cadeia = cadeia.then(function(){
+        if (achado) return;
+        var pedido = function(){
+          return buscarJW(nome).then(function(r){ return r.dados; });
+        };
+        return pedido().catch(function(){ return pedido(); })
+          .then(function(d){
+            var edges = (d && d.data && d.data.searchTitles && d.data.searchTitles.edges) || [];
+            var melhor = null;
+            edges.forEach(function(e, idx){
+              var n = e.node, c = n.content || {};
+              if (!c.shortDescription || limpa(c.shortDescription).length < 50) return;
+              var sc = 0;
+              if ((t.tipo === "serie") === (n.objectType === "SHOW")) sc += 3; else sc -= 4;
+              if (t.ano && c.originalReleaseYear){
+                var dif = Math.abs(c.originalReleaseYear - t.ano);
+                sc += dif === 0 ? 4 : dif === 1 ? 2 : -4;
+              }
+              if (nomes.some(function(x){ return normalizar(x) === normalizar(c.title); })) sc += 5;
+              else if (nomes.some(function(x){
+                return normalizar(c.title).indexOf(normalizar(x)) >= 0 ||
+                       normalizar(x).indexOf(normalizar(c.title)) >= 0; })) sc += 3;
+              else if (!(t.ano && c.originalReleaseYear === t.ano && idx <= 2)) return;
+              sc -= idx; if (!melhor || sc > melhor.sc)
+                melhor = {sc: sc, texto: limpa(c.shortDescription)};
+            });
+            if (melhor && melhor.sc >= 7 && melhor.texto)
+              achado = {texto: melhor.texto, fonte: "JustWatch"};
+          }).catch(function(){});
+      });
+    });
+    return cadeia.then(function(){ return achado; });
+  }
+  return viaJustWatch()
+    .then(function(r){ return r || viaItunes(); })
+    .then(function(r){ return r || viaJikan(); })
+    .then(function(r){ return r || viaTvmaze(); })
+    .then(function(r){
+      if (r && r.texto){
+        try {
+          var c = JSON.parse(localStorage.getItem("ozkari-sinopse-v1") || "{}");
+          c[chave] = r;
+          localStorage.setItem("ozkari-sinopse-v1", JSON.stringify(c));
+        } catch(e){}
+      }
+      return r;
+    });
+}
+function alternarSinopse(t, chip, caixa){
+  if (!caixa.hidden){
+    caixa.hidden = true;
+    chip.setAttribute("aria-expanded", "false");
+    chip.setAttribute("aria-pressed", "false");
+    return;
+  }
+  caixa.hidden = false;
+  chip.setAttribute("aria-expanded", "true");
+  chip.setAttribute("aria-pressed", "true");
+  caixa.innerHTML = '<p class="ficha-sinopse-texto">Consultando sinopse…</p>';
+  buscarSinopse(t).then(function(r){
+    if (fichaId !== t.id || caixa.hidden) return;
+    caixa.innerHTML = (r && r.texto)
+      ? '<p class="ficha-sinopse-texto">' + esc(String(r.texto)) + '</p>' +
+        (r.fonte ? '<p class="ficha-sinopse-fonte">Sinopse via ' + esc(String(r.fonte)) + '</p>' : '')
+      : '<p class="ficha-sinopse-texto">Sinopse não encontrada.</p>';
+  }).catch(function(){
+    if (fichaId !== t.id || caixa.hidden) return;
+    caixa.innerHTML = '<p class="ficha-sinopse-texto">Sinopse não encontrada.</p>';
+  });
+}
+function alternarTitulo(t, chip){
+  /* só exibição na ficha: alterna título (PT) x original (EN/orig),
+     sem renomear nada salvo na biblioteca */
+  var tituloEl = document.getElementById("ficha-titulo");
+  var origEl = document.getElementById("ficha-orig");
+  if (!tituloEl || !origEl) return;
+  var mostrandoOriginal = chip.getAttribute("aria-pressed") !== "true";
+  var principal = mostrandoOriginal ? t.orig : t.titulo;
+  var outro = mostrandoOriginal ? t.titulo : t.orig;
+  tituloEl.textContent = principal;
+  origEl.textContent =
+    (outro && outro !== principal ? outro + " · " : "") + (t.ano || "") +
+    (t.nota ? " · nota " + String(t.nota).replace(".", ",") : "");
+  chip.setAttribute("aria-pressed", mostrandoOriginal ? "true" : "false");
+}
+function irOndeAssistir(t){
+  if (t) carregarOndeAssistir(t);
+  var alvo = document.getElementById("ficha-onde");
+  if (alvo) alvo.scrollIntoView({behavior: "smooth", block: "start"});
 }
 /* nota + quando assistiu na ficha, sem mudar o visual aprovado */
 function renderFichaExtras(t){
@@ -2754,7 +3135,37 @@ function renderFichaExtras(t){
     (t.status === "assistido"
       ? '<label class="ficha-quando">Quando assistiu ' +
         '<input type="date" id="ficha-quando-input" value="' + esc(quando) + '" /></label>'
-      : '');
+      : '') +
+    '<div class="ficha-opcoes">' +
+    '<button type="button" id="ficha-op-fav" aria-pressed="false">♥ Favoritar</button>' +
+    '<button type="button" id="ficha-op-pausa" aria-pressed="false">Pausado</button>' +
+    '<button type="button" id="ficha-op-sinopse" aria-expanded="false" aria-pressed="false">Sinopse</button>' +
+    '<button type="button" id="ficha-op-onde">Onde assistir</button>' +
+    '<button type="button" id="ficha-op-pten" aria-pressed="false"' +
+    ((t.orig && normalizar(t.orig) !== normalizar(t.titulo))
+      ? ' title="Alternar título em português / original">PT / EN</button>'
+      : ' disabled title="Título original não cadastrado">PT / EN</button>') + '</div>' +
+    '<div class="ficha-sinopse" id="ficha-sinopse" hidden></div>';
+  (function(){
+    function ex(){ try{ return JSON.parse(localStorage.getItem("ozkari-extras-v1")||"{}")||{} }catch(e){ return {} } }
+    function salvar(X){ try{ localStorage.setItem("ozkari-extras-v1",JSON.stringify(X)) }catch(e){} }
+    var fav=document.getElementById("ficha-op-fav"), pausa=document.getElementById("ficha-op-pausa");
+    function pintar(){ var X=ex(), d=(X.pt&&X.pt[t.id])||{};
+      fav.setAttribute("aria-pressed", d.fav?"true":"false");
+      fav.textContent = d.fav ? "♥ Favorito" : "♥ Favoritar";
+      pausa.setAttribute("aria-pressed", /pausado|abandonado/i.test(d.statusExtra||"")?"true":"false");
+      pausa.textContent = d.statusExtra ? d.statusExtra : "Pausado"; }
+    pintar();
+    fav.addEventListener("click",function(){ var X=ex(); X.pt=X.pt||{}; X.pt[t.id]=X.pt[t.id]||{};
+      X.pt[t.id].fav=!X.pt[t.id].fav; salvar(X); pintar(); renderGrid(false); });
+    pausa.addEventListener("click",function(){ var X=ex(); X.pt=X.pt||{}; X.pt[t.id]=X.pt[t.id]||{};
+      X.pt[t.id].statusExtra = X.pt[t.id].statusExtra ? "" : "pausado"; salvar(X); pintar(); renderGrid(false); });
+    document.getElementById("ficha-op-sinopse").addEventListener("click",function(){
+      alternarSinopse(t, this, document.getElementById("ficha-sinopse")); });
+    document.getElementById("ficha-op-onde").addEventListener("click", function(){ irOndeAssistir(t); });
+    document.getElementById("ficha-op-pten").addEventListener("click",function(){
+      alternarTitulo(t, this); });
+  })();
   box.querySelectorAll("[data-nota]").forEach(function(el){
     el.addEventListener("click", function(){
       var v = +el.getAttribute("data-nota");
@@ -2966,6 +3377,28 @@ function renderFichaExtras(t){
           if (catAtual === "assistidos") return t.status === "assistido";
           return t.status === "quero";
         });
+        /* 3.44: filtros da biblioteca (iguais ao espaço) */
+        var F = window.__ozBib || {};
+        var X = {}; try { X = JSON.parse(localStorage.getItem("ozkari-extras-v1") || "{}") || {}; } catch(e){}
+        var PT = X.pt || {}, GL = X.gl || {};
+        function ex(t){ return PT[t.id] || {}; }
+        function txt(t){ var d = ex(t); return normalizar([t.titulo,t.orig,t.ano,d.genero,d.diretor,d.elenco,d.etiquetas,d.citacoes,d.resenha,d.franquia].join(" ")); }
+        if (F.busca) base = base.filter(function(t){ return txt(t).indexOf(normalizar(F.busca)) !== -1; });
+        var fe = F.extra || "todos";
+        if (fe === "favoritos") base = base.filter(function(t){ return ex(t).fav || (t._real && t._real.loved); });
+        else if (fe === "continuar") base = base.filter(function(t){ var d=ex(t); return d.ep || d.temp || d.minuto || (+d.progresso > 0 && +d.progresso < 100); });
+        else if (fe === "pausados") base = base.filter(function(t){ return /pausado|abandonado/i.test(ex(t).statusExtra || ""); });
+        else if (fe === "top10") { var rk = (GL.ranking || []).concat(GL.top10 || []).map(String); base = base.filter(function(t){ return rk.indexOf(String(t.id)) !== -1 || rk.indexOf(t.titulo) !== -1; }); }
+        else if (fe === "fisicos") base = base.filter(function(t){ return !!ex(t).fisico; });
+        else if (fe === "naoquero") base = base.filter(function(t){ return ex(t).bloqueado || (GL.bloqueados || []).indexOf(t.titulo) !== -1; });
+        else if (fe === "cofre") base = base.filter(function(t){ return ex(t).privado || ex(t).cofre; });
+        base = base.slice();
+        if (F.ordenar === "titulo") base.sort(function(a,b){ return a.titulo.localeCompare(b.titulo); });
+        else if (F.ordenar === "ano-novo") base.sort(function(a,b){ return (b.ano||0)-(a.ano||0); });
+        else if (F.ordenar === "ano-velho") base.sort(function(a,b){ return (a.ano||9999)-(b.ano||9999); });
+        else if (F.ordenar === "nota") base.sort(function(a,b){ return (b.nota||0)-(a.nota||0); });
+        else if (F.ordenar === "prioridade") base.sort(function(a,b){ return (+ex(a).prioridade||99)-(+ex(b).prioridade||99); });
+        else if (F.ordenar === "vezes") base.sort(function(a,b){ return (+ex(b).vezes||0)-(+ex(a).vezes||0); });
         return base;
       }
       function badges(t){
@@ -3018,7 +3451,7 @@ function renderFichaExtras(t){
         html += '<p class="criar-lista-recado" aria-live="polite">' + esc(listasRecado) + '</p>';
         html += '<div class="criar-lista-caixa"' + (criarListaAberto ? "" : " hidden") + '>' +
           '<h4>Criar lista</h4>' +
-          '<p class="listas-nota">Dá um nome pra lista. Depois põe filmes, séries e animes nela — da grade, da ficha de cada título ou ao adicionar pela busca.</p>' +
+          '<p class="listas-nota">Dá um nome pra lista. Depois põe filmes, séries e animes nela — da ficha de cada título ou ao adicionar pela busca.</p>' +
           '<form class="nova-lista" id="nova-lista-form">' +
             '<label class="sr-only" for="nova-lista-nome">Nome da nova lista</label>' +
             '<input id="nova-lista-nome" type="text" placeholder="Nome da lista — ex.: pra rever" autocomplete="off" maxlength="60" />' +
@@ -3132,7 +3565,7 @@ function renderFichaExtras(t){
               "Nenhum título tá na lista " + ano.rotulo + " ainda.");
           } else if (catAtual === "listas"){
             grid.innerHTML = vazioHtml("Esta lista ainda tá vazia",
-              "Abre \u201CAdicionar ou tirar títulos\u201D aí em cima e toca no que vai entrar nela — ou usa o botão \u201CPôr numa lista\u201D em qualquer cartão da grade, na ficha do título ou ao adicionar pela busca.");
+              "Abre \u201CAdicionar ou tirar títulos\u201D aí em cima e toca no que vai entrar nela — ou usa o botão \u201CPôr numa lista\u201D na ficha do título ou ao adicionar pela busca.");
           } else if (catAtual === "animes"){
             grid.innerHTML = vazioHtml("Nenhum anime ainda",
               "Busca um anime aí em cima, em \u201CBuscar filmes, séries e animes\u201D, e adiciona como Assistido ou Quero ver: ele entra aqui com o selo Anime, e também na situação que você escolher.");
@@ -3153,20 +3586,11 @@ function renderFichaExtras(t){
               (temPoster(t) ? '<img src="' + esc(poster(t)) + '" alt="Pôster de ' + esc(t.titulo) +
                 '" loading="lazy" data-capa-kind="titulo" data-capa-id="' + t.id + '" />' : '') +
               '</span></button>' +
-            '<div class="badges">' + badges(t) + '</div>' +
+            '<button type="button" class="card-titulo-btn" data-ficha="' + t.id + '" aria-label="Ver ficha de ' + esc(t.titulo) + '">' +
             '<h3>' + esc(t.titulo) + '</h3>' +
-            '<div class="meta">' + (t.ano ? '<span>' + t.ano + '</span>' : '') +
+            '<span class="meta">' + (t.ano ? '<span>' + t.ano + '</span>' : '') +
               (t.nota ? '<span class="nota">' + ICO_ESTRELA + 'nota ' + String(t.nota).replace(".", ",") + '</span>' : '') +
-            '</div>' +
-            botaoMaratona(t) +
-            botaoListas("titulo", t.id) +
-            (true
-              ? '<div class="card-acoes">' +
-                  '<button type="button" data-status-titulo="' + t.id + '">' +
-                    (t.status === "assistido" ? "Mover pra Quero ver" : "Marcar assistido") + '</button>' +
-                  '<button type="button" class="excluir" data-excluir-titulo="' + t.id + '" aria-label="Excluir ' + esc(t.titulo) + '">Excluir</button>' +
-                '</div>'
-              : '') +
+            '</span></button>' +
           '</article>';
         }).join("");
       }
@@ -3267,8 +3691,8 @@ function renderFichaExtras(t){
           (t.orig && t.orig !== t.titulo ? t.orig + " · " : "") + (t.ano || "") +
           (t.nota ? " · nota " + String(t.nota).replace(".", ",") : "");
         document.getElementById("ficha-estado").textContent = t.status === "assistido"
-          ? "Você já assistiu. Tá guardado na tua biblioteca, com pôster e tudo."
-          : "Tá na tua fila de quero ver. Que tal pôr na maratona do fim de semana?";
+          ? "Na tua biblioteca"
+          : "Na fila do Quero ver";
         var btnStatus = document.getElementById("ficha-status");
         btnStatus.hidden = !true;
         btnStatus.textContent = t.status === "assistido" ? "Mover pra Quero ver" : "Marcar assistido";
@@ -3927,7 +4351,7 @@ function renderFichaExtras(t){
               (r.salvou === false
                 ? ", mas o aparelho não deixou guardar (espaço cheio?) — ela some ao fechar a página."
                 : ", guardada na tua biblioteca.") +
-              " Toca em Abrir pra pôr títulos nela, ou usa \u201CPôr numa lista\u201D em qualquer cartão."
+              " Toca em Abrir pra pôr títulos nela, ou usa \u201CPôr numa lista\u201D na ficha do título."
             : "Já tens uma lista chamada \u201C" + r.lista.nome + "\u201D (" +
               textoContador(contadorLista(r.lista)) + ") — ela tá destacada aí embaixo.";
           renderGrid(false);
@@ -4978,6 +5402,7 @@ function init(){
  var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);applyPrefs();
  var anchor=document.getElementById("btn-mais");
  var btn=document.createElement("button");btn.id="oz100-btn";btn.type="button";btn.className="btn btn-papel btn-sm";btn.textContent="100 recursos";
+ window.__oz100Open=function(id){selId=id;render()};
  btn.onclick=function(){if(X.prefs.pin){var v=prompt("PIN do Ozkari");if(btoa(v||"")!==X.prefs.pin){toast("PIN errado");return}}render()};
  if(anchor&&anchor.parentNode)anchor.parentNode.appendChild(btn);else document.body.appendChild(btn);
 }
@@ -5012,6 +5437,77 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     img.addEventListener("error",function(){img.classList.add("oz-ok");},{once:true});
   });
  }catch(e){}
+})();
+</script>
+
+<script id="oz-344-filtros">
+(function(){
+  window.__ozBib = {busca:"", ordenar:"padrao", extra:"todos", vista:"grade", selecao:false};
+  function rerender(){ try{ limiteGrade = 24; }catch(e){} if (typeof renderGrid === "function") renderGrid(false); pintarContinuar(); }
+  function extras(){ try{ return JSON.parse(localStorage.getItem("ozkari-extras-v1")||"{}")||{} }catch(e){ return {} } }
+  function pintarContinuar(){
+    var caixa=document.getElementById("continuar-strip"); if(!caixa) return;
+    var X=extras(), PT=X.pt||{};
+    var cont=(window.TITULOS||[]).filter(function(t){var d=PT[t.id]||{};return d.ep||d.temp||d.minuto||(+d.progresso>0&&+d.progresso<100)}).slice(0,8);
+    caixa.innerHTML=cont.map(function(t){return '<button type="button" class="continuar-item" data-cont="'+t.id+'">▶ '+String(t.titulo).replace(/</g,"&lt;")+'</button>'}).join("");
+    caixa.querySelectorAll("[data-cont]").forEach(function(b){b.onclick=function(){ if(typeof abrirFicha==="function") abrirFicha(+b.getAttribute("data-cont")); }});
+  }
+  function init(){
+    var busca=document.getElementById("bib-busca"), ord=document.getElementById("bib-ordenar"), vista=document.getElementById("bib-vista");
+    if(!busca) return;
+    busca.addEventListener("input",function(){ window.__ozBib.busca=busca.value.trim(); rerender(); });
+    ord.addEventListener("change",function(){ window.__ozBib.ordenar=ord.value; rerender(); });
+    vista.addEventListener("change",function(){
+      window.__ozBib.vista=vista.value;
+      var g=document.getElementById("grid");
+      g.classList.remove("vista-compacta","vista-lista","vista-prateleira");
+      if(vista.value!=="grade") g.classList.add("vista-"+vista.value);
+    });
+    document.querySelectorAll("[data-filtro-extra]").forEach(function(b){
+      b.addEventListener("click",function(){
+        document.querySelectorAll("[data-filtro-extra]").forEach(function(x){x.setAttribute("aria-pressed","false")});
+        b.setAttribute("aria-pressed","true");
+        window.__ozBib.extra=b.getAttribute("data-filtro-extra");
+        rerender();
+      });
+    });
+    document.getElementById("bib-sortear").addEventListener("click",function(){
+      var humor=document.getElementById("bib-humor").value, tempo=+document.getElementById("bib-tempo").value||0;
+      var X=extras(), PT=X.pt||{};
+      var cand=(window.TITULOS||[]).filter(function(t){
+        if(t.status!=="quero") return false;
+        var d=PT[t.id]||{};
+        if(tempo && (+d.duracao||110)>tempo) return false;
+        if(humor && String(d.etiquetas||"").toLowerCase().indexOf(humor)===-1) return false;
+        return true;
+      });
+      if(!cand.length){ alert("Nada bate com esse humor/tempo — afrouxa um deles."); return; }
+      var escolhido=cand[Math.floor(Math.random()*cand.length)];
+      if(typeof abrirFicha==="function") abrirFicha(escolhido.id);
+    });
+    var sel=document.getElementById("bib-selecao");
+    sel.addEventListener("click",function(){
+      window.__ozBib.selecao=!window.__ozBib.selecao;
+      sel.setAttribute("aria-pressed",String(window.__ozBib.selecao));
+      sel.textContent=window.__ozBib.selecao?"Favoritar selecionados":"Seleção em lote";
+      if(window.__ozBib.selecao){
+        document.querySelectorAll("#grid .card").forEach(function(card){
+          var btn=card.querySelector("[data-ficha]"); if(!btn||card.querySelector(".lote-check")) return;
+          var c=document.createElement("input"); c.type="checkbox"; c.className="lote-check"; c.value=btn.getAttribute("data-ficha");
+          c.setAttribute("aria-label","Selecionar título"); card.appendChild(c);
+        });
+      } else {
+        var X=extras(); X.pt=X.pt||{};
+        document.querySelectorAll(".lote-check:checked").forEach(function(c){ X.pt[c.value]=X.pt[c.value]||{}; X.pt[c.value].fav=true; });
+        try{localStorage.setItem("ozkari-extras-v1",JSON.stringify(X))}catch(e){}
+        document.querySelectorAll(".lote-check").forEach(function(c){c.remove()});
+        rerender();
+      }
+    });
+    pintarContinuar();
+    setTimeout(pintarContinuar,1500);
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 })();
 </script>
 </body>
